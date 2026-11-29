@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 2: Sejarah Perumusan &amp; Pengesahan Pancasila — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, input, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 700px;
+    }
+
+    /* Layout Dua Kolom */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Simulator Interaktif */
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      flex: 1;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-run:hover { opacity: .9; }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+      display: block;
+      line-height: 1.65;
+    }
+
+    /* Timeline Kronologi Sejarah */
+    .timeline-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr);
+      gap: 14px;
+      background: var(--surface2);
+      border-radius: 13px;
+      padding: 13px 16px;
+      align-items: start;
+      border: 1px solid var(--line);
+    }
+    .tl-date {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .tl-body strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+    .tl-body span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Grid 2 Kolom */
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Pancasila • Kelas 10 • Bab 02</p>
+      <h1>Sejarah Kelahiran &amp; Perumusan Pancasila</h1>
+      <p class="desc">Mencakup kisi-kisi ASAS Soal No. 27–39 &amp; slide Bab 1 Subbab A: pembentukan BPUPKI, gagasan 3 tokoh perumus dasar negara, Panitia Delapan &amp; Panitia Sembilan, Piagam Jakarta, hingga pengesahan Pancasila pada 18 Agustus 1945.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Kronologi BPUPKI &amp; PPKI</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Gagasan 3 Tokoh Perumus</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Teori Integralistik &amp; Istilah Soekarno</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Panitia Delapan, Sembilan &amp; Piagam Jakarta</span></a></li>
+          <li><a href="#sub-5"><span class="toc-num">05</span><span>Perubahan Sila Pertama (18 Agustus 1945)</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Kronologi Pembentukan BPUPKI hingga Pengesahan PPKI</h2>
+          <p>Menjelang akhir Perang Asia Timur Raya, Jepang membentuk badan penyelidik untuk mempersiapkan kemerdekaan Indonesia. Berikut tanggal-tanggal penting yang wajib dihafal:</p>
+
+          <div class="timeline-list">
+            <div class="tl-item">
+              <div class="tl-date">28 Mei 1945</div>
+              <div class="tl-body">
+                <strong>Pelantikan BPUPKI (Dokuritsu Junbi Cosakai)</strong>
+                <span>Dilantik di Gedung Chuo Sangi In, Jakarta. Diketuai oleh <strong>dr. Radjiman Wedyodiningrat</strong> dengan wakil Ichibangase Yosio (Jepang) dan R.P. Soeroso.</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">29 Mei – 1 Juni 1945</div>
+              <div class="tl-body">
+                <strong>Sidang Pertama BPUPKI</strong>
+                <span>Membahas rumusan dasar negara Indonesia merdeka. Tiga tokoh utama menyampaikan gagasan: Moh. Yamin (29 Mei), Soepomo (31 Mei), dan Ir. Soekarno (1 Juni).</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">22 Juni 1945</div>
+              <div class="tl-body">
+                <strong>Lahirnya Piagam Jakarta (Jakarta Charter)</strong>
+                <span>Dirumuskan oleh Panitia Sembilan di kediaman Ir. Soekarno sebagai kompromi antara golongan kebangsaan dan golongan keagamaan (Islam).</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">10 – 17 Juli 1945</div>
+              <div class="tl-body">
+                <strong>Sidang Kedua BPUPKI</strong>
+                <span>Membahas rancangan Undang-Undang Dasar (UUD), bentuk negara, wilayah negara, serta menyepakati naskah Piagam Jakarta sebagai rancangan Pembukaan UUD.</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">7 &amp; 12 Agustus 1945</div>
+              <div class="tl-body">
+                <strong>Pembentukan PPKI (Dokuritsu Junbi Inkai)</strong>
+                <span>Diumumkan oleh Panglima Jepang <strong>Marsekal Terauchi</strong> pada 7 Agustus 1945 sebagai penerus BPUPKI, diikuti pertemuan di Dalat (Vietnam) pada 12 Agustus 1945.</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">18 Agustus 1945</div>
+              <div class="tl-body">
+                <strong>Sidang Pertama PPKI &amp; Pengesahan Pancasila</strong>
+                <span>Satu hari setelah Proklamasi, PPKI mengesahkan UUD NRI Tahun 1945 yang di dalam Pembukaannya memuat rumusan resmi Pancasila (dengan perubahan sila pertama).</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Gagasan Dasar Negara oleh Tiga Tokoh Utama (29 Mei – 1 Juni 1945)</h2>
+          <p>Dalam sidang pertama BPUPKI, ketua sidang dr. Radjiman Wedyodiningrat mengajukan pertanyaan pokok: <em>"Apa dasar negara Indonesia yang akan kita bentuk?"</em> Tiga tokoh utama memberikan rumusan yang berbeda urutan dan istilahnya:</p>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Pembanding Rumusan 5 Dasar Negara (Soal No. 27, 28, 32, 35, 39)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-tokoh-select" class="sim-select" onchange="runSimTokoh()">
+                <option value="yamin">1. Mohammad Yamin (29 Mei 1945 — Usulan Lisan)</option>
+                <option value="soepomo">2. Prof. Dr. Soepomo (31 Mei 1945 — Negara Integralistik)</option>
+                <option value="soekarno">3. Ir. Soekarno (1 Juni 1945 — Lahirnya Nama Pancasila)</option>
+              </select>
+            </div>
+            <div id="sim-tokoh-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Jebakan Hafalan Urutan (Soal No. 28 &amp; 32):</strong> Perhatikan urutan usulan <strong>lisan</strong> Mohammad Yamin pada 29 Mei 1945: <strong>(1) Peri Kebangsaan, (2) Peri Kemanusiaan, (3) Peri Ketuhanan, (4) Peri Kerakyatan, (5) Kesejahteraan Rakyat</strong>. Jangan tertukar dengan Pancasila sekarang karena <em>Peri Ketuhanan</em> berada di urutan ketiga!
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Teori Negara Integralistik Soepomo &amp; Istilah Filosofis Soekarno</h2>
+          <p>Dua konsep pemikiran pendiri bangsa ini muncul berulang kali di kisi-kisi ASAS-mu (Soal No. 29, 33, dan 38):</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>Teori Negara Integralistik (Soepomo — 31 Mei 1945)</strong>
+              Negara bukanlah alat untuk membela kepentingan individu (individualisme) maupun satu golongan/kelas tertentu (golonganisme), melainkan <strong>negara menyatu dengan seluruh rakyatnya</strong>. Pemimpin dan rakyat bersatu dalam semangat kekeluargaan dan gotong royong.
+            </div>
+            <div class="principle-item">
+              <strong>Philosofische Grondslag &amp; Weltanschauung (Soekarno — 1 Juni 1945)</strong>
+              Soekarno menyebut Pancasila sebagai <strong><em>Philosofische Grondslag</em></strong> (fondasi, filsafat, atau pikiran yang sedalam-dalamnya tempat mendirikan negara Indonesia merdeka) serta <strong><em>Weltanschauung</em></strong> (pandangan hidup bangsa). Soekarno juga menawarkan perasan menjadi <em>Trisila</em> dan <em>Ekasila (Gotong Royong)</em>.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Istilah bahasa Belanda yang digunakan Ir. Soekarno dalam pidato 1 Juni 1945 untuk menggambarkan kedudukan Pancasila sebagai fondasi atau filsafat terdalam berdirinya negara adalah ...<br>
+            <strong>Pembahasan:</strong> <strong><em>Philosofische Grondslag</em></strong> (sedangkan <em>Weltanschauung</em> berasal dari bahasa Jerman yang berarti pandangan hidup dunia).
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Panitia Delapan, Panitia Sembilan &amp; Piagam Jakarta</h2>
+          <p>Karena terjadi perdebatan antara golongan kebangsaan (nasionalis) yang menginginkan negara kebangsaan netral agama dengan golongan Islam yang menghendaki dasar Islam, BPUPKI membentuk komite kecil untuk mencari titik temu:</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Peran Komite Kecil &amp; Tiga Sebutan Piagam Jakarta</strong>
+            <div class="formula-grid">
+              <div>• <strong>Panitia Delapan (Panitia Kecil):</strong> Dibentuk di akhir sidang pertama BPUPKI untuk mengumpulkan dan mengklasifikasikan usulan-usulan tertulis para anggota.</div>
+              <div>• <strong>Panitia Sembilan (22 Juni 1945):</strong> Beranggotakan 9 tokoh dari golongan kebangsaan dan Islam (diketuai Soekarno) yang merumuskan naskah kompromi di rumah Soekarno.</div>
+              <div>• <strong>3 Nama Lain Dokumen 22 Juni 1945:</strong><br>1. <strong>Mukadimah</strong> (oleh Ir. Soekarno)<br>2. <strong>Piagam Jakarta / <em>Jakarta Charter</em></strong> (oleh Moh. Yamin)<br>3. <strong><em>Gentlemen's Agreement</em></strong> (oleh Sukiman Wiryosanjoyo)</div>
+              <div>• <strong>Pergeseran Tata Urut Sila:</strong> Pada Piagam Jakarta, prinsip <em>Ketuhanan</em> naik menjadi sila pertama, sementara <em>Kebangsaan Indonesia</em> bergeser menjadi sila ketiga (<em>Persatuan Indonesia</em>).</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Solusi yang ditempuh para pendiri bangsa untuk menjembatani perbedaan pandangan antara kelompok nasionalis dan kelompok Islam mengenai dasar negara adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Membentuk Panitia Sembilan yang berhasil menyepakati kompromi dalam naskah Piagam Jakarta</strong> pada 22 Juni 1945.
+          </div>
+        </article>
+
+        <!-- Sub-bab 5 -->
+        <article id="sub-5" class="sub-section">
+          <span class="sub-badge">Sub-bab 05</span>
+          <h2>Dinamika Perubahan Sila Pertama (18 Agustus 1945)</h2>
+          <p>Sehari setelah Proklamasi Kemerdekaan, tepat pada pagi hari tanggal <strong>18 Agustus 1945</strong> sebelum sidang pertama PPKI dimulai, <strong>Mohammad Hatta</strong> menerima utusan perwakilan masyarakat Kristen/Katolik dari wilayah Indonesia Timur yang menyampaikan keberatan terhadap tujuh kata dalam sila pertama Piagam Jakarta.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Naskah Piagam Jakarta (22 Juni 1945)</th>
+                  <th>Pembukaan UUD NRI 1945 (18 Agustus 1945)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><em>"Ketuhanan, <strong>dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya</strong>"</em></td>
+                  <td><strong>"Ketuhanan Yang Maha Esa"</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Alasan Utama Perubahan (Soal No. 37):</strong> Mohammad Hatta segera melobi tokoh-tokoh Islam (seperti Ki Bagus Hadikusumo, Wahid Hasyim, Kasman Singodimedjo, dan Teuku Mohammad Hasan). Dengan kebesaran hati dan jiwa kenegarawanan, tujuh kata tersebut dihapus demi <strong>menjaga persatuan, keutuhan bangsa, dan mencegah perpecahan (disintegrasi)</strong> negara Indonesia yang baru saja merdeka.</p>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Nilai keteladanan utama yang ditunjukkan oleh para tokoh Islam dan Mohammad Hatta dalam perubahan bunyi sila pertama Piagam Jakarta pada 18 Agustus 1945 adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Mengutamakan persatuan dan kesatuan bangsa di atas kepentingan golongan</strong> demi keutuhan Negara Kesatuan Republik Indonesia.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="pp-bab1.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Budaya Taat Hukum</a>
+          <a href="pp-bab3.html" class="btn-nav primary">Bab Selanjutnya: Kedudukan Pancasila &amp; Solusi Bangsa <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Sinkronisasi Dark Mode
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    // Simulator Pembanding Rumusan 3 Tokoh
+    function runSimTokoh() {
+      const val = document.getElementById("sim-tokoh-select").value;
+      const out = document.getElementById("sim-tokoh-out");
+      const data = {
+        yamin:
+          "<strong>Mohammad Yamin (Pidato Lisan — 29 Mei 1945):</strong><br>" +
+          "1. Peri Kebangsaan<br>" +
+          "2. Peri Kemanusiaan<br>" +
+          "3. Peri Ketuhanan<br>" +
+          "4. Peri Kerakyatan<br>" +
+          "5. Kesejahteraan Rakyat<br>" +
+          "<small style='color:var(--blue)'>*Catatan: Di akhir sidang Yamin juga menyerahkan rumusan tertulis yang kalimatnya sudah mirip Pancasila sekarang.</small>",
+        soepomo:
+          "<strong>Prof. Dr. Soepomo (31 Mei 1945 — Konsep Negara Integralistik):</strong><br>" +
+          "1. Persatuan<br>" +
+          "2. Kekeluargaan<br>" +
+          "3. Keseimbangan lahir dan batin<br>" +
+          "4. Musyawarah<br>" +
+          "5. Keadilan rakyat",
+        soekarno:
+          "<strong>Ir. Soekarno (1 Juni 1945 — Pidato Lahirnya Pancasila):</strong><br>" +
+          "1. Kebangsaan Indonesia<br>" +
+          "2. Internasionalisme atau perikemanusiaan<br>" +
+          "3. Mufakat atau demokrasi<br>" +
+          "4. Kesejahteraan sosial<br>" +
+          "5. Ketuhanan yang berkebudayaan"
+      };
+      out.innerHTML = data[val];
+    }
+    runSimTokoh();
+
+    // Highlight otomatis daftar sub-bab saat di-scroll
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

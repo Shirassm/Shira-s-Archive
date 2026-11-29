@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latihan 50 Soal ASAS Pendidikan Pancasila — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --green: #229269;
+      --green-bg: #e7f7f0;
+      --red: #d9485f;
+      --red-bg: #fdecef;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --green: #58d5a4;
+      --green-bg: #18362e;
+      --red: #ff7b90;
+      --red-bg: #3b1e28;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.65;
+      transition: background .25s, color .25s;
+    }
+    button, input { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1120px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Hero Atas */
+    .page-head { padding: 34px 0 22px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .page-head h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .page-head p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    /* Panel Skor & Filter */
+    .control-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-badge {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 11px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .chip.active, .chip:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-input {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+    }
+    .btn-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sec {
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .btn-sec:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Kartu Soal */
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 70px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 20px;
+    }
+    .q-tag {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      line-height: 1.65;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: .18s;
+    }
+    .opt-btn:hover {
+      background: var(--surface2);
+      border-color: var(--blue);
+    }
+    .opt-letter {
+      font-weight: 800;
+      color: var(--blue);
+      min-width: 22px;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-letter { color: var(--green); }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+      font-weight: 700;
+    }
+    .opt-btn.wrong .opt-letter { color: var(--red); }
+
+    .explain-box {
+      margin-top: 14px;
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--blue); }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .q-card { padding: 20px; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Latihan Soal &amp; Pembahasan • Kelas 10</p>
+      <h1>50 Soal Latihan ASAS Pendidikan Pancasila</h1>
+      <p>Disusun persis 1-per-1 mengikuti kisi-kisi ASAS Nomor 1–50: Budaya Taat Hukum &amp; Hierarki Peraturan (No. 1–26), Sejarah Perumusan Pancasila (No. 27–39), serta Kedudukan Pancasila &amp; Solusi Permasalahan Bangsa (No. 40–50).</p>
+    </div>
+
+    <div class="control-bar">
+      <div class="score-pill">
+        <span class="stat-badge" id="score-display">Skor: 0 / 50 (Terjawab: 0)</span>
+      </div>
+      <div class="filter-group" id="bab-filters">
+        <button class="chip active" data-bab="all">Semua (50)</button>
+        <button class="chip" data-bab="bab1">Bab 1: Hukum &amp; Aturan (1–26)</button>
+        <button class="chip" data-bab="bab2">Bab 2: Perumusan Pancasila (27–39)</button>
+        <button class="chip" data-bab="bab3">Bab 3: Kedudukan &amp; Solusi (40–50)</button>
+      </div>
+      <div class="action-group">
+        <input type="text" id="search-box" class="search-input" placeholder="Cari kata kunci soal (misal: Perpu, Yamin, Piagam Jakarta, hoax)...">
+        <div class="btn-tools">
+          <button class="btn-sec" type="button" onclick="revealAll()">Tampilkan Semua Kunci &amp; Pembahasan</button>
+          <button class="btn-sec" type="button" onclick="resetQuiz()">Reset Jawaban</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-list" id="quiz-container"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Sinkronisasi Dark Mode
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const QUESTIONS = [
+      // === BAB 1: SOAL 1 - 26 ===
+      {
+        no: 1, bab: "bab1", tag: "Bab 1 • Konsep Dasar Hukum & Norma",
+        q: "Peraturan hidup yang dibuat oleh lembaga negara yang berwenang, bersifat memaksa, dan memiliki sanksi tegas serta nyata bagi pelanggarnya disebut ...",
+        opts: ["Norma kesusilaan", "Norma kesopanan", "Norma agama", "Norma hukum", "Kebiasaan adat"],
+        ans: 3,
+        exp: "Norma hukum bersumber dari lembaga negara berwenang dengan sifat memaksa dan sanksi konkret (denda/penjara)."
+      },
+      {
+        no: 2, bab: "bab1", tag: "Bab 1 • Sumber Norma Kesusilaan",
+        q: "Seseorang mengembalikan dompet yang ditemukannya di jalan karena merasa tidak tenang jika mengambil hak orang lain. Perilaku tersebut bersumber dari norma kesusilaan yang berasal dari ...",
+        opts: ["Kitab suci dan wahyu Tuhan", "Tata pergaulan masyarakat setempat", "Hati nurani masing-masing manusia", "Undang-undang yang disahkan DPR", "Peraturan tata tertib sekolah"],
+        ans: 2,
+        exp: "Norma kesusilaan bersumber dari hati nurani manusia untuk membedakan perbuatan baik dan buruk, dengan sanksi berupa rasa menyesal atau gelisah."
+      },
+      {
+        no: 3, bab: "bab1", tag: "Bab 1 • Sifat Norma Hukum",
+        q: "Salah satu sifat utama norma hukum yang membedakannya dari norma sosial lainnya adalah bersifat memaksa, artinya ...",
+        opts: ["Hanya berlaku bagi warga yang bersedia menaatinya", "Negara dapat memaksakan berlakunya hukum melalui aparat penegak hukum", "Sanksinya hanya berupa teguran moral dari tetangga", "Aturannya dapat diubah sendiri oleh setiap warga negara", "Berlaku secara sukarela tanpa pengawasan pemerintah"],
+        ans: 1,
+        exp: "Sifat memaksa (imperatif) berarti aturan hukum wajib dipatuhi siapa pun dan dapat dipaksakan pelaksanaannya oleh aparat negara (polisi, jaksa, hakim)."
+      },
+      {
+        no: 4, bab: "bab1", tag: "Bab 1 • Kesadaran Hukum Warga",
+        q: "Seorang pengendara motor tetap berhenti di belakang garis putih saat lampu merah menyala meskipun jalanan sepi dan tidak ada polisi yang berjaga. Sikap tersebut menunjukkan ...",
+        opts: ["Kepatuhan karena takut ditilang aparat", "Kesadaran hukum yang tinggi dari dalam diri", "Upaya mencari pujian dari pengguna jalan lain", "Ketaatan yang bersifat sementara dan terpaksa", "Ketidaktahuan terhadap kondisi lalu lintas"],
+        ans: 1,
+        exp: "Kesadaran hukum sejati ditunjukkan oleh ketaatan yang lahir dari kesadaran pribadi akan pentingnya ketertiban, bukan karena takut diawasi petugas."
+      },
+      {
+        no: 5, bab: "bab1", tag: "Bab 1 • Sanksi Norma Hukum vs Norma Lain",
+        q: "Perbedaan paling mendasar antara sanksi norma hukum dengan sanksi norma agama maupun norma kesopanan terletak pada sifat sanksinya yang ...",
+        opts: ["Tidak langsung dan dirasakan di akhirat", "Berupa pengucilan oleh lingkungan sekitar", "Tegas, nyata, dan dijatuhkan oleh lembaga berwenang", "Hanya menimbulkan penyesalan batin pribadi", "Bergantung pada kesepakatan warga setempat"],
+        ans: 2,
+        exp: "Sanksi hukum bersifat tegas dan nyata di dunia (pidana kurungan, denda, penyitaan) yang dijatuhkan secara resmi oleh pengadilan/aparat berwenang."
+      },
+      {
+        no: 6, bab: "bab1", tag: "Bab 1 • Hukum Sebagai Alat Rekayasa Sosial",
+        q: "Pemerintah mewajibkan penggunaan sabuk pengaman dan helm berstandar SNI agar masyarakat terbiasa berkendara dengan aman. Dalam hal ini hukum berfungsi sebagai ...",
+        opts: ["Alat pembalasan bagi pelanggar", "Sarana rekayasa sosial (social engineering)", "Pengganti seluruh norma agama", "Alat kekuasaan untuk membatasi kebebasan", "Pedoman adat istiadat daerah"],
+        ans: 1,
+        exp: "Hukum sebagai alat rekayasa masyarakat (social engineering) berfungsi mengarahkan dan mengubah perilaku masyarakat menuju kebiasaan yang lebih tertib."
+      },
+      {
+        no: 7, bab: "bab1", tag: "Bab 1 • Dampak Rendahnya Kesadaran Hukum",
+        q: "Apabila sebagian besar anggota masyarakat memiliki kesadaran hukum yang rendah, dampak langsung yang akan muncul dalam kehidupan bermasyarakat adalah ...",
+        opts: ["Meningkatnya kepercayaan antarwarga", "Berkurangnya tugas aparat kepolisian", "Munculnya kekacauan, tindakan main hakim sendiri, dan ketidaktertiban", "Terciptanya pemerataan kesejahteraan ekonomi", "Semakin kuatnya kepastian hukum di negara"],
+        ans: 2,
+        exp: "Rendahnya kesadaran hukum menyebabkan aturan diabaikan sehingga memicu konflik, pelanggaran hak, dan tindakan main hakim sendiri."
+      },
+      {
+        no: 8, bab: "bab1", tag: "Bab 1 • Ciri Warga Negara Taat Hukum",
+        q: "Indikator utama bahwa seseorang telah memiliki budaya taat hukum dalam kehidupan sehari-hari adalah ...",
+        opts: ["Mematuhi peraturan hanya saat ada razia", "Memahami aturan dan melaksanakannya dengan penuh tanggung jawab", "Menggunakan kekuasaan agar terbebas dari sanksi", "Menghafal seluruh pasal undang-undang tanpa menerapkannya", "Membela kerabat yang terbukti melanggar aturan"],
+        ans: 1,
+        exp: "Budaya taat hukum tercermin dari pemahaman terhadap aturan yang diwujudkan melalui perilaku tertib secara konsisten dan bertanggung jawab."
+      },
+      {
+        no: 9, bab: "bab1", tag: "Bab 1 • Kepatuhan Tanpa Pengawasan",
+        q: "Di sekolah, Raka tidak menyontek saat ujian berlangsung meskipun pengawas sedang keluar ruangan sebentar. Perilaku Raka mencerminkan kepatuhan terhadap aturan yang didasari oleh ...",
+        opts: ["Rasa takut mendapat hukuman fisik", "Kesadaran internal akan nilai kejujuran dan tata tertib", "Keinginan dipuji oleh teman sekelas", "Tekanan dari pihak keluarga di rumah", "Ketidakmampuan mencari jawaban"],
+        ans: 1,
+        exp: "Kepatuhan yang tetap terjaga saat tidak ada pengawasan menandakan internalisasi nilai dan kesadaran hukum yang matang."
+      },
+      {
+        no: 10, bab: "bab1", tag: "Bab 1 • Ketaatan Hukum di Sekolah",
+        q: "Contoh perilaku yang mencerminkan ketaatan terhadap tata tertib dan hukum di lingkungan sekolah adalah ...",
+        opts: ["Mengendarai motor ke sekolah sebelum memiliki SIM", "Mengikuti upacara bendera dengan tertib dan menjaga fasilitas kelas", "Membayar pajak kendaraan bermotor tepat waktu", "Ikut serta dalam kegiatan siskamling di kampung", "Melaporkan tamu menginap kepada ketua RT"],
+        ans: 1,
+        exp: "Mengikuti upacara dengan tertib, memakai seragam sesuai ketentuan, dan merawat fasilitas sekolah merupakan bentuk taat aturan di lingkungan sekolah."
+      },
+      {
+        no: 11, bab: "bab1", tag: "Bab 1 • Tujuan Hukum",
+        q: "Menurut teori tujuan hukum, keberadaan hukum di suatu negara pada hakikatnya bertujuan untuk mewujudkan ...",
+        opts: ["Keadilan, kepastian hukum, dan kemanfaatan bagi masyarakat", "Keuntungan maksimal bagi para pejabat negara", "Kebebasan tanpa batas bagi setiap individu", "Keseragaman budaya di seluruh daerah", "Kekuasaan mutlak lembaga peradilan"],
+        ans: 0,
+        exp: "Tiga tujuan utama hukum (Gustav Radbruch) adalah keadilan (gerechtigkeit), kepastian hukum (rechtssicherheit), dan kemanfaatan (zweckmassigkeit)."
+      },
+      {
+        no: 12, bab: "bab1", tag: "Bab 1 • Prinsip Ketertiban Lalu Lintas",
+        q: "Banyak pengendara motor menerobos trotoar pejalan kaki saat terjadi kemacetan di jalan raya. Berdasarkan prinsip ketertiban hukum, perilaku tersebut terjadi karena ...",
+        opts: ["Trotoar memang disediakan sebagai jalur alternatif motor", "Sikap egois dan rendahnya kesadaran menghormati hak pengguna jalan lain", "Rambu lalu lintas tidak berlaku saat jam sibuk", "Kurangnya jumlah kendaraan bermotor di jalan", "Peraturan lalu lintas hanya mengikat kendaraan roda empat"],
+        ans: 1,
+        exp: "Menerobos trotoar merampas hak pejalan kaki dan disebabkan oleh sikap egois serta rendahnya kesadaran hukum pengendara."
+      },
+      {
+        no: 13, bab: "bab1", tag: "Bab 1 • Penerapan Keadilan Hukum",
+        q: "Asas 'equality before the law' dalam negara hukum Indonesia mengandung makna bahwa ...",
+        opts: ["Pejabat negara mendapat keringanan hukuman dibanding warga biasa", "Semua warga negara memiliki kedudukan yang sama di hadapan hukum", "Hukum hanya berlaku bagi masyarakat yang mampu membayar", "Aparat penegak hukum kebal terhadap sanksi pidana", "Setiap daerah memiliki hukum pidana yang berbeda-beda"],
+        ans: 1,
+        exp: "Equality before the law (Pasal 27 ayat 1 UUD 1945) menegaskan bahwa setiap warga negara bersamaan kedudukannya di dalam hukum tanpa diskriminasi."
+      },
+      {
+        no: 14, bab: "bab1", tag: "Bab 1 • Taat Hukum di Lingkungan Masyarakat",
+        q: "Perilaku warga negara yang menunjukkan ketaatan hukum di lingkungan masyarakat sekitar tempat tinggal adalah ...",
+        opts: ["Membunyikan musik dengan volume keras hingga larut malam", "Membuang sampah rumah tangga ke aliran sungai terdekat", "Mematuhi jadwal ronda malam dan menjaga kebersihan lingkungan", "Memarkir kendaraan pribadi hingga menutup jalan umum", "Menyelesaikan sengketa tetangga dengan kekerasan fisik"],
+        ans: 2,
+        exp: "Berpartisipasi dalam ronda/siskamling dan menjaga kebersihan lingkungan merupakan wujud ketaatan terhadap aturan ketertiban di masyarakat."
+      },
+      {
+        no: 15, bab: "bab1", tag: "Bab 1 • Faktor Pelanggaran Hak & Kewajiban",
+        q: "Berikut ini yang merupakan faktor internal penyebab terjadinya pelanggaran hak dan pengingkaran kewajiban warga negara adalah ...",
+        opts: ["Ketidaktegasan aparat penegak hukum", "Penyalahgunaan kekuasaan oleh oknum pejabat", "Sikap egois dan rendahnya kesadaran berbangsa", "Kesenjangan ekonomi antarwilayah", "Penyalahgunaan kemajuan teknologi"],
+        ans: 2,
+        exp: "Faktor internal berasal dari dalam diri pelaku, seperti sikap egois/mementingkan diri sendiri, rendahnya kesadaran bernegara, dan sikap tidak toleran."
+      },
+      {
+        no: 16, bab: "bab1", tag: "Bab 1 • Contoh Pelanggaran Hak Warga Negara",
+        q: "Peristiwa berikut ini yang termasuk kategori pelanggaran hak warga negara adalah ...",
+        opts: ["Warga menolak membayar pajak penghasilan", "Pengendara tidak membawa SIM saat berkendara", "Pembungkaman kebebasan berpendapat yang disampaikan secara damai", "Siswa membolos pada jam pelajaran sekolah", "Warga merusak fasilitas halte bus umum"],
+        ans: 2,
+        exp: "Membungkam kebebasan berpendapat merampas hak konstitusional warga negara yang dijamin dalam Pasal 28E ayat (3) UUD NRI Tahun 1945."
+      },
+      {
+        no: 17, bab: "bab1", tag: "Bab 1 • Dampak Mengabaikan Kewajiban",
+        q: "Apabila banyak wajib pajak yang sengaja menghindari kewajiban membayar pajak, dampak langsung yang dirasakan oleh negara dan masyarakat adalah ...",
+        opts: ["Pembangunan infrastruktur dan layanan publik menjadi terhambat", "Anggaran pendidikan dan kesehatan otomatis meningkat", "Seluruh utang negara langsung lunas dengan sendirinya", "Harga kebutuhan pokok turun secara drastis", "Kesejahteraan masyarakat meningkat merata"],
+        ans: 0,
+        exp: "Pajak merupakan sumber utama pembiayaan negara (APBN); pengingkaran kewajiban pajak menghambat pembangunan jalan, sekolah, dan fasilitas kesehatan."
+      },
+      {
+        no: 18, bab: "bab1", tag: "Bab 1 • Pengingkaran Kewajiban Dasar",
+        q: "Tindakan warga negara yang tergolong sebagai bentuk pengingkaran kewajiban dasar adalah ...",
+        opts: ["Mengikuti pemilihan umum secara jujur dan adil", "Merusak rambu lalu lintas dan fasilitas umum", "Menyampaikan aspirasi melalui jalur musyawarah", "Menghormati perbedaan keyakinan antarwarga", "Menjaga kelestarian taman kota"],
+        ans: 1,
+        exp: "Setiap warga berkewajiban menjaga fasilitas publik dan ketertiban umum; merusaknya merupakan pengingkaran kewajiban."
+      },
+      {
+        no: 19, bab: "bab1", tag: "Bab 1 • Keseimbangan Hak dan Kewajiban",
+        q: "Hubungan antara hak dan kewajiban warga negara dalam kehidupan bernegara bersifat timbal balik dan seimbang, artinya ...",
+        opts: ["Warga negara boleh menuntut hak tanpa menjalankan kewajiban", "Kewajiban hanya dibebankan kepada warga negara yang sudah bekerja", "Pelaksanaan kewajiban menjadi syarat agar hak warga lain dapat terpenuhi", "Hak warga negara lebih penting daripada kewajiban terhadap negara", "Negara hanya memberikan hak kepada kelompok mayoritas"],
+        ans: 2,
+        exp: "Hak dan kewajiban bagaikan dua sisi mata uang; ketika setiap warga menjalankan kewajibannya (misal tertib lalu lintas), hak orang lain (keselamatan) akan terpenuhi."
+      },
+      {
+        no: 20, bab: "bab1", tag: "Bab 1 • Upaya Pencegahan Pelanggaran Hak",
+        q: "Langkah preventif (pencegahan) yang dapat dilakukan pemerintah untuk menekan angka pelanggaran hak dan pengingkaran kewajiban warga negara adalah ...",
+        opts: ["Menjatuhkan hukuman pidana maksimal kepada pelanggar", "Menyita aset pelaku tindak pidana korupsi", "Menanamkan pendidikan karakter dan kesadaran hukum sejak dini", "Membubarkan organisasi yang melanggar hukum", "Menangkap pelaku kejahatan melalui operasi tangkap tangan"],
+        ans: 2,
+        exp: "Upaya preventif dilakukan sebelum pelanggaran terjadi melalui pendidikan karakter, sosialisasi hukum, dan pembinaan moral; sedangkan hukuman/penangkapan bersifat represif."
+      },
+      {
+        no: 21, bab: "bab1", tag: "Bab 1 • Kepatuhan terhadap Kewajiban Lingkungan",
+        q: "Membuang limbah rumah tangga maupun sampah plastik ke sungai merupakan pengingkaran kewajiban warga negara karena tindakan tersebut ...",
+        opts: ["Mempercepat aliran air sungai menuju laut", "Mencemari lingkungan dan merugikan hak warga lain atas lingkungan sehat", "Membantu mengurangi volume sampah di tempat pembuangan akhir", "Merupakan kebiasaan turun-temurun yang tidak dilarang hukum", "Hanya berdampak pada wilayah hilir sungai saja"],
+        ans: 1,
+        exp: "Pengingkaran kewajiban menjaga lingkungan memicu banjir dan pencemaran yang merampas hak warga lain atas lingkungan hidup yang baik dan sehat (Pasal 28H)."
+      },
+      {
+        no: 22, bab: "bab1", tag: "Bab 1 • Hierarki Peraturan Perundang-undangan",
+        q: "Berdasarkan UU Nomor 12 Tahun 2011, tata urutan peraturan perundang-undangan tertulis yang paling tinggi di Indonesia adalah ...",
+        opts: ["Ketetapan MPR (Tap MPR)", "Undang-Undang (UU) / Perpu", "UUD Negara Republik Indonesia Tahun 1945", "Peraturan Pemerintah (PP)", "Peraturan Presiden (Perpres)"],
+        ans: 2,
+        exp: "Dalam hierarki UU No. 12 Tahun 2011, UUD NRI Tahun 1945 menempati urutan pertama sebagai hukum dasar tertulis tertinggi."
+      },
+      {
+        no: 23, bab: "bab1", tag: "Bab 1 • Asas Lex Superior Derogat Legi Inferiori",
+        q: "Apabila ditemukan sebuah Peraturan Daerah (Perda) yang isinya bertentangan dengan Undang-Undang (UU) di atasnya, maka konsekuensi hukumnya adalah ...",
+        opts: ["Undang-Undang harus diubah menyesuaikan Perda tersebut", "Perda tetap berlaku khusus di wilayah provinsi bersangkutan", "Perda tersebut tidak berlaku dan dapat dibatalkan", "Kedua peraturan dijalankan secara bergantian", "Gubernur berhak membatalkan Undang-Undang tersebut"],
+        ans: 2,
+        exp: "Berdasarkan asas lex superior derogat legi inferiori, peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah."
+      },
+      {
+        no: 24, bab: "bab1", tag: "Bab 1 • Lembaga Pembentuk Undang-Undang",
+        q: "Lembaga negara yang memegang kekuasaan membentuk Undang-Undang bersama dengan Presiden sesuai UUD NRI Tahun 1945 adalah ...",
+        opts: ["Mahkamah Agung (MA)", "Dewan Perwakilan Rakyat (DPR)", "Badan Pemeriksa Keuangan (BPK)", "Mahkamah Konstitusi (MK)", "Komisi Yudisial (KY)"],
+        ans: 1,
+        exp: "Sesuai Pasal 20 UUD NRI Tahun 1945, DPR memegang kekuasaan membentuk undang-undang yang dibahas bersama Presiden untuk mendapat persetujuan bersama."
+      },
+      {
+        no: 25, bab: "bab1", tag: "Bab 1 • Dasar Hukum Penerbitan Perpu",
+        q: "Berdasarkan Pasal 22 UUD NRI Tahun 1945, Presiden berhak menetapkan Peraturan Pemerintah Pengganti Undang-Undang (Perpu) apabila terjadi ...",
+        opts: ["Pergantian anggota kabinet pemerintahan", "Hal ihwal kegentingan yang memaksa (keadaan darurat)", "Permintaan langsung dari kepala daerah", "Perbedaan pendapat antara MA dan MK", "Penolakan APBN oleh pemerintah daerah"],
+        ans: 1,
+        exp: "Perpu ditetapkan Presiden dalam hal ihwal kegentingan yang memaksa (darurat) dan harus diajukan ke DPR pada persidangan berikutnya untuk disetujui atau dicabut."
+      },
+      {
+        no: 26, bab: "bab1", tag: "Bab 1 • Proses Pembentukan Perda",
+        q: "Peraturan Daerah (Perda) Provinsi dibentuk oleh Dewan Perwakilan Rakyat Daerah (DPRD) Provinsi dengan persetujuan bersama ...",
+        opts: ["Presiden", "Menteri Dalam Negeri", "Gubernur", "Bupati/Wali Kota", "Ketua Mahkamah Agung"],
+        ans: 2,
+        exp: "Perda Provinsi disusun oleh DPRD Provinsi bersama Gubernur, sedangkan Perda Kabupaten/Kota disusun oleh DPRD Kab/Kota bersama Bupati/Wali Kota."
+      },
+
+      // === BAB 2: SOAL 27 - 39 ===
+      {
+        no: 27, bab: "bab2", tag: "Bab 2 • Sidang Pertama BPUPKI",
+        q: "Agenda utama yang dibahas dalam sidang pertama BPUPKI pada tanggal 29 Mei sampai 1 Juni 1945 adalah ...",
+        opts: ["Menetapkan Presiden dan Wakil Presiden pertama", "Merumuskan dasar negara Indonesia merdeka", "Membentuk Tentara Keamanan Rakyat", "Menyusun struktur kementerian negara", "Menentukan batas wilayah laut Indonesia"],
+        ans: 1,
+        exp: "Sidang pertama BPUPKI fokus membahas rumusan dasar negara atas permintaan ketua sidang dr. Radjiman Wedyodiningrat."
+      },
+      {
+        no: 28, bab: "bab2", tag: "Bab 2 • Gagasan Dasar Negara Moh. Yamin",
+        q: "Pada tanggal 29 Mei 1945, Mohammad Yamin menyampaikan lima asas dasar negara secara lisan dengan urutan yang tepat yaitu ...",
+        opts: [
+          "Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat",
+          "Persatuan, Kekeluargaan, Keseimbangan lahir batin, Musyawarah, Keadilan rakyat",
+          "Kebangsaan Indonesia, Internasionalisme, Mufakat, Kesejahteraan sosial, Ketuhanan",
+          "Ketuhanan Yang Maha Esa, Kemanusiaan, Persatuan, Kerakyatan, Keadilan sosial",
+          "Peri Ketuhanan, Peri Kebangsaan, Peri Kemanusiaan, Keadilan, Kesejahteraan"
+        ],
+        ans: 0,
+        exp: "Urutan pidato lisan Moh. Yamin (29 Mei 1945): (1) Peri Kebangsaan, (2) Peri Kemanusiaan, (3) Peri Ketuhanan, (4) Peri Kerakyatan, (5) Kesejahteraan Rakyat."
+      },
+      {
+        no: 29, bab: "bab2", tag: "Bab 2 • Konsep Negara Integralistik Soepomo",
+        q: "Dalam pidatonya tanggal 31 Mei 1945, Prof. Dr. Soepomo mengusulkan paham negara integralistik, yaitu konsep negara yang ...",
+        opts: ["Mengutamakan kebebasan individu di atas kepentingan umum", "Menyatu dengan seluruh rakyat dan mengatasi semua golongan", "Didasarkan pada pertentangan kelas sosial dalam masyarakat", "Memberikan kekuasaan penuh kepada satu kelompok agama saja", "Memisahkan secara mutlak antara pemimpin dan rakyatnya"],
+        ans: 1,
+        exp: "Teori integralistik Soepomo memandang negara bersatu dengan seluruh rakyatnya dalam semangat kekeluargaan, bukan membela individu atau satu golongan saja."
+      },
+      {
+        no: 30, bab: "bab2", tag: "Bab 2 • Pidato Ir. Soekarno 1 Juni 1945",
+        q: "Peristiwa bersejarah yang terjadi pada sidang BPUPKI tanggal 1 Juni 1945 adalah ...",
+        opts: ["Pengesahan UUD NRI Tahun 1945 oleh PPKI", "Penandatanganan naskah Piagam Jakarta oleh Panitia Sembilan", "Ir. Soekarno menyampaikan gagasan dasar negara dan menamakannya Pancasila", "Pembubaran BPUPKI oleh Panglima Jepang Terauchi", "Perubahan bunyi sila pertama oleh Mohammad Hatta"],
+        ans: 2,
+        exp: "Pada 1 Juni 1945, Ir. Soekarno menyampaikan lima prinsip dasar negara dan mengusulkan nama 'Pancasila' (atas saran ahli bahasa, Muhammad Yamin)."
+      },
+      {
+        no: 31, bab: "bab2", tag: "Bab 2 • Peran Panitia Sembilan",
+        q: "Panitia Sembilan dibentuk pada masa reses sidang BPUPKI dengan tugas utama untuk ...",
+        opts: ["Menyiapkan upacara Proklamasi Kemerdekaan Indonesia", "Merumuskan rancangan pembukaan hukum dasar sebagai kompromi golongan kebangsaan dan Islam", "Menyusun daftar anggota kabinet pertama Republik Indonesia", "Mengawasi jalannya pemerintahan militer Jepang di Jawa", "Membentuk badan keamanan rakyat di seluruh daerah"],
+        ans: 1,
+        exp: "Panitia Sembilan bertugas menjembatani perbedaan pandangan golongan nasionalis dan Islam hingga melahirkan Piagam Jakarta pada 22 Juni 1945."
+      },
+      {
+        no: 32, bab: "bab2", tag: "Bab 2 • Perbandingan Rumusan 3 Tokoh",
+        q: "Perhatikan rumusan berikut: (1) Kebangsaan Indonesia, (2) Internasionalisme atau perikemanusiaan, (3) Mufakat atau demokrasi, (4) Kesejahteraan sosial, (5) Ketuhanan yang berkebudayaan. Rumusan tersebut disampaikan oleh ...",
+        opts: ["Mohammad Yamin pada 29 Mei 1945", "Prof. Dr. Soepomo pada 31 Mei 1945", "Ir. Soekarno pada 1 Juni 1945", "Drs. Mohammad Hatta pada 22 Juni 1945", "dr. Radjiman Wedyodiningrat pada 28 Mei 1945"],
+        ans: 2,
+        exp: "Kelima sila tersebut merupakan rumusan dasar negara yang dikemukakan Ir. Soekarno dalam pidato 1 Juni 1945."
+      },
+      {
+        no: 33, bab: "bab2", tag: "Bab 2 • Istilah Philosofische Grondslag",
+        q: "Dalam pidato 1 Juni 1945, Ir. Soekarno menyebut Pancasila sebagai 'Philosofische Grondslag', yang berarti ...",
+        opts: ["Peraturan pelaksanaan undang-undang dasar", "Fondasi, filsafat, atau pikiran sedalam-dalamnya tempat mendirikan negara merdeka", "Sistem pemerintahan parlementer yang dianut negara Barat", "Naskah perjanjian kerja sama dengan pemerintah Jepang", "Aturan adat istiadat yang berlaku di setiap kerajaan Nusantara"],
+        ans: 1,
+        exp: "Philosofische Grondslag (bahasa Belanda) berarti dasar filsafat atau fondasi terdalam tempat berdirinya negara Indonesia merdeka."
+      },
+      {
+        no: 34, bab: "bab2", tag: "Bab 2 • Naskah Piagam Jakarta",
+        q: "Naskah kompromi yang berhasil disepakati oleh Panitia Sembilan pada tanggal 22 Juni 1945 diberi nama Piagam Jakarta (Jakarta Charter) oleh ...",
+        opts: ["Ir. Soekarno", "Mohammad Yamin", "Sukiman Wiryosanjoyo", "Ahmad Subardjo", "K.H. Wachid Hasyim"],
+        ans: 1,
+        exp: "Dokumen 22 Juni 1945 memiliki 3 sebutan: Mukadimah (Soekarno), Piagam Jakarta / Jakarta Charter (Moh. Yamin), dan Gentlemen's Agreement (Sukiman)."
+      },
+      {
+        no: 35, bab: "bab2", tag: "Bab 2 • Rumusan Dasar Negara Soepomo",
+        q: "Gagasan dasar negara yang dikemukakan oleh Prof. Dr. Soepomo pada tanggal 31 Mei 1945 meliputi lima poin, yaitu ...",
+        opts: [
+          "Persatuan, Kekeluargaan, Keseimbangan lahir dan batin, Musyawarah, Keadilan rakyat",
+          "Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat",
+          "Kebangsaan Indonesia, Internasionalisme, Mufakat, Kesejahteraan sosial, Ketuhanan",
+          "Ketuhanan, Kemanusiaan, Persatuan, Demokrasi, Keadilan sosial",
+          "Sosio-nasionalisme, Sosio-demokrasi, dan Ketuhanan Yang Maha Esa"
+        ],
+        ans: 0,
+        exp: "Lima poin usulan Soepomo (31 Mei 1945): (1) Persatuan, (2) Kekeluargaan, (3) Keseimbangan lahir dan batin, (4) Musyawarah, (5) Keadilan rakyat."
+      },
+      {
+        no: 36, bab: "bab2", tag: "Bab 2 • Solusi Perbedaan Golongan Nasionalis & Islam",
+        q: "Dalam sidang BPUPKI terjadi perbedaan pendapat tajam antara golongan kebangsaan dan golongan Islam mengenai dasar negara. Langkah bijaksana yang ditempuh para pendiri bangsa adalah ...",
+        opts: ["Melakukan pemungutan suara secara paksa tanpa diskusi", "Menunda kemerdekaan Indonesia hingga seluruh perdebatan selesai", "Membentuk Panitia Sembilan untuk bermusyawarah mencari titik temu", "Menyerahkan keputusan sepenuhnya kepada pemerintah Jepang", "Membentuk dua negara terpisah berdasarkan latar belakang golongan"],
+        ans: 2,
+        exp: "Musyawarah mufakat melalui Panitia Sembilan menjadi solusi kompromi yang melahirkan Piagam Jakarta."
+      },
+      {
+        no: 37, bab: "bab2", tag: "Bab 2 • Perubahan Sila Pertama 18 Agustus 1945",
+        q: "Pada sidang PPKI tanggal 18 Agustus 1945, tujuh kata dalam sila pertama Piagam Jakarta diubah menjadi 'Ketuhanan Yang Maha Esa'. Alasan utama perubahan tersebut adalah ...",
+        opts: ["Menyesuaikan dengan perintah Panglima Sekutu", "Menjaga persatuan, keutuhan bangsa, dan mencegah perpecahan Indonesia Timur", "Mengurangi jumlah sila agar lebih mudah dihafalkan", "Menghapus peran agama dalam kehidupan bernegara", "Mengikuti sistem konstitusi negara-negara Eropa"],
+        ans: 1,
+        exp: "Moh. Hatta dan tokoh Islam sepakat mengubah sila pertama demi menghormati keberatan wakil Indonesia Timur dan menjaga keutuhan NKRI."
+      },
+      {
+        no: 38, bab: "bab2", tag: "Bab 2 • Pancasila sebagai Weltanschauung",
+        q: "Selain sebagai dasar negara, Ir. Soekarno menyebut Pancasila sebagai 'Weltanschauung', yang maknanya adalah ...",
+        opts: ["Pandangan hidup bangsa yang menjadi pedoman bersikap sehari-hari", "Hukum pidana yang mengatur sanksi kejahatan", "Struktur organisasi pemerintahan daerah", "Sistem ekonomi pasar bebas", "Anggaran pendapatan dan belanja negara"],
+        ans: 0,
+        exp: "Weltanschauung (bahasa Jerman) berarti pandangan hidup dunia atau pedoman nilai yang menuntun arah kehidupan suatu bangsa."
+      },
+      {
+        no: 39, bab: "bab2", tag: "Bab 2 • Karakteristik Pemikiran Pendiri Bangsa",
+        q: "Persamaan mendasar dari gagasan dasar negara yang disampaikan oleh Moh. Yamin, Soepomo, dan Ir. Soekarno dalam sidang BPUPKI adalah ...",
+        opts: ["Semuanya menuntut bentuk negara serikat (federal)", "Semuanya menempatkan nilai ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan", "Semuanya mengadopsi paham liberalisme Barat secara utuh", "Semuanya menolak keberadaan pemerintahan pusat", "Semuanya disusun setelah Proklamasi Kemerdekaan 17 Agustus 1945"],
+        ans: 1,
+        exp: "Meski berbeda urutan dan redaksi kalimat, ketiga tokoh merumuskan lima nilai pokok yang sama: ketuhanan, kemanusiaan, persatuan/kebangsaan, kerakyatan/musyawarah, dan keadilan sosial."
+      },
+
+      // === BAB 3: SOAL 40 - 50 ===
+      {
+        no: 40, bab: "bab3", tag: "Bab 3 • Sumber dari Segala Sumber Hukum",
+        q: "Kedudukan Pancasila sebagai sumber dari segala sumber hukum negara di Indonesia memiliki implikasi yuridis bahwa ...",
+        opts: ["Pancasila berada di bawah Undang-Undang Dasar 1945", "Semua peraturan perundang-undangan tidak boleh bertentangan dengan nilai-nilai Pancasila", "Pancasila hanya berfungsi sebagai simbol seremonial saat upacara", "Peraturan daerah boleh mengesampingkan sila-sila Pancasila", "Hukum adat tidak perlu selaras dengan nilai kemanusiaan"],
+        ans: 1,
+        exp: "Sebagai sumber dari segala sumber hukum (Pasal 2 UU No. 12 Tahun 2011), seluruh produk hukum di Indonesia wajib bersumber dan selaras dengan Pancasila."
+      },
+      {
+        no: 41, bab: "bab3", tag: "Bab 3 • Pancasila sebagai Dasar Negara",
+        q: "Penerapan fungsi Pancasila sebagai dasar negara dalam penyelenggaraan pemerintahan tampak pada tindakan ...",
+        opts: ["Warga bergotong royong membersihkan selokan kampung", "Pemerintah menyusun kebijakan APBN dan undang-undang berdasarkan nilai Pancasila", "Siswa saling menghormati teman yang berbeda agama di kelas", "Masyarakat melestarikan tarian tradisional daerah masing-masing", "Keluarga membiasakan makan malam bersama di rumah"],
+        ans: 1,
+        exp: "Sebagai dasar negara, Pancasila menjadi landasan penyelenggaraan ketatanegaraan, pembuatan kebijakan publik, dan pembentukan peraturan perundang-undangan."
+      },
+      {
+        no: 42, bab: "bab3", tag: "Bab 3 • Pancasila sebagai Pandangan Hidup",
+        q: "Ketika warga suatu desa menyelesaikan sengketa batas tanah melalui musyawarah mufakat secara kekeluargaan tanpa kekerasan, hal tersebut menunjukkan fungsi Pancasila sebagai ...",
+        opts: ["Sumber hukum formal tertulis", "Pandangan hidup bangsa (way of life)", "Alat pertahanan dan keamanan negara", "Perjanjian internasional antarnegara", "Struktur kelembagaan negara"],
+        ans: 1,
+        exp: "Pandangan hidup bangsa berarti nilai Pancasila menjadi pedoman perilaku sehari-hari masyarakat dalam memecahkan persoalan hidup."
+      },
+      {
+        no: 43, bab: "bab3", tag: "Bab 3 • Pancasila sebagai Kepribadian Bangsa",
+        q: "Pancasila berkedudukan sebagai kepribadian bangsa Indonesia, yang berarti Pancasila ...",
+        opts: ["Menjadikan budaya Indonesia sama persis dengan bangsa lain", "Memberikan corak dan ciri khas yang membedakan bangsa Indonesia dari bangsa lain", "Membatasi masyarakat untuk mempelajari ilmu pengetahuan modern", "Hanya berlaku bagi generasi terdahulu sebelum era digital", "Menghapuskan seluruh keragaman budaya daerah"],
+        ans: 1,
+        exp: "Kepribadian bangsa tercermin dari karakter khas Indonesia seperti gotong royong, ramah tamah, religius, dan musyawarah mufakat."
+      },
+      {
+        no: 44, bab: "bab3", tag: "Bab 3 • Cita-cita dan Tujuan Bangsa",
+        q: "Dalam kedudukannya sebagai cita-cita dan tujuan bangsa, Pancasila mengarahkan pembangunan nasional untuk mewujudkan ...",
+        opts: ["Dominasi ekonomi oleh kelompok pemodal besar", "Masyarakat yang adil dan makmur secara material maupun spiritual", "Penyeragaman bahasa daerah menjadi satu bahasa saja", "Perluasan wilayah kekuasaan ke negara tetangga", "Sistem pemerintahan yang terpusat tanpa otonomi daerah"],
+        ans: 1,
+        exp: "Cita-cita dan tujuan nasional tercantum dalam Pembukaan UUD 1945 alinea kedua dan keempat, yaitu mewujudkan masyarakat adil dan makmur berdasarkan Pancasila."
+      },
+      {
+        no: 45, bab: "bab3", tag: "Bab 3 • Evaluasi Produk Hukum Daerah",
+        q: "Apabila sebuah pemerintah daerah menerbitkan peraturan yang diskriminatif terhadap kelompok minoritas tertentu, peraturan tersebut harus dicabut karena bertentangan dengan Pancasila sebagai ...",
+        opts: ["Sumber dari segala sumber hukum negara", "Pedoman tata krama pergaulan internasional", "Instrumen kebijakan moneter bank sentral", "Aturan teknis kepegawaian daerah", "Dokumen sejarah masa penjajahan"],
+        ans: 0,
+        exp: "Peraturan diskriminatif melanggar Sila ke-2 dan Sila ke-5 Pancasila sehingga batal demi hukum karena Pancasila adalah sumber dari segala sumber hukum."
+      },
+      {
+        no: 46, bab: "bab3", tag: "Bab 3 • Solusi Kesenjangan Ekonomi",
+        q: "Gagasan solutif yang paling selaras dengan Sila kelima Pancasila untuk mengatasi permasalahan kesenjangan ekonomi dan kemiskinan di Indonesia adalah ...",
+        opts: ["Memusatkan seluruh pembangunan infrastruktur hanya di pulau Jawa", "Memberdayakan UMKM, koperasi, serta memeratakan akses pendidikan dan kesehatan", "Menghapuskan seluruh program bantuan sosial bagi masyarakat miskin", "Membatasi akses pendidikan tinggi hanya bagi kelompok mampu", "Mengimpor seluruh kebutuhan pangan tanpa memberdayakan petani lokal"],
+        ans: 1,
+        exp: "Pemberdayaan UMKM/koperasi dan pemerataan akses pendidikan-kesehatan mewujudkan keadilan sosial bagi seluruh rakyat Indonesia (Sila ke-5)."
+      },
+      {
+        no: 47, bab: "bab3", tag: "Bab 3 • Solusi Pemberantasan Korupsi",
+        q: "Upaya paling strategis untuk membangun budaya anti-korupsi di kalangan pelajar sesuai nilai-nilai Pancasila adalah ...",
+        opts: ["Membiasakan sikap jujur, disiplin, dan transparan sejak dini di lingkungan sekolah", "Membiarkan praktik menyontek asalkan nilai ujian sekolah tinggi", "Menyerahkan pemberantasan korupsi sepenuhnya kepada aparat tanpa peran warga", "Menghapus pelajaran pendidikan karakter di sekolah", "Mengutamakan kepentingan kelompok sendiri dalam organisasi siswa"],
+        ans: 0,
+        exp: "Korupsi berakar dari ketidakjujuran; pembiasaan integritas, kejujuran, dan transparansi di sekolah menjadi pondasi utama pencegahan korupsi."
+      },
+      {
+        no: 48, bab: "bab3", tag: "Bab 3 • Literasi Digital & Penanganan Hoax",
+        q: "Ketika menerima pesan berantai di media sosial yang berisi isu provokatif SARA tanpa sumber jelas, sikap solutif yang mencerminkan pengamalan Sila ke-2 dan ke-3 adalah ...",
+        opts: ["Langsung membagikan pesan tersebut ke semua grup agar cepat viral", "Memeriksa kebenaran informasi (cek fakta) dan tidak menyebarkan berita bohong", "Menambahkan komentar ujaran kebencian terhadap pihak yang disebut", "Mempercayai seluruh isi pesan karena dikirim oleh kenalan dekat", "Membuat akun anonim untuk membalas provokasi tersebut"],
+        ans: 1,
+        exp: "Prinsip 'saring sebelum sharing' (verifikasi fakta) mencegah penyebaran hoax dan ujaran kebencian demi menjaga persatuan bangsa (Sila ke-3)."
+      },
+      {
+        no: 49, bab: "bab3", tag: "Bab 3 • Gagasan Solutif Kelestarian Lingkungan",
+        q: "Untuk mengatasi pencemaran sungai akibat sampah plastik dan limbah rumah tangga, gagasan solutif berkelanjutan yang sesuai nilai Pancasila adalah ...",
+        opts: ["Membuang sampah pada malam hari agar tidak terlihat petugas", "Menerapkan gerakan 3R (Reduce, Reuse, Recycle), bank sampah, dan sanksi tegas pencemar", "Menutup seluruh aliran sungai dengan beton agar tidak terlihat kotor", "Menunggu bencana banjir terjadi sebelum membersihkan saluran air", "Membakar seluruh sampah plastik di area pemukiman padat"],
+        ans: 1,
+        exp: "Kombinasi kesadaran warga (3R dan bank sampah) serta penegakan hukum yang tegas menjaga kelestarian alam demi keadilan antargenerasi."
+      },
+      {
+        no: 50, bab: "bab3", tag: "Bab 3 • Integrasi Nasional & Keberagaman",
+        q: "Dalam menghadapi tantangan keberagaman suku, agama, ras, dan antargolongan di era modern, gagasan solutif yang paling tepat untuk memperkuat integrasi nasional adalah ...",
+        opts: ["Mengembangkan sikap etnosentrisme agar budaya daerah sendiri mendominasi", "Mengedepankan toleransi aktif, dialog lintas budaya, dan gotong royong dalam bingkai Bhinneka Tunggal Ika", "Membatasi pergaulan hanya dengan teman yang berasal dari daerah yang sama", "Menyeragamkan seluruh adat istiadat daerah menjadi satu budaya tunggal", "Menghindari kerja sama sosial dengan kelompok masyarakat yang berbeda keyakinan"],
+        ans: 1,
+        exp: "Toleransi aktif, kolaborasi lintas golongan, dan semangat Bhinneka Tunggal Ika memperkuat persatuan bangsa (Sila ke-3) tanpa menghilangkan keragaman."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D", "E"];
+    let userAnswers = {};
+    let currentBab = "all";
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const keyword = document.getElementById("search-box").value.toLowerCase().trim();
+      container.innerHTML = "";
+
+      const filtered = QUESTIONS.filter(item => {
+        const matchBab = currentBab === "all" || item.bab === currentBab;
+        const matchText =
+          item.q.toLowerCase().includes(keyword) ||
+          item.tag.toLowerCase().includes(keyword) ||
+          item.exp.toLowerCase().includes(keyword) ||
+          item.opts.some(o => o.toLowerCase().includes(keyword));
+        return matchBab && matchText;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const chosen = userAnswers[item.no];
+        const isAnswered = chosen !== undefined;
+
+        let optsHTML = "";
+        item.opts.forEach((optText, idx) => {
+          let cls = "opt-btn";
+          if (isAnswered) {
+            if (idx === item.ans) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          optsHTML += `
+            <button type="button" class="${cls}" onclick="selectOpt(${item.no}, ${idx})">
+              <span class="opt-letter">${letters[idx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-top">
+            <span class="q-num">Soal No. ${item.no}</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <p class="q-text">${item.q}</p>
+          <div class="options">${optsHTML}</div>
+          <div class="explain-box ${isAnswered ? "show" : ""}" id="exp-${item.no}">
+            <strong>Kunci Jawaban: ${letters[item.ans]}</strong> — ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateScore();
+    }
+
+    function selectOpt(no, idx) {
+      userAnswers[no] = idx;
+      renderQuiz();
+    }
+
+    function updateScore() {
+      let correct = 0;
+      let answered = 0;
+      QUESTIONS.forEach(q => {
+        if (userAnswers[q.no] !== undefined) {
+          answered++;
+          if (userAnswers[q.no] === q.ans) correct++;
+        }
+      });
+      document.getElementById("score-display").textContent =
+        `Skor: ${correct} / 50 (Terjawab: ${answered})`;
+    }
+
+    function revealAll() {
+      QUESTIONS.forEach(q => {
+        if (userAnswers[q.no] === undefined) {
+          userAnswers[q.no] = q.ans;
+        }
+      });
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      renderQuiz();
+    }
+
+    document.getElementById("bab-filters").addEventListener("click", e => {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      e.target.classList.add("active");
+      currentBab = e.target.getAttribute("data-bab");
+      renderQuiz();
+    });
+
+    document.getElementById("search-box").addEventListener("input", renderQuiz);
+
+    renderQuiz();
+  </script>
+</body>
+</html>

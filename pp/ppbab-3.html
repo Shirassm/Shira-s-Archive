@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3: Kedudukan Pancasila &amp; Solusi Permasalahan Bangsa — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, input, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 700px;
+    }
+
+    /* Layout Dua Kolom */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Simulator Interaktif */
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      flex: 1;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-run:hover { opacity: .9; }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+      display: block;
+      line-height: 1.65;
+    }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Grid 2 Kolom */
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Pancasila • Kelas 10 • Bab 03</p>
+      <h1>Kedudukan Pancasila &amp; Solusi Permasalahan Bangsa</h1>
+      <p class="desc">Mencakup kisi-kisi ASAS Soal No. 40–50: Pancasila sebagai dasar negara, sumber dari segala sumber hukum, pandangan hidup, cita-cita &amp; tujuan bangsa, serta gagasan solutif menghadapi kesenjangan ekonomi, hoax, korupsi, pencemaran lingkungan, dan tantangan keberagaman.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Dasar Negara &amp; Sumber Segala Hukum</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Pandangan Hidup, Kepribadian &amp; Tujuan</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Kesenjangan Ekonomi &amp; Anti-Korupsi</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Literasi Digital (Hoax) &amp; Lingkungan</span></a></li>
+          <li><a href="#sub-5"><span class="toc-num">05</span><span>Keberagaman &amp; Integrasi Nasional</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Pancasila sebagai Dasar Negara &amp; Sumber dari Segala Sumber Hukum</h2>
+          <p>Sebagai <strong>Dasar Negara</strong>, Pancasila menjadi fondasi utama dalam mengatur penyelenggaraan ketatanegaraan Indonesia sebagaimana tercantum dalam <strong>Pembukaan UUD NRI Tahun 1945 alinea keempat</strong>.</p>
+          <p>Dalam sistem hukum nasional (<strong>Pasal 2 UU No. 12 Tahun 2011</strong>), Pancasila berkedudukan sebagai <strong>sumber dari segala sumber hukum negara</strong>. Implikasi yuridis (konsekuensi hukumnya) sangat jelas:</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Implikasi Yuridis Pancasila terhadap Produk Hukum (Soal No. 40, 41, 45)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Landasan Filosofis Tertinggi:</strong> Semua peraturan tertulis (UUD 1945, Tap MPR, UU, PP, Perpres, hingga Perda) bersumber dari nilai-nilai Pancasila.</div>
+              <div>• <strong>Batal Demi Hukum jika Bertentangan:</strong> Tidak boleh ada satu pun pasal dalam UU maupun Perda yang bertentangan dengan nilai Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, dan Keadilan Sosial.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Implikasi yuridis dari kedudukan Pancasila sebagai sumber dari segala sumber hukum negara terhadap seluruh produk hukum di Indonesia adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Seluruh peraturan perundang-undangan dari tingkat pusat hingga daerah wajib selaras dan tidak boleh bertentangan dengan nilai-nilai Pancasila</strong>; apabila bertentangan, peraturan tersebut harus dicabut atau dibatalkan.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Pandangan Hidup Bangsa, Kepribadian &amp; Tujuan Pembangunan</h2>
+          <p>Selain sebagai dasar negara, Pancasila juga memiliki fungsi sosial dan filosofis bagi seluruh masyarakat Indonesia (Soal No. 42–44):</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Pandangan Hidup Bangsa (Way of Life)</strong>
+              Pancasila menjadi pedoman sikap dan pegangan dalam memecahkan berbagai persoalan hidup sehari-hari maupun konflik sosial di masyarakat agar tercipta keharmonisan.
+            </div>
+            <div class="principle-item">
+              <strong>2. Kepribadian &amp; Jiwa Bangsa Indonesia</strong>
+              Pancasila memberikan ciri khas dan karakteristik unik bangsa Indonesia (seperti semangat gotong royong, musyawarah mufakat, dan religiusitas) yang membedakannya dari bangsa lain.
+            </div>
+            <div class="principle-item">
+              <strong>3. Cita-cita dan Tujuan Bangsa</strong>
+              Mengarahkan pembangunan nasional untuk mewujudkan masyarakat yang adil dan makmur secara material maupun spiritual berdasarkan Pancasila dan UUD 1945.
+            </div>
+            <div class="principle-item">
+              <strong>4. Perjanjian Luhur Bangsa Indonesia</strong>
+              Kesepakatan final para pendiri bangsa (<em>founding fathers</em>) pada 18 Agustus 1945 yang wajib dijaga dan diamalkan oleh seluruh generasi penerus.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Ketika terjadi perselisihan antarwarga di suatu desa lalu masyarakat menyelesaikannya secara kekeluargaan melalui musyawarah mufakat tanpa kekerasan, sikap tersebut mencerminkan fungsi Pancasila sebagai ...<br>
+            <strong>Pembahasan:</strong> <strong>Pandangan hidup bangsa (<em>way of life</em>)</strong> yang menjadi pedoman nyata dalam bersikap dan menyelesaikan konflik sosial sehari-hari.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Solusi Kesenjangan Ekonomi &amp; Budaya Anti-Korupsi</h2>
+          <p>Dalam menghadapi berbagai tantangan bangsa, nilai-nilai Pancasila menjadi pisau analisis untuk merumuskan solusi yang adil dan berkelanjutan:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Permasalahan Bangsa</th>
+                  <th>Sila Terkait</th>
+                  <th>Gagasan Solutif Berbasis Pancasila (Soal No. 46–48)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kesenjangan Ekonomi &amp; Kemiskinan</strong></td>
+                  <td><strong>Sila ke-5</strong> (Keadilan Sosial)</td>
+                  <td>Pemerataan pembangunan hingga pelosok daerah, pemberdayaan UMKM &amp; koperasi, akses pendidikan/kesehatan merata, serta dukungan terhadap produk dalam negeri.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tindak Pidana Korupsi</strong></td>
+                  <td><strong>Sila ke-1, ke-2 &amp; ke-5</strong></td>
+                  <td>Menanamkan <strong>pendidikan anti-korupsi dan nilai kejujuran/integritas sejak dini</strong> (misalnya kantin kejujuran di sekolah), transparansi anggaran digital, serta penegakan hukum yang tegas dan adil.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Langkah strategis paling efektif untuk menanamkan budaya anti-korupsi kepada generasi muda di lingkungan sekolah sejak dini adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Membiasakan sikap jujur, disiplin, dan bertanggung jawab dalam keseharian</strong> (seperti tidak menyontek saat ujian dan pengelolaan kas kelas secara transparan) yang diintegrasikan dalam pendidikan karakter.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Literasi Digital (Menangkal Hoax) &amp; Kelestarian Lingkungan</h2>
+          <p>Kemajuan teknologi informasi dan industri membawa tantangan baru berupa penyebaran berita bohong (<em>hoax</em>) serta kerusakan lingkungan hidup (Soal No. 48–49):</p>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Gagasan Solutif Berbasis Pancasila (Soal No. 46–50)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-solusi-select" class="sim-select" onchange="runSimSolusi()">
+                <option value="hoax">1. Masalah Hoax &amp; Ujaran Kebencian di Media Sosial</option>
+                <option value="lingkungan">2. Masalah Pencemaran Sungai &amp; Sampah Plastik</option>
+                <option value="korupsi">3. Masalah Penyalahgunaan Wewenang &amp; Korupsi</option>
+                <option value="integrasi">4. Masalah Gesekan Keberagaman SARA di Masyarakat</option>
+              </select>
+            </div>
+            <div id="sim-solusi-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4:</strong> Saat menerima pesan berantai di grup media sosial yang isinya memprovokasi dan belum jelas sumbernya, tindakan solutif yang paling tepat sesuai etika kewarganegaraan digital dan Sila ke-3 Pancasila adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Menerapkan prinsip "saring sebelum sharing"</strong> dengan memeriksa kebenaran informasi melalui sumber resmi (cek fakta) dan tidak ikut menyebarkannya agar persatuan masyarakat tetap terjaga.
+          </div>
+        </article>
+
+        <!-- Sub-bab 5 -->
+        <article id="sub-5" class="sub-section">
+          <span class="sub-badge">Sub-bab 05</span>
+          <h2>Menjaga Keberagaman &amp; Memperkuat Integrasi Nasional</h2>
+          <p>Indonesia adalah bangsa majemuk yang terdiri atas beragam suku, agama, ras, dan antargolongan (SARA). Keberagaman ini merupakan kekayaan bangsa, namun juga rentan memicu perpecahan apabila muncul sikap ekstrem:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>Sikap yang Harus Dihindari</strong>
+              • <strong>Etnosentrisme:</strong> Menganggap suku/budaya sendiri paling unggul dan merendahkan suku lain.<br>
+              • <strong>Primordialisme sempit:</strong> Kesetiaan berlebihan pada kelompok asal sehingga menutup diri dari kerja sama lintas golongan.<br>
+              • <strong>Intoleransi &amp; Diskriminasi:</strong> Memaksakan kehendak atau memperlakukan warga secara tidak adil.
+            </div>
+            <div class="principle-item">
+              <strong>Solusi Berkelanjutan Penguat Integrasi (Soal No. 50)</strong>
+              • Mengamalkan semboyan <strong>Bhinneka Tunggal Ika</strong> dalam pergaulan sehari-hari.<br>
+              • Mengedepankan <strong>toleransi aktif, dialog lintas budaya, dan gotong royong</strong> tanpa membeda-bedakan latar belakang.<br>
+              • Pemerataan keadilan sosial dan akses pembangunan di seluruh wilayah NKRI dari Sabang sampai Merauke.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 5:</strong> Dalam masyarakat yang sangat majemuk, gagasan solutif yang paling tepat dan berkelanjutan untuk memperkuat integrasi nasional sesuai nilai Pancasila adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Menumbuhkan sikap toleransi aktif, menghargai perbedaan budaya, serta membangun ruang kolaborasi gotong royong lintas golongan</strong> dalam kehidupan bermasyarakat.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="pp-bab2.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Sejarah Perumusan Pancasila</a>
+          <a href="ASASPP.html" class="btn-nav primary">Pembahasan 50 Soal ASAS PP <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Sinkronisasi Dark Mode
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    // Simulator Solusi Permasalahan Bangsa
+    function runSimSolusi() {
+      const val = document.getElementById("sim-solusi-select").value;
+      const out = document.getElementById("sim-solusi-out");
+      const data = {
+        hoax:
+          "<strong>Etika Digital &amp; Penanganan Hoax (Sila ke-2 &amp; ke-3):</strong><br>" +
+          "1. Melakukan verifikasi fakta (<em>fact-checking</em>) lewat situs/media kredibel sebelum mempercayai berita.<br>" +
+          "2. Tidak meneruskan (<em>forward</em>) pesan provokatif yang dapat memecah belah persatuan bangsa.<br>" +
+          "3. Menggunakan bahasa yang santun saat berdiskusi di ruang digital.",
+        lingkungan:
+          "<strong>Gagasan Solutif Kelestarian Lingkungan Berkelanjutan (Sila ke-2 &amp; ke-5):</strong><br>" +
+          "1. Menerapkan gerakan <strong>3R (<em>Reduce, Reuse, Recycle</em>)</strong> dan pemilahan sampah dari rumah/sekolah.<br>" +
+          "2. Penegakan hukum tegas terhadap industri yang membuang limbah tanpa pengolahan (IPAL).<br>" +
+          "3. Reboisasi dan pelestarian ekosistem demi hak generasi mendatang.",
+        korupsi:
+          "<strong>Pemberantasan Korupsi Berbasis Nilai Pancasila (Sila ke-1, ke-2 &amp; ke-5):</strong><br>" +
+          "1. Internalisasi nilai integritas dan kejujuran sejak bangku sekolah.<br>" +
+          "2. Digitalisasi layanan publik dan transparansi pengelolaan anggaran.<br>" +
+          "3. Sanksi tegas tanpa pandang bulu untuk memberikan efek jera.",
+        integrasi:
+          "<strong>Penguatan Integrasi Nasional di Tengah Keberagaman (Sila ke-3):</strong><br>" +
+          "1. Menolak sikap etnosentrisme dan diskriminasi terhadap kelompok minoritas.<br>" +
+          "2. Memperbanyak kegiatan sosial bersama (gotong royong) lintas suku dan agama.<br>" +
+          "3. Menjadikan Bhinneka Tunggal Ika sebagai prinsip pemersatu."
+      };
+      out.innerHTML = data[val];
+    }
+    runSimSolusi();
+
+    // Highlight otomatis daftar sub-bab saat di-scroll
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

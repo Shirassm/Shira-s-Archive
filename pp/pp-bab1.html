@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 1: Budaya Taat Hukum &amp; Peraturan Perundang-undangan — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, input, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 700px;
+    }
+
+    /* Layout Dua Kolom */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Simulator Interaktif */
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      flex: 1;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-run:hover { opacity: .9; }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: var(--text);
+      display: none;
+      line-height: 1.6;
+    }
+    .sim-output.show { display: block; }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Grid 2 Kolom */
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    /* Piramida Hierarki Peraturan */
+    .hierarchy-stack {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0;
+    }
+    .h-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .h-step span.rank {
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-right: 8px;
+    }
+    .h-step small {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Pancasila • Kelas 10 • Bab 01</p>
+      <h1>Budaya Taat Hukum &amp; Peraturan Perundang-undangan</h1>
+      <p class="desc">Mencakup kisi-kisi ASAS Soal No. 1–26: pembagian 4 norma, sifat memaksa &amp; sanksi nyata hukum, fungsi hukum, kesadaran hukum, pelanggaran hak vs pengingkaran kewajiban, serta hierarki peraturan UU No. 12 Tahun 2011.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Empat Norma &amp; Sifat Norma Hukum</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Unsur, Tujuan &amp; 4 Fungsi Hukum</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Kesadaran &amp; Perilaku Taat Hukum</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Pelanggaran Hak &amp; Kewajiban</span></a></li>
+          <li><a href="#sub-5"><span class="toc-num">05</span><span>Hierarki Peraturan &amp; Asas Hukum</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Pembagian Empat Norma &amp; Karakteristik Norma Hukum</h2>
+          <p><strong>Norma</strong> adalah aturan atau pedoman tingkah laku manusia dalam hidup bermasyarakat agar tercipta kehidupan yang tertib, harmonis, dan damai. Berdasarkan sumbernya, norma dibagi menjadi empat jenis:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Jenis Norma</th>
+                  <th>Asal Sumber</th>
+                  <th>Bentuk Sanksi bagi Pelanggar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Norma Agama</strong></td>
+                  <td>Wahyu Tuhan YME / kitab suci.</td>
+                  <td>Tidak langsung (dosa dan balasan di akhirat).</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Norma Kesusilaan</strong></td>
+                  <td><strong>Hati nurani</strong> masing-masing manusia.</td>
+                  <td>Rasa bersalah, menyesal, dan gelisah dalam batin.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Norma Kesopanan</strong></td>
+                  <td>Tata pergaulan dan kebiasaan masyarakat setempat.</td>
+                  <td>Cemoohan, celaan, atau dikucilkan oleh masyarakat.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Norma Hukum</strong></td>
+                  <td>Peraturan resmi yang dibuat oleh lembaga negara berwenang.</td>
+                  <td><strong>Tegas dan nyata</strong> (denda, penjara, penyitaan oleh aparat).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Ciri Khas Pembeda Norma Hukum (Soal No. 1–5)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Supremasi Hukum:</strong> Hukum memiliki kedudukan tertinggi dan berlaku bagi semua warga tanpa diskriminasi.</div>
+              <div>• <strong>Sifat Memaksa:</strong> Setiap warga wajib mematuhinya; jika dilanggar, negara berhak memaksa melalui aparat penegak hukum.</div>
+              <div>• <strong>Sanksi Nyata &amp; Tegas:</strong> Hukuman bersifat konkret di dunia (pidana kurungan, denda uang, pencabutan hak), bukan sekadar rasa malu.</div>
+              <div>• <strong>Heteronom:</strong> Aturan datang dari luar diri manusia (pemerintah/negara), bukan dari keinginan pribadi.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Apa perbedaan paling mendasar antara sanksi norma hukum dengan sanksi norma kesusilaan dan norma agama?<br>
+            <strong>Pembahasan:</strong> Sanksi norma hukum bersifat <strong>tegas dan nyata</strong> karena dijatuhkan langsung secara konkret oleh aparat penegak hukum negara (berupa denda atau penjara), sedangkan sanksi kesusilaan berupa penyesalan batin dan agama berupa dosa.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Unsur, Tujuan &amp; Empat Fungsi Hukum dalam Masyarakat</h2>
+          <p>Berdasarkan materi pembelajaran resmi, peraturan hukum tersusun atas empat unsur utama: <strong>(1)</strong> mengatur tingkah laku manusia, <strong>(2)</strong> ditetapkan oleh lembaga resmi yang berwenang, <strong>(3)</strong> bersifat memaksa bagi seluruh masyarakat, dan <strong>(4)</strong> memiliki sanksi tegas bagi pelanggarnya.</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Alat Pengesahan (Legitimasi)</strong>
+              Hukum memberikan pengesahan atau kepastian resmi terhadap aturan maupun hal-hal yang berlaku di masyarakat.
+            </div>
+            <div class="principle-item">
+              <strong>2. Alat Rekayasa Masyarakat (Social Engineering)</strong>
+              Hukum digunakan untuk mengarahkan dan mengubah perilaku masyarakat menuju keadaan yang lebih tertib dan modern.
+            </div>
+            <div class="principle-item">
+              <strong>3. Sarana Pembangunan Masyarakat</strong>
+              Hukum menjadi landasan dan penggerak dalam mewujudkan ketertiban serta kesejahteraan pembangunan nasional.
+            </div>
+            <div class="principle-item">
+              <strong>4. Mengatasi Konflik dalam Masyarakat</strong>
+              Hukum menyediakan jalur penyelesaian sengketa yang adil agar warga tidak main hakim sendiri.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Ketika pemerintah menerbitkan peraturan wajib menggunakan helm berstandar SNI agar perilaku pengendara berubah menjadi lebih aman dan tertib, fungsi hukum yang sedang dijalankan adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Sebagai alat rekayasa masyarakat (<em>social engineering</em>)</strong>, yaitu mengarahkan kebiasaan masyarakat menuju pola perilaku baru yang lebih tertib.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Kesadaran Hukum &amp; Perilaku Taat Hukum di Berbagai Lingkungan</h2>
+          <p><strong>Kesadaran hukum</strong> adalah kemampuan seseorang untuk memahami aturan yang berlaku, membedakan tindakan baik dan buruk, serta menyadari konsekuensi hukum dari setiap perbuatannya.</p>
+          <p><strong>Ciri utama orang yang memiliki kesadaran hukum tinggi (Soal No. 4, 8, 9):</strong> Ia mematuhi aturan <strong>bukan karena takut ada polisi atau sanksi</strong>, melainkan karena dorongan kesadaran diri bahwa ketertiban dibutuhkan demi keamanan dan keadilan bersama.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Lingkungan</th>
+                  <th>Contoh Perilaku Taat Hukum (Soal No. 10 &amp; 14)</th>
+                  <th>Dampak Rendahnya Kesadaran Hukum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Keluarga</strong></td>
+                  <td>Mematuhi nasihat orang tua, menghormati anggota keluarga, menjaga nama baik keluarga.</td>
+                  <td>Timbul perselisihan dan hilangnya keharmonisan di rumah.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sekolah</strong></td>
+                  <td>Datang tepat waktu, memakai seragam sesuai tata tertib, tidak menyontek, tidak melakukan <em>bullying</em>.</td>
+                  <td>Proses belajar terganggu dan meningkatnya pelanggaran tata tertib.</td>
+                </tr>
+                <tr>
+                  <td><strong>Masyarakat</strong></td>
+                  <td>Ikut ronda/siskamling, menjaga kebersihan fasilitas umum, melapor ke RT jika ada tamu menginap 1x24 jam.</td>
+                  <td>Muncul tindakan main hakim sendiri dan keresahan sosial.</td>
+                </tr>
+                <tr>
+                  <td><strong>Berbangsa &amp; Bernegara</strong></td>
+                  <td>Memiliki SIM &amp; STNK saat berkendara, mematuhi rambu lalu lintas, membayar pajak tepat waktu.</td>
+                  <td>Angka kecelakaan dan tindak kriminalitas meningkat drastis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Penyebab utama terjadinya pelanggaran lalu lintas di jalan raya seperti menerobos lampu merah atau melawan arus berdasarkan prinsip ketertiban adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Rendahnya kesadaran hukum dan sikap egois</strong> pengendara yang lebih mementingkan kecepatan pribadi dibanding keselamatan bersama.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Pelanggaran Hak &amp; Pengingkaran Kewajiban Warga Negara</h2>
+          <p>Hak dan kewajiban warga negara bersifat timbal balik. Pelanggaran terhadap keduanya terjadi karena dua faktor utama:</p>
+          <p>• <strong>Faktor Internal (dari dalam diri):</strong> Sikap egois/mementingkan diri sendiri, rendahnya kesadaran berbangsa dan bernegara, serta sikap tidak toleran.<br>
+          • <strong>Faktor Eksternal (dari luar diri):</strong> Penyalahgunaan kekuasaan, ketidaktegasan aparat penegak hukum, kesenjangan sosial-ekonomi, dan penyalahgunaan teknologi.</p>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Analisis Kasus: Pelanggaran Hak vs Pengingkaran Kewajiban (Soal No. 15–21)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-kasus-select" class="sim-select">
+                <option value="k1">Kasus 1: Tidak membayar pajak dan merusak halte bus</option>
+                <option value="k2">Kasus 2: Pembungkaman kebebasan berpendapat &amp; main hakim sendiri</option>
+                <option value="k3">Kasus 3: Membuang sampah sembarangan ke sungai</option>
+                <option value="k4">Kasus 4: Anak usia sekolah terpaksa bekerja &amp; tidak mendapat pendidikan</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimKasus()"><i data-lucide="play"></i> Analisis Kasus</button>
+            </div>
+            <div id="sim-kasus-out" class="sim-output"></div>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Upaya Penanganan oleh Pemerintah (Preventif vs Represif)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Upaya Preventif (Pencegahan):</strong> Pendidikan karakter &amp; kesadaran hukum sejak dini, sosialisasi peraturan, dan pengawasan ketat.</div>
+              <div>• <strong>Upaya Represif (Penindakan):</strong> Penegakan supremasi hukum secara adil dan pemberian sanksi tegas oleh lembaga penegak hukum (Polisi, Jaksa, Hakim, KPK).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sub-bab 5 -->
+        <article id="sub-5" class="sub-section">
+          <span class="sub-badge">Sub-bab 05</span>
+          <h2>Hierarki Peraturan Perundang-undangan &amp; Asas Hukum</h2>
+          <p><strong>Pancasila</strong> berkedudukan sebagai <strong>sumber dari segala sumber hukum negara</strong> (berada di atas seluruh peraturan tertulis). Adapun tata urutan peraturan perundang-undangan tertulis di Indonesia diatur dalam <strong>UU No. 12 Tahun 2011</strong> dari yang tertinggi hingga terendah:</p>
+
+          <div class="hierarchy-stack">
+            <div class="h-step"><div><span class="rank">1</span> UUD Negara Republik Indonesia Tahun 1945</div><small>Hukum Dasar Tertulis Tertinggi</small></div>
+            <div class="h-step"><div><span class="rank">2</span> Ketetapan Majelis Permusyawaratan Rakyat (Tap MPR)</div><small>Putusan MPR</small></div>
+            <div class="h-step"><div><span class="rank">3</span> Undang-Undang (UU) / Peraturan Pemerintah Pengganti UU (Perpu)</div><small>Setara dalam hierarki</small></div>
+            <div class="h-step"><div><span class="rank">4</span> Peraturan Pemerintah (PP)</div><small>Menjalankan UU sebagaimana mestinya</small></div>
+            <div class="h-step"><div><span class="rank">5</span> Peraturan Presiden (Perpres)</div><small>Ditetapkan oleh Presiden</small></div>
+            <div class="h-step"><div><span class="rank">6</span> Peraturan Daerah (Perda) Provinsi</div><small>DPRD Provinsi + Gubernur</small></div>
+            <div class="h-step"><div><span class="rank">7</span> Peraturan Daerah (Perda) Kabupaten/Kota</div><small>DPRD Kab/Kota + Bupati/Wali Kota</small></div>
+          </div>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>Asas Lex Superior Derogat Legi Inferiori (Soal No. 22–23)</strong>
+              Peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah. Jika sebuah <strong>Perda bertentangan dengan UU atau UUD 1945</strong>, maka Perda tersebut <strong>tidak berlaku / batal demi hukum</strong> dan dapat dibatalkan melalui uji materiil di Mahkamah Agung (MA).
+            </div>
+            <div class="principle-item">
+              <strong>Dasar Hukum Penerbitan Perpu (Soal No. 25)</strong>
+              Berdasarkan <strong>Pasal 22 UUD NRI Tahun 1945</strong>, Presiden berhak menetapkan Perpu dalam <strong>hal ihwal kegentingan yang memaksa (keadaan darurat)</strong>, dengan syarat harus mendapat persetujuan DPR pada masa sidang berikutnya.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4:</strong> Apabila ditemukan sebuah Peraturan Daerah (Perda) yang isinya bertentangan dengan Undang-Undang (UU) di atasnya, konsekuensi hukum yang terjadi berdasarkan asas sinkronisasi peraturan adalah ...<br>
+            <strong>Pembahasan:</strong> <strong>Perda tersebut kehilangan kekuatan mengikat / dapat dibatalkan</strong> karena melanggar asas <em>lex superior derogat legi inferiori</em> (peraturan lebih rendah tidak boleh bertentangan dengan peraturan lebih tinggi).
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="../index.html" class="btn-nav"><i data-lucide="layout-grid"></i> Daftar Mata Pelajaran</a>
+          <a href="pp-bab2.html" class="btn-nav primary">Bab Selanjutnya: Sejarah Perumusan Pancasila <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Sinkronisasi Dark Mode
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    // Simulator Analisis Kasus Hak & Kewajiban
+    function runSimKasus() {
+      const val = document.getElementById("sim-kasus-select").value;
+      const out = document.getElementById("sim-kasus-out");
+      out.classList.add("show");
+      const data = {
+        k1: "<strong>Kategori: Pengingkaran Kewajiban Warga Negara.</strong><br>Alasan: Warga negara mengingkari kewajiban konstitusionalnya dalam membayar pajak (Pasal 23A UUD 1945) dan kewajiban menjaga fasilitas publik.",
+        k2: "<strong>Kategori: Pelanggaran Hak Warga Negara.</strong><br>Alasan: Merampas hak konstitusional warga untuk menyampaikan pendapat (Pasal 28E) serta hak atas perlindungan hukum dan rasa aman.",
+        k3: "<strong>Kategori: Pengingkaran Kewajiban di Lingkungan Masyarakat.</strong><br>Alasan: Setiap warga wajib menjaga kelestarian lingkungan; mengabaikannya merugikan orang lain (memicu banjir dan pencemaran).",
+        k4: "<strong>Kategori: Pelanggaran Hak Warga Negara (Faktor Eksternal Kesenjangan Ekonomi).</strong><br>Alasan: Melanggar hak anak untuk memperoleh pendidikan dasar yang layak sesuai Pasal 31 UUD NRI Tahun 1945."
+      };
+      out.innerHTML = data[val];
+    }
+
+    // Highlight otomatis daftar sub-bab saat di-scroll
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
