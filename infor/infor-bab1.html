@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 1: Berpikir Komputasional, Algoritma &amp; Struktur Data — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, input, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Simulator Interaktif */
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px;
+      border-radius: 11px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      white-space: pre;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-input, .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 130px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-run:hover { opacity: .9; }
+    .btn-run.alt {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    /* Tabel & Grid */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Informatika • Kelas 10 • Bab 01</p>
+      <h1>Berpikir Komputasional, Algoritma &amp; Struktur Data</h1>
+      <p class="desc">Empat fondasi berpikir komputasional (Dekomposisi, Pengenalan Pola, Abstraksi, Algoritma), algoritma pencarian (Sequential vs Binary Search), pengurutan data (Selection, Insertion, Bubble Sort), serta struktur data Stack (LIFO) dan Queue (FIFO).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>4 Pilar Berpikir Komputasional</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Pencarian: Sequential vs Binary Search</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Pengurutan: Selection, Insertion &amp; Bubble</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Struktur Data: Stack (LIFO) vs Queue (FIFO)</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Empat Pilar Berpikir Komputasional (Computational Thinking)</h2>
+          <p><strong>Berpikir Komputasional</strong> adalah cara memecahkan masalah yang kompleks secara logis dan terstruktur layaknya cara kerja ilmuwan komputer. Perhatikan bahwa <em>Intuisi Bebas</em> <strong>bukan</strong> bagian dari pilar utama berpikir komputasional.</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Dekomposisi (Decomposition)</strong>
+              Memecah masalah atau proyek besar yang rumit menjadi bagian-bagian kecil agar mudah dikelola. <em>Contoh:</em> Panitia acara sekolah membagi tugas menjadi seksi acara, perlengkapan, konsumsi, dan humas.
+            </div>
+            <div class="principle-item">
+              <strong>2. Pengenalan Pola (Pattern Recognition)</strong>
+              Mengamati kesamaan, tren, atau keteraturan dari kejadian berulang untuk mengambil keputusan. <em>Contoh:</em> Petugas perpustakaan menambah staf pada jam istirahat dan sehari setelah tugas guru diberikan karena antrean selalu memuncak di waktu tersebut.
+            </div>
+            <div class="principle-item">
+              <strong>3. Abstraksi (Abstraction)</strong>
+              Menyaring informasi inti yang penting dan mengabaikan detail yang tidak relevan. <em>Contoh:</em> Google Maps hanya menampilkan jalan utama dan estimasi waktu tanpa menggambar bentuk setiap pohon dan rumah warga.
+            </div>
+            <div class="principle-item">
+              <strong>4. Algoritma (Algorithm)</strong>
+              Menyusun urutan langkah-langkah logis dan sistematis untuk menyelesaikan masalah dari awal hingga akhir.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1 (Soal No. 16):</strong> Aplikasi peta digital menampilkan jalan utama dan estimasi waktu tanpa menampilkan bentuk setiap pohon dan bangunan secara rinci. Prinsip berpikir komputasional yang diterapkan adalah?<br>
+            <strong>Pembahasan:</strong> <strong>Abstraksi</strong>, karena sistem fokus menyisakan informasi utama yang dibutuhkan pengguna (rute dan waktu tempuh) dan mengabaikan detail visual yang tidak relevan.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Algoritma Pencarian: Sequential Search vs Binary Search</h2>
+          <p>Dalam mengolah kumpulan data, terdapat dua metode pencarian utama dengan syarat dan kecepatan yang sangat berbeda:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Metode Pencarian</th>
+                  <th>Syarat Data</th>
+                  <th>Cara Kerja &amp; Efisiensi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sequential Search</strong><br>(Pencarian Beruntun)</td>
+                  <td>Bisa digunakan pada <strong>data acak maupun terurut</strong>.</td>
+                  <td>Memeriksa elemen <strong>satu per satu dari awal sampai akhir</strong> hingga data ditemukan. Lambat jika data sangat banyak.</td>
+                </tr>
+                <tr>
+                  <td><strong>Binary Search</strong><br>(Pencarian Bagi Dua)</td>
+                  <td><strong>WAJIB sudah terurut</strong> (kecil ke besar atau sebaliknya).</td>
+                  <td>Membelah ruang pencarian <strong>menjadi dua bagian di titik tengah (midpoint)</strong> pada setiap langkah. Jauh lebih cepat pada data besar.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Hitung Langkah Sequential vs Binary Search (Soal No. 12)</span>
+            </div>
+            <pre class="code-block">Data terurut: [ 3, 7, 12, 18, 25, 31, 40 ]   (7 elemen)
+Target dicari: 31  ->  Bandingkan jumlah langkah keduanya!</pre>
+            <div class="sim-controls">
+              <select id="sim-search-target" class="sim-select">
+                <option value="31">Cari angka 31 (Soal No. 12)</option>
+                <option value="18">Cari angka 18 (Tengah)</option>
+                <option value="40">Cari angka 40 (Paling kanan)</option>
+                <option value="3">Cari angka 3 (Paling kiri)</option>
+                <option value="25">Cari angka 25</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimSearch()"><i data-lucide="play"></i> Bandingkan Langkah</button>
+            </div>
+            <div id="sim-search-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2 (Soal No. 12):</strong> Diketahui data terurut <code>3, 7, 12, 18, 25, 31, 40</code>. Jika kita mencari angka <code>31</code> menggunakan <em>Sequential Search</em> dan <em>Binary Search</em>, berapa selisih jumlah perbandingan elemen hingga angka <code>31</code> ditemukan?<br>
+            <strong>Pembahasan:</strong> <strong>4 kali</strong>.<br>
+            • <strong>Sequential Search</strong> memeriksa dari kiri: <code>3 → 7 → 12 → 18 → 25 → 31</code> = <strong>6 kali</strong> perbandingan.<br>
+            • <strong>Binary Search</strong> membelah dua dari tengah: tengah pertama <code>18</code> (karena <code>31 &gt; 18</code>, ambil sisi kanan <code>25, 31, 40</code>) → tengah kedua langsung ketemu <code>31</code> = <strong>2 kali</strong> perbandingan.<br>
+            • Selisih perbandingan = <code>6 - 2 = 4 kali</code>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Algoritma Pengurutan: Selection, Insertion &amp; Bubble Sort</h2>
+          <p>Soal ujian sering menguji perbedaan mekanisme kerja tiga algoritma pengurutan dasar berikut:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Algoritma Sorting</th>
+                  <th>Mekanisme Kerja Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Selection Sort</strong></td>
+                  <td>Mencari nilai <strong>terkecil (minimum)</strong> dari bagian yang belum terurut, lalu <strong>menukarnya dengan elemen paling depan</strong> pada setiap putaran (<em>pass</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Insertion Sort</strong></td>
+                  <td>Mengambil <strong>satu per satu elemen</strong> lalu <strong>menyisipkannya pada posisi yang tepat</strong> di bagian list yang sudah terurut (mirip menyusun kartu di tangan).</td>
+                </tr>
+                <tr>
+                  <td><strong>Bubble Sort</strong></td>
+                  <td>Berulang kali membandingkan dan <strong>menukar dua elemen yang berdampingan</strong> apabila urutannya salah hingga seluruh data terurut.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Selection Sort Pass-by-Pass (Soal No. 23)</span>
+            </div>
+            <pre class="code-block">Data awal: [ 5, 2, 8, 1 ]  (Urutkan dari kecil ke besar)</pre>
+            <div class="sim-controls">
+              <select id="sim-sort-pass" class="sim-select">
+                <option value="1">Setelah Pass 1 (Soal No. 23)</option>
+                <option value="2">Setelah Pass 2</option>
+                <option value="3">Setelah Pass 3 (Terurut Final)</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimSort()"><i data-lucide="play"></i> Lihat Hasil Pass</button>
+            </div>
+            <div id="sim-sort-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3 (Soal No. 23):</strong> Mengurutkan deretan angka <code>5, 2, 8, 1</code> dari kecil ke besar menggunakan algoritma <em>Selection Sort</em>. Bagaimana susunan angka setelah putaran (<em>pass</em>) pertama selesai?<br>
+            <strong>Pembahasan:</strong> <strong><code>1, 2, 8, 5</code></strong>. Pada putaran pertama, Selection Sort mencari angka terkecil dari seluruh deret (yaitu <code>1</code>) lalu menukar posisinya dengan angka paling depan (<code>5</code>).
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Struktur Data: Stack (LIFO) vs Queue (FIFO)</h2>
+          <p>Perbedaan prinsip keluar-masuk data pada <strong>Stack</strong> dan <strong>Queue</strong> merupakan materi langganan yang wajib dihafal beserta istilah operasinya:</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Perbandingan Kunci Stack vs Queue</strong>
+            <div class="formula-grid">
+              <div>• <strong>Stack (Tumpukan) — LIFO (<em>Last In First Out</em>):</strong><br>Data yang <strong>terakhir masuk</strong> akan <strong>pertama kali keluar</strong>.<br>Operasi masuk: <strong><code>Push</code></strong> | Operasi keluar: <strong><code>Pop</code></strong>.<br><em>Contoh nyata:</em> Fitur <strong>Undo</strong> di Word &amp; tombol <strong>Back</strong> pada browser.</div>
+              <div>• <strong>Queue (Antrean) — FIFO (<em>First In First Out</em>):</strong><br>Data yang <strong>pertama masuk</strong> akan <strong>pertama kali keluar</strong>.<br>Operasi masuk: <strong><code>Enqueue</code></strong> | Operasi keluar: <strong><code>Dequeue</code></strong>.<br><em>Contoh nyata:</em> Antrean pencetakan dokumen (<strong>Printer Queue</strong>).</div>
+            </div>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Interaktif Stack (Push / Pop)</span>
+            </div>
+            <div class="sim-controls">
+              <input id="sim-stack-item" class="sim-input" type="text" placeholder="Nama aksi (mis: Ketik Teks)" value="Hapus Paragraf">
+              <button class="btn-run" type="button" onclick="stackPush()"><i data-lucide="arrow-down-to-line"></i> Push (Masuk)</button>
+              <button class="btn-run alt" type="button" onclick="stackPop()"><i data-lucide="arrow-up-from-line"></i> Pop / Undo (Keluar)</button>
+            </div>
+            <div id="sim-stack-out" class="sim-output show"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4 (Soal No. 34, 42, 84, 90):</strong> Struktur data apakah yang digunakan untuk fitur <em>Undo</em> pada pengolah kata serta tombol <em>Back</em> pada browser, dan apa nama operasi untuk memasukkan serta mengeluarkan elemen teratasnya?<br>
+            <strong>Pembahasan:</strong> <strong>Stack (Tumpukan)</strong> yang menerapkan prinsip <strong>LIFO</strong>. Operasi memasukkan elemen baru disebut <strong>Push</strong>, sedangkan operasi menghapus/mengeluarkan elemen teratas disebut <strong>Pop</strong>.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="../index.html" class="btn-nav"><i data-lucide="layout-grid"></i> Daftar Mata Pelajaran</a>
+          <a href="infor-bab2.html" class="btn-nav primary">Bab Selanjutnya: TIK &amp; Microsoft Word <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    // Simulator 1: Sequential vs Binary Search
+    function runSimSearch() {
+      const arr = [3, 7, 12, 18, 25, 31, 40];
+      const target = parseInt(document.getElementById("sim-search-target").value, 10);
+      const out = document.getElementById("sim-search-out");
+      out.classList.add("show");
+
+      // Sequential
+      let seqSteps = 0;
+      const seqTrace = [];
+      for (let i = 0; i < arr.length; i++) {
+        seqSteps++;
+        seqTrace.push(arr[i]);
+        if (arr[i] === target) break;
+      }
+
+      // Binary
+      let low = 0, high = arr.length - 1, binSteps = 0;
+      const binTrace = [];
+      while (low <= high) {
+        binSteps++;
+        const mid = Math.floor((low + high) / 2);
+        binTrace.push(arr[mid]);
+        if (arr[mid] === target) break;
+        if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+      }
+
+      const diff = Math.abs(seqSteps - binSteps);
+      out.innerHTML =
+        "> Sequential Search: [" + seqTrace.join(" -> ") + "] = " + seqSteps + " perbandingan<br>" +
+        "> Binary Search    : [" + binTrace.join(" -> ") + "] = " + binSteps + " perbandingan<br>" +
+        "> Selisih jumlah perbandingan = " + diff + " kali";
+    }
+    runSimSearch();
+
+    // Simulator 2: Selection Sort
+    function runSimSort() {
+      const p = document.getElementById("sim-sort-pass").value;
+      const out = document.getElementById("sim-sort-out");
+      out.classList.add("show");
+      const info = {
+        "1": "> Pass 1: Nilai terkecil adalah 1 -> ditukar dengan 5 di depan => [ 1, 2, 8, 5 ]",
+        "2": "> Pass 2: Nilai terkecil sisa [2, 8, 5] adalah 2 -> tetap => [ 1, 2, 8, 5 ]",
+        "3": "> Pass 3: Nilai terkecil sisa [8, 5] adalah 5 -> ditukar 8 => [ 1, 2, 5, 8 ] (Selesai!)"
+      };
+      out.textContent = info[p];
+    }
+
+    // Simulator 3: Stack
+    const stackData = ["Buka Dokumen", "Tulis Judul"];
+    function renderStack(msg) {
+      const out = document.getElementById("sim-stack-out");
+      out.innerHTML =
+        "> Isi Stack (Bawah -> Atas): [ " + (stackData.length ? stackData.join(" | ") : "KOSONG") + " ]<br>" +
+        "> Status: " + msg;
+    }
+    function stackPush() {
+      const inp = document.getElementById("sim-stack-item");
+      const val = inp.value.trim() || "Aksi Baru";
+      stackData.push(val);
+      inp.value = "";
+      renderStack("Push('" + val + "') -> Masuk ke posisi paling atas (LIFO).");
+    }
+    function stackPop() {
+      if (!stackData.length) {
+        renderStack("Stack Underflow! Tumpukan sudah kosong.");
+        return;
+      }
+      const popped = stackData.pop();
+      renderStack("Pop() -> '" + popped + "' dikeluarkan lebih dulu (Undo terakhir!).");
+    }
+    renderStack("Siap menerima operasi Push / Pop.");
+
+    // Scrollspy TOC
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>

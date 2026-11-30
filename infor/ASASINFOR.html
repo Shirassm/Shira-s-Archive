@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembahasan 100 Soal ASAS Informatika — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd; --surface: #fff; --surface2: #edf4fd;
+      --text: #25334a; --muted: #718099; --line: #e3eaf4;
+      --blue: #537fda; --blue2: #e8f0ff;
+      --green: #22966a; --green-bg: rgba(55,167,125,.13);
+      --red: #d95353; --red-bg: rgba(224,116,116,.13);
+      --shadow: 0 12px 36px rgba(48,79,129,.07);
+    }
+    body.dark {
+      --bg: #101827; --surface: #192437; --surface2: #202e45;
+      --text: #eef4ff; --muted: #a7b5cb; --line: #344159;
+      --blue: #8bb3ff; --blue2: #263d65;
+      --green: #4ade80; --green-bg: rgba(74,222,128,.14);
+      --red: #f87171; --red-bg: rgba(248,113,113,.14);
+      --shadow: 0 12px 36px rgba(0,0,0,.17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.65; transition: background .25s, color .25s; }
+    button, input { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--blue); color: #fff; }
+    .brand-mark svg { width: 21px; }
+    .icon-button { width: 41px; height: 41px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); display: grid; place-items: center; }
+    .icon-button svg { width: 19px; }
+    .reader-top { padding: 34px 0 20px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); text-decoration: none; font-weight: 700; font-size: 13px; margin-bottom: 16px; }
+    .back-link svg { width: 17px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
+    .reader-top h1 { font-size: clamp(26px,4vw,38px); letter-spacing: -.04em; line-height: 1.2; margin: 0 0 10px; font-weight: 800; }
+    .reader-top p.desc { color: var(--muted); font-size: 14px; margin: 0; max-width: 720px; }
+    .toolbar { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 24px; display: grid; gap: 14px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill { border: 1px solid var(--line); background: var(--surface2); color: var(--muted); padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700; transition: all .2s; }
+    .pill:hover { color: var(--text); border-color: var(--blue); }
+    .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .search-wrap { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 0 12px; min-width: 250px; flex: 1; max-width: 340px; }
+    .search-wrap svg { width: 16px; color: var(--muted); }
+    .search-wrap input { border: 0; background: transparent; outline: 0; color: var(--text); height: 38px; width: 100%; font-size: 13px; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-mode { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--blue); background: var(--blue2); color: var(--blue); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
+    .btn-mode.active { background: var(--blue); color: #fff; }
+    .btn-mode svg { width: 15px; }
+    .score-badge { font-size: 12.5px; font-weight: 800; color: var(--blue); background: var(--surface2); padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line); }
+    .quiz-list { display: grid; gap: 18px; padding-bottom: 50px; }
+    .q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-num { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--blue); background: var(--blue2); padding: 4px 11px; border-radius: 20px; }
+    .q-cat { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .q-text { font-size: 14.5px; font-weight: 600; margin: 0 0 14px; color: var(--text); white-space: pre-line; }
+    .opt-grid { display: grid; gap: 8px; }
+    .opt-btn { width: 100%; text-align: left; display: flex; align-items: start; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface2); color: var(--text); font-size: 13.5px; line-height: 1.45; transition: all .18s; }
+    .opt-btn:hover { border-color: var(--blue); }
+    .opt-letter { font-weight: 800; color: var(--blue); min-width: 20px; }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-bg); }
+    .opt-btn.correct .opt-letter { color: var(--green); }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+    .opt-btn.wrong .opt-letter { color: var(--red); }
+    .explain-box { margin-top: 14px; padding: 13px 16px; border-radius: 11px; background: var(--surface2); border-left: 4px solid var(--green); font-size: 13px; display: none; }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--green); }
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 70px; }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+    .btn-nav.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-nav svg { width: 17px; }
+    .footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 12px; }
+    .footer .wrap { display: flex; justify-content: space-between; gap: 12px; }
+    @media (max-width: 640px) { .wrap { padding: 0 18px; } .q-card { padding: 18px; } .search-wrap { max-width: 100%; width: 100%; } .bottom-nav { flex-direction: column; align-items: stretch; } .btn-nav { justify-content: center; } .footer .wrap { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark"><i data-lucide="book-open"></i></span><span>Shira's Archive</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" title="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="infor-bab4.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Bab 4: Jaringan &amp; Keamanan Digital</a>
+      <p class="eyebrow">Informatika • Kelas 10 • Bank Soal &amp; Pembahasan</p>
+      <h1>Pembahasan 100 Soal Latihan ASAS Informatika</h1>
+      <p class="desc">Bank lengkap 100 soal latihan ASAS Informatika Kelas X. Klik salah satu pilihan untuk menguji jawabanmu, atau aktifkan mode baca semua kunci jawaban untuk review cepat sebelum ujian.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill active" type="button" data-cat="all">Semua (100)</button>
+          <button class="pill" type="button" data-cat="1">Bab 1: CT, Algoritma &amp; Struktur Data (18)</button>
+          <button class="pill" type="button" data-cat="2">Bab 2: TIK &amp; Microsoft Word (50)</button>
+          <button class="pill" type="button" data-cat="3">Bab 3: Sistem Komputer (15)</button>
+          <button class="pill" type="button" data-cat="4">Bab 4: Jaringan &amp; Keamanan Digital (17)</button>
+        </div>
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input id="q-search" type="search" placeholder="Cari kata kunci (misal: Ctrl, Binary, Stack, RAM)...">
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="action-group">
+          <button id="toggle-all-keys" class="btn-mode" type="button"><i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span></button>
+          <button id="reset-quiz" class="pill" type="button">Reset Jawaban</button>
+        </div>
+        <div id="score-info" class="score-badge">Terjawab: 0 / 100 • Benar: 0</div>
+      </div>
+    </div>
+
+    <div id="quiz-container" class="quiz-list"></div>
+
+    <div class="bottom-nav">
+      <a href="infor-bab4.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab 4: Jaringan &amp; Keamanan Digital</a>
+      <a href="../index.html" class="btn-nav primary"><i data-lucide="layout-grid"></i> Selesai • Kembali ke Daftar Mata Pelajaran</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><span>© Shira's Archive</span><span>Belajar sedikit demi sedikit, setiap hari.</span></div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const D = [
+      [1,2,"Saat mengedit naskah di Microsoft Word, kombinasi tombol keyboard yang tepat untuk membatalkan perintah atau tindakan yang baru saja dilakukan adalah...","Ctrl + Z",["Ctrl + Y","Ctrl + X","Ctrl + V","Ctrl + C"],"Ctrl + Z berfungsi untuk Undo (membatalkan tindakan terakhir), sedangkan Ctrl + Y untuk Redo."],
+      [2,2,"Rina menggunakan Microsoft Excel untuk mengolah laporan kas kelas, sementara Dika menulis sintaks algoritma pemrograman Python untuk membuat sistem kasir. Pernyataan yang tepat mengenai aktivitas keduanya adalah...","Rina menerapkan TIK karena menggunakan aplikasi yang sudah ada, sedangkan Dika menerapkan Informatika karena merancang algoritma dan solusi computational",["Rina menerapkan Informatika karena menghasilkan dokumen, Dika menerapkan TIK karena menggunakan laptop","Keduanya hanya menerapkan TIK karena sama-sama memakai perangkat komputer","Rina menerapkan Informatika karena berhubungan dengan angka, Dika menerapkan TIK karena membuat tampilan aplikasi","Keduanya tidak menerapkan TIK maupun Informatika"],"TIK berfokus pada penggunaan aplikasi siap pakai, sedangkan Informatika merancang algoritma dan solusi komputasional."],
+      [3,2,"Fitur pada Microsoft Word yang berfungsi untuk menggabungkan beberapa sel berdekatan pada tabel menjadi satu sel yang utuh dinamakan...","Merge Cells",["Split Cells","AutoFit Table","Table Styles","Insert Table"],"Merge Cells menggabungkan beberapa sel menjadi satu, kebalikannya Split Cells memecah satu sel."],
+      [4,4,"Sebuah kota pintar memanfaatkan sensor lalu lintas dan AI untuk mengurangi kemacetan serta memantau kesehatan lansia secara otomatis demi kesejahteraan warga. Hal ini merupakan wujud penerapan dari konsep...","Society 5.0 yang berpusat pada manusia dengan mengintegrasikan ruang siber dan fisik",["Revolusi Industri 4.0 yang berfokus pada efisiensi pabrik semata","Otomatisasi Industri 3.0 tanpa keterlibatan internet","E-Commerce terpadu berbasis internet nirkabel","Digitalisasi manual skala terbatas"],"Society 5.0 mengintegrasikan teknologi siber (AI/IoT) dan dunia fisik yang berpusat pada kesejahteraan manusia."],
+      [5,2,"Untuk mengatur jarak spasi antar baris kalimat dalam suatu paragraf di Microsoft Word, fitur yang digunakan adalah...","Line Spacing",["Character Spacing","Text Alignment","Paragraph Margin","First Line Indent"],"Line Spacing mengatur jarak vertikal antar baris kalimat di dalam paragraf."],
+      [6,2,"Fungsi dari tombol shortcut Ctrl + K pada Microsoft Word maupun aplikasi pengolah kata lainnya adalah...","Menyisipkan tautan (Hyperlink) pada teks yang dipilih",["Membuat huruf cetak miring (Italic)","Menambah garis bawah pada teks","Mengunci dokumen agar tidak bisa diedit","Mengubah rata teks menjadi rata tengah"],"Ctrl + K membuka jendela Insert Hyperlink untuk menyisipkan tautan web atau dokumen."],
+      [7,1,"Panitia kegiatan sekolah membagi pengerjaan acara yang rumit menjadi seksi acara, perlengkapan, konsumsi, dan humas. Langkah ini menerapkan prinsip berpikir komputasional yaitu...","Dekomposisi",["Abstraksi","Algoritma","Pengenalan Pola","Evaluasi"],"Memecah tugas/masalah besar yang kompleks menjadi bagian-bagian kecil adalah Dekomposisi."],
+      [8,2,"Pilihan pengaturan halaman pada Microsoft Word untuk mengubah posisi cetak lembar kerja menjadi melebar secara mendatar/horizontal adalah...","Landscape",["Portrait","Margin Custom","Executive","Legal"],"Landscape mencetak melebar mendatar (horizontal), sedangkan Portrait tegak (vertikal)."],
+      [9,3,"Apabila sebuah komputer dinyalakan dan perangkat kerasnya berfungsi normal tetapi belum terpasang Sistem Operasi (OS), maka...","Komputer tidak dapat digunakan secara normal karena tidak ada perangkat lunak yang mengelola hardware dan memberi instruksi",["Komputer tetap dapat digunakan untuk mengetik dokumen","Komputer hanya dapat terhubung ke jaringan internet tanpa membuka browser","Komputer akan mengunduh sistem operasi secara otomatis dari RAM","Komputer langsung mengalami kerusakan permanen pada processor"],"Sistem Operasi adalah pengelola utama sumber daya hardware dan jembatan agar aplikasi dapat berjalan."],
+      [10,1,"Metode pencarian yang paling efisien untuk mencari sebuah data pada sekumpulan data yang sudah terurut dari kecil ke besar adalah...","Binary Search, karena membagi ruang pencarian menjadi dua bagian pada setiap langkah",["Sequential Search, karena memeriksa satu per satu elemen secara berurutan","Selection Sort, karena membandingkan nilai terkecil","Bubble Search, karena menukar elemen berdekatan","Random Search, karena memilih data secara acak"],"Pada data terurut, Binary Search membelah ruang pencarian menjadi dua di setiap langkah sehingga jauh lebih cepat."],
+      [11,2,"Fitur 'Drop Cap' pada aplikasi Microsoft Word digunakan oleh pembuat dokumen untuk...","Membuat huruf pertama pada awal paragraf berukuran besar mencakup beberapa baris",["Mengubah seluruh teks menjadi huruf besar","Menambahkan catatan kecil di bagian bawah setiap halaman","Menghapus paragraf yang tidak diinginkan secara otomatis","Memberikan efek bayangan pada seluruh teks"],"Drop Cap memperbesar huruf kapital pertama di awal paragraf seperti tampilan koran atau majalah."],
+      [12,1,"Perhatikan urutan data terurut berikut: 3, 7, 12, 18, 25, 31, 40. Jika kita mencari angka 31 menggunakan Sequential Search dan Binary Search, berapa selisih jumlah perbandingan elemen hingga angka 31 ditemukan?","4 kali",["1 kali","2 kali","5 kali","6 kali"],"Sequential butuh 6 langkah (3→7→12→18→25→31), Binary butuh 2 langkah (tengah 18 → tengah kanan 31). Selisih = 6 - 2 = 4 kali."],
+      [13,2,"Ekstensi file standar untuk dokumen yang dibuat dan disimpan menggunakan Microsoft Word versi 2007 sampai versi terbaru adalah...",".docx",[" .doc",".txt",".xls",".pdf"],"Sejak Microsoft Word 2007 ke atas, format file standar berbasis XML memakai ekstensi .docx."],
+      [14,1,"Struktur data yang menerapkan prinsip FIFO (First In First Out) di mana data yang pertama masuk akan pertama kali dikeluarkan adalah...","Queue",["Stack","Array","Tree","Graph"],"Queue (antrean) bekerja dengan prinsip FIFO: yang masuk pertama akan dilayani/keluar pertama."],
+      [15,2,"Fitur pada Microsoft Word yang memfasilitasi pembuatan surat massal atau label dengan format sama namun data tujuan penerima yang berbeda dinamakan...","Mail Merge",["Track Changes","AutoSummarize","Cross-reference","Table of Contents"],"Mail Merge menggabungkan template dokumen utama dengan sumber data penerima yang berbeda-beda."],
+      [16,1,"Aplikasi peta digital (seperti Google Maps) menampilkan jalan utama dan estimasi waktu tanpa menampilkan bentuk setiap pohon dan bangunan secara rinci. Prinsip computational thinking yang diterapkan adalah...","Abstraksi",["Dekomposisi","Algoritma","Pattern Recognition","Generalisasi"],"Abstraksi menyaring informasi inti yang relevan (jalan utama & waktu) dan membuang detail yang tidak perlu."],
+      [17,2,"Kombinasi tombol shortcut yang digunakan untuk menyisipkan pemutus halaman secara langsung (Page Break) di Microsoft Word adalah...","Ctrl + Enter",["Shift + Enter","Alt + Enter","Tab + Enter","Ctrl + Shift + Space"],"Ctrl + Enter langsung memindahkan kursor ke awal halaman berikutnya (Page Break)."],
+      [18,3,"Pengelompokan komponen komputer yang tepat untuk kegiatan seorang siswa yang mengetik makalah di Microsoft Word menggunakan keyboard external adalah...","Siswa = Brainware, Microsoft Word = Software, Keyboard = Hardware",["Siswa = Software, Microsoft Word = Brainware, Keyboard = Hardware","Siswa = Hardware, Microsoft Word = Software, Keyboard = Brainware","Siswa = Brainware, Microsoft Word = Hardware, Keyboard = Software","Siswa = Userware, Microsoft Word = Firmware, Keyboard = Hardware"],"Pengguna manusia = Brainware, program aplikasi = Software, perangkat fisik = Hardware."],
+      [19,2,"Garis batas atau jarak kekosongan antara tepi fisik kertas dengan area tempat penulisan teks pada dokumen disebut...","Margin",["Indentation","Line Spacing","Orientation","Tab Stop"],"Margin adalah jarak batas kosong di tepi atas, bawah, kiri, dan kanan kertas."],
+      [20,3,"Saat listrik padam secara tiba-tiba, dokumen yang sedang diketik di komputer dan belum sempat disimpan akan hilang, sedangkan berkas lama yang pernah disimpan tetap utuh. Penyebab utama hal ini adalah...","Data yang sedang aktif bekerja disimpan di RAM yang bersifat volatile (sementara)",["Harddisk / SSD otomatis terformat saat aliran listrik mati","Processor menghapus seluruh berkas sementara secara otomatis","Monitor tidak menyalurkan daya ke penyimpanan utama","Sistem operasi memindahkan dokumen ke recycle bin"],"RAM bersifat volatile sehingga isinya langsung hilang saat arus listrik terputus."],
+      [21,2,"Fitur 'Header' pada dokumen Microsoft Word berfungsi untuk...","Menampilkan teks atau informasi berulang pada bagian atas setiap halaman",["Menambahkan catatan kaki pada bagian bawah setiap halaman","Mengatur penomoran halaman otomatis di margin kiri","Menyisipkan gambar latar belakang secara penuh","Mengatur ukuran spasi antar huruf"],"Header terletak di margin atas dan otomatis tampil berulang di setiap halaman."],
+      [22,4,"Jaringan komputer yang menghubungkan komputer atau perangkat dalam gedung kantor yang terpisah antarkota dalam satu kawasan negara dinamakan...","WAN (Wide Area Network)",["LAN (Local Area Network)","PAN (Personal Area Network)","MAN (Metropolitan Area Network)","WLAN (Wireless Local Area Network)"],"Jaringan yang menghubungkan wilayah terpisah antarkota dalam satu negara hingga lintas benua disebut WAN."],
+      [23,1,"Mengurutkan deretan angka 5, 2, 8, 1 dari kecil ke besar menggunakan algoritma Selection Sort. Hasil susunan angka setelah putaran (pass) pertama selesai adalah...","1, 2, 8, 5",["2, 5, 8, 1","1, 2, 5, 8","5, 1, 8, 2","2, 1, 5, 8"],"Selection Sort mencari elemen terkecil (1) lalu menukarnya dengan elemen paling depan (5) sehingga menjadi 1, 2, 8, 5."],
+      [24,2,"Tombol shortcut yang digunakan untuk mengaktifkan fungsi 'Find and Replace' (Cari dan Ganti kata) pada Microsoft Word adalah...","Ctrl + H",["Ctrl + F","Ctrl + R","Ctrl + Shift + F","Alt + H"],"Ctrl + F hanya untuk Find (cari), sedangkan Ctrl + H membuka dialog Find and Replace."],
+      [25,4,"Perangkat keras jaringan yang berfungsi memancarkan sinyal gelombang nirkabel agar perangkat laptop atau ponsel dapat terhubung ke jaringan LAN tanpa kabel adalah...","Access Point",["Switch","Server","Network Cable","Network Interface Card"],"Access Point memancarkan sinyal Wi-Fi agar perangkat nirkabel bisa terhubung ke jaringan lokal."],
+      [26,2,"Untuk meratakan paragraf teks agar rapi sejajar di batas kiri sekaligus kanan (Rata Kiri-Kanan), perintah alignment yang dipilih adalah...","Justify (Ctrl + J)",["Align Left (Ctrl + L)","Center (Ctrl + E)","Align Right (Ctrl + R)","Distributed"],"Justify (Ctrl + J) meratakan tepi kiri dan kanan paragraf secara bersamaan."],
+      [27,4,"Seorang siswa menyalin gambar dan seluruh paragraf dari artikel web tanpa mencantumkan sumber pengarang pada poster tugasnya. Pelanggaran etika digital yang dilakukan serta tindakan perbaikannya adalah...","Plagiarisme, perbaikannya dengan mencantumkan sumber sitasi serta menghormati hak cipta",["Cyberbullying, perbaikannya dengan meminta maaf di kolom komentar","Doxing, perbaikannya dengan mengunci akun media sosial","Phishing, perbaikannya dengan mengganti kata sandi","Trolling, perbaikannya dengan memblokir akun pemilik web"],"Mengambil karya orang lain tanpa menyertakan sumber adalah Plagiarisme."],
+      [28,3,"Komponen CPU yang bertugas melakukan operasi perhitungan aritmatika (seperti penjumlahan dan pengurangan) serta logika dinamakan...","Arithmetic Logic Unit (ALU)",["Control Unit (CU)","Register","Cache Memory","ROM"],"ALU (Arithmetic Logic Unit) adalah bagian CPU khusus operasi matematika dan perbandingan logika."],
+      [29,3,"Dalam siklus mesin CPU, urutan langkah pemrosesan instruksi yang benar secara berurutan adalah...","Fetch - Decode - Execute",["Decode - Fetch - Execute","Execute - Fetch - Decode","Fetch - Execute - Store","Store - Decode - Execute"],"CPU selalu mengambil instruksi (Fetch), menerjemahkannya (Decode), lalu menjalankannya (Execute)."],
+      [30,2,"Fitur 'Track Changes' pada Microsoft Word berguna dalam proses pembuatan dokumen untuk...","Mencatat setiap perubahan, penyuntingan, atau koreksi yang dilakukan oleh pengguna/penelaah",["Membuat daftar tabel secara otomatis","Mengunci teks agar tidak dapat disalin ke dokumen lain","Mengganti semua format cetak miring menjadi cetak tebal","Memeriksa ejaan bahasa secara otomatis"],"Track Changes merekam riwayat penambahan, penghapusan, dan revisi teks selama penyuntingan."],
+      [31,2,"Pilihan 'Wrap Text' pada Microsoft Word yang mengatur agar teks mengalir mengikuti lekuk tepi gambar secara rapat adalah...","Tight",["In Front of Text","Behind Text","Square","Top and Bottom"],"Tight membuat teks mengikuti kontur/lekuk tepi objek gambar secara rapat."],
+      [32,4,"Seorang pengguna menerima email dari pihak yang mengaku institusi keuangan resmi yang meminta klik pada tautan dan memasukkan kata sandi. Kejahatan siber jenis ini disebut...","Phishing",["Malware","Ransomware","Denial of Service","Spoofing IP"],"Phishing memancing korban menyerahkan kata sandi atau data sensitif lewat tautan dan situs tiruan."],
+      [33,2,"Tab Ribbon pada Microsoft Word yang memuat tombol perintah untuk menyisipkan Tabel, Shapes, SmartArt, dan Chart adalah...","Insert",["Home","Layout","Design","References"],"Semua elemen tambahan (Table, Pictures, Shapes, SmartArt, Chart) berada di tab Insert."],
+      [34,1,"Operasi memasukkan elemen baru ke dalam struktur data Stack (Tumpukan) disebut...","Push",["Pop","Enqueue","Dequeue","Peek"],"Pada Stack: Push = memasukkan elemen ke puncak tumpukan; Pop = mengeluarkan elemen teratas."],
+      [35,2,"Fitur 'Format Painter' pada pengolah kata berfungsi untuk...","Menyalin format gaya teks dari satu tempat dan mengaplikasikannya ke teks lain",["Menggambar grafik vektor sederhana","Mewarnai latar belakang halaman dokumen","Mengubah jenis font secara otomatis","Menghapus format tabel secara permanen"],"Format Painter menyalin seluruh atribut format (font, ukuran, warna, tebal/miring) ke teks tujuan."],
+      [36,4,"Protokol aman yang mengenkripsi komunikasi data antara browser pengguna dengan server situs web ditandai dengan awalan...","HTTPS://",["HTTP://","FTP://","SMTP://","IP://"],"HTTPS (Hypertext Transfer Protocol Secure) mengenkripsi lalu lintas data menggunakan TLS/SSL."],
+      [37,3,"Pemetaan siklus IPOS (Input - Process - Output - Storage) yang tepat saat pengguna mengetik dan menyimpan naskah di komputer adalah...","Input: Keyboard; Process: CPU; Output: Monitor; Storage: SSD/Harddisk",["Input: Monitor; Process: Keyboard; Output: CPU; Storage: RAM","Input: SSD; Process: CPU; Output: Keyboard; Storage: Monitor","Input: Keyboard; Process: RAM; Output: CPU; Storage: Monitor","Input: Mouse; Process: Monitor; Output: CPU; Storage: Flashdisk"],"Urutan IPOS yang tepat: Keyboard (Input) → CPU (Process) → Monitor (Output) → SSD/Harddisk (Storage)."],
+      [38,3,"Jenis perangkat lunak utilitas (utility software) yang berguna untuk membersihkan berkas sampah dan merawat kinerja sistem operasi adalah...","Disk Cleanup / Defragmenter",["Microsoft Word","Google Chrome","Adobe Photoshop","VLC Media Player"],"Disk Cleanup dan Defragmenter adalah utility software bawaan untuk perawatan media penyimpanan dan OS."],
+      [39,2,"Fitur penomoran teks berupa lambang atau simbol (seperti lingkaran kecil, centang, atau panah) di Microsoft Word dinamakan...","Bullets",["Numbering","Multilevel List","Line Spacing","Paragraph Style"],"Bullets memakai simbol tidak berurut, sedangkan Numbering memakai angka/huruf urut."],
+      [40,2,"Pengaturan margin tambahan yang disiapkan khusus di sisi dalam lipatan dokumen (tempat penjilidan naskah) disebut...","Gutter Margin",["Top Margin","Mirror Margin","Header Spacing","Footer Margin"],"Gutter Margin memberi ruang ekstra pada sisi jilidan buku/laporan agar teks tidak terpotong."],
+      [41,3,"Manakah dari pilihan berikut yang merupakan contoh perangkat lunak Sistem Operasi (Operating System)?","Linux Ubuntu",["Microsoft Excel","CorelDRAW","Microsoft Powerpoint","WhatsApp Web"],"Linux Ubuntu adalah Sistem Operasi, sedangkan Excel, CorelDRAW, PowerPoint, dan WhatsApp Web adalah aplikasi."],
+      [42,1,"Struktur data yang paling tepat digunakan untuk menyimulasikan fitur 'Undo' pada pengolah kata serta fitur tombol 'Back' pada browser web adalah...","Stack",["Queue","Array","Tree","Matrix"],"Undo dan tombol Back browser selalu membatalkan/kembali ke aksi paling terakhir (prinsip LIFO pada Stack)."],
+      [43,2,"Tombol shortcut pada keyboard yang digunakan untuk memilih/mengeblok seluruh konten dokumen sekaligus adalah...","Ctrl + A",["Ctrl + S","Ctrl + P","Ctrl + F","Shift + A"],"Ctrl + A (Select All) memblok seluruh isi dokumen sekaligus."],
+      [44,3,"Siklus hidup informasi digital secara berurutan mencakup tahap...","Memperoleh -> Mengolah -> Menyimpan",["Menyimpan -> Mengolah -> Memperoleh","Mengolah -> Memperoleh -> Menyimpan","Memperoleh -> Menyimpan -> Menghapus","Menyimpan -> Memperoleh -> Mengolah"],"Informasi digital diperoleh (input/akuisisi), diolah menjadi bermakna, lalu disimpan."],
+      [45,2,"Fitur 'Table of Contents' pada Microsoft Word bekerja secara otomatis menyusun daftar isi dokumen berdasarkan penggunaan...","Heading Styles (Heading 1, Heading 2, dst.)",["Font Size manual","Color Fill","Page Break","Footnote"],"Daftar isi otomatis membaca struktur judul yang diberi gaya Heading 1, Heading 2, dan seterusnya."],
+      [46,1,"Keunggulan utama dari penggunaan algoritma Binary Search dibandingkan Sequential Search pada data dalam jumlah besar adalah...","Jumlah langkah pencarian Binary Search berkurang secara signifikan karena membelah dua data setiap iterasi",["Binary Search tidak memerlukan data yang terurut","Binary Search dapat mengurutkan data secara otomatis saat pencarian","Binary Search menggunakan memori komputer yang lebih sedikit","Binary Search dapat berjalan tanpa memakai processor"],"Setiap langkah Binary Search langsung membuang setengah bagian data sehingga sangat cepat."],
+      [47,4,"Istilah untuk pesan spam atau tautan jebakan yang membodohi pengguna agar memberikan kode sandi sekali pakai (OTP) adalah bentuk ancaman...","Rekayasa Sosial (Social Engineering)",["Computer Virus","Hardware Malfunction","Network Jamming","SQL Injection"],"Social Engineering memanipulasi psikologi korban agar sukarela membocorkan kode OTP atau sandi."],
+      [48,2,"Jenis cetak penulisan karakter di Microsoft Word untuk membuat simbol kimia seperti H₂O dinamakan...","Subscript",["Superscript","Strikethrough","Small Caps","Shadow"],"Subscript mengecilkan huruf dan meletakkannya di bawah garis dasar teks (seperti H₂O)."],
+      [49,2,"Aplikasi kolaborasi dokumen secara online yang memungkinkan beberapa pengguna mengedit naskah bersamaan secara real-time adalah...","Google Docs",["Microsoft Notepad","Paint 3D","Adobe Acrobat Reader","WinRAR"],"Google Docs mendukung penyuntingan kolaboratif daring secara bersamaan (real-time)."],
+      [50,2,"Tombol shortcut untuk mencetak dokumen (Print) pada aplikasi pengolah kata adalah...","Ctrl + P",["Ctrl + S","Ctrl + O","Ctrl + N","Alt + P"],"Ctrl + P membuka menu Print untuk mencetak dokumen."],
+      [51,2,"Fitur di Microsoft Word yang digunakan untuk memberi tanda air samar berupa tulisan 'RAHASIA' atau logo transparan di belakang teks adalah...","Watermark",["Page Color","Page Borders","Shading","Header"],"Watermark menampilkan teks atau gambar transparan di latar belakang halaman."],
+      [52,4,"Mengapa penggunaan kata sandi yang sama untuk seluruh akun media sosial dan perbankan sangat tidak disarankan?","Karena jika satu akun mengalami kebocoran data, seluruh akun lainnya ikut terancam retas",["Karena memperlambat koneksi internet saat masuk","Karena akun akan terhapus otomatis oleh sistem","Karena membutuhkan kapasitas memori penyimpanan yang besar","Karena sistem operasi tidak mendukung pemakaian kata sandi sama"],"Kebocoran satu layanan akan membuat peretas mudah membobol akun lain lewat serangan credential stuffing."],
+      [53,3,"Manakah komponen memori komputer berikut ini yang bersifat Non-Volatile (data tidak hilang saat listrik padam)?","ROM / Harddisk / SSD",["RAM","Cache L1","Register CPU","Buffer RAM"],"ROM, Harddisk, dan SSD menyimpan data secara permanen (Non-Volatile) tanpa memerlukan daya listrik terus-menerus."],
+      [54,1,"Algoritma pengurutan yang bekerja dengan cara mengambil satu per satu elemen dan menyisipkannya pada posisi yang tepat di bagian terurut dinamakan...","Insertion Sort",["Bubble Sort","Selection Sort","Quick Sort","Merge Sort"],"Insertion Sort mengambil satu elemen lalu menyisipkannya ke posisi yang benar pada bagian yang sudah terurut."],
+      [55,2,"Tombol shortcut pada keyboard untuk menyimpan dokumen aktif dengan nama file baru (Save As) pada Microsoft Word adalah...","F12",["Ctrl + S","F4","Ctrl + Shift + S","Alt + F4"],"Pada Microsoft Word, tombol F12 langsung membuka dialog Save As."],
+      [56,3,"Perangkat keras input yang berfungsi membaca kode batang garis hitam-putih pada produk minimarket dinamakan...","Barcode Scanner",["Plotter","Projector","OCR Touchpad","Thermal Printer"],"Barcode Scanner memindai kode batang produk dan mengirimkannya sebagai input ke komputer kasir."],
+      [57,4,"Tindakan autentikasi ganda yang mewajibkan pengguna memasukkan kode tambahan dari aplikasi/SMS setelah kata sandi disebut...","Two-Factor Authentication (2FA)",["One-Time Setup","Data Encryption","Firewalled Access","Single Sign-On"],"Two-Factor Authentication (2FA) menambah lapisan keamanan kedua setelah password."],
+      [58,2,"Shortcut keyboard yang tepat untuk menebalkan teks yang dipilih pada naskah dokumen adalah...","Ctrl + B",["Ctrl + I","Ctrl + U","Ctrl + Shift + B","Alt + B"],"Ctrl + B (Bold) menebalkan huruf yang diblok."],
+      [59,3,"Konsep dalam sistem operasi di mana beberapa program dapat berjalan dan diproses secara bersamaan dinamakan...","Multitasking",["Multi-user","Single-threading","Overclocking","Formatting"],"Multitasking memungkinkan OS menjalankan beberapa aplikasi secara simultan."],
+      [60,2,"Untuk memotong teks yang dipilih dan menyimpannya di clipboard, shortcut yang digunakan adalah...","Ctrl + X",["Ctrl + C","Ctrl + V","Ctrl + D","Ctrl + Z"],"Ctrl + X melakukan Cut (memotong teks), sedangkan Ctrl + C hanya menyalin."],
+      [61,2,"Catatan penjelasan yang diletakkan tepat di bagian bawah halaman dokumen tempat kata penjelas berada disebut...","Footnote",["Endnote","Header","Margin Note","Caption"],"Footnote berada di bagian bawah halaman yang sama, sedangkan Endnote di akhir bab/dokumen."],
+      [62,4,"Perangkat jaringan komputer yang bertugas menghubungkan dua atau lebih jaringan yang berbeda subnet/segmen dinamakan...","Router",["Switch","Hub","Repeater","Ethernet Card"],"Router menghubungkan jaringan dengan segmen/IP subnet berbeda dan merutekan paket antarjaringan."],
+      [63,1,"Algoritma pengurutan yang bekerja dengan cara berulang kali menukar dua elemen berdampingan yang urutannya salah sampai seluruh data terurut dinamakan...","Bubble Sort",["Binary Sort","Selection Sort","Linear Sort","Merge Sort"],"Bubble Sort membandingkan dan menukar pasangan elemen yang bersebelahan secara berulang."],
+      [64,2,"Fitur di Microsoft Word untuk membuat tulisan berpangkat atas seperti persamaan Matematika x² dinamakan...","Superscript",["Subscript","Text Effect","Capitalization","Outdent"],"Superscript mencetak karakter kecil di posisi atas (pangkat)."],
+      [65,3,"Di bawah ini yang merupakan contoh perangkat keras komputer yang berfungsi khusus sebagai output device adalah...","Monitor, Printer, dan Speaker",["Keyboard dan Mouse","Harddisk dan Flashdisk","Scanner dan Microphone","Web Camera dan Touchpad"],"Monitor, Printer, dan Speaker semuanya mengeluarkan informasi visual, cetak, maupun suara."],
+      [66,4,"Apa yang dimaksud dengan Jejak Digital (Digital Footprint)?","Rekam jejak data dan aktivitas yang ditinggalkan seseorang saat menggunakan internet",["Ukuran fisik dari perangkat lunak di dalam memori","Riwayat pembelian perangkat komputer di toko","Kecepatan transfer data dalam sebuah jaringan LAN","Sandi rahasia yang tersimpan di dalam processor"],"Jejak Digital adalah seluruh rekam aktivitas, unggahan, dan data yang tertinggal saat berselancar di internet."],
+      [67,2,"Perintah shortcut untuk menempelkan (paste) teks yang telah disalin sebelumnya adalah...","Ctrl + V",["Ctrl + P","Ctrl + C","Ctrl + Shift + V","Alt + V"],"Ctrl + V menempelkan teks atau objek dari clipboard."],
+      [68,2,"Menampilkan naskah menjadi beberapa kolom berjejer seperti tampilan artikel koran atau majalah pada Microsoft Word dapat diatur melalui menu...","Columns",["Page Break","Indentation","Orientation","Line Spacing"],"Fitur Columns (di tab Layout) membagi halaman menjadi dua atau lebih kolom vertikal."],
+      [69,4,"Penggunaan lisensi karya kreatif yang membebaskan publik menggunakan karya dengan tetap mencantumkan pencipta asli dikenal dengan istilah...","Creative Commons (CC)",["Commercial Copyright","Private Patent","Hidden License","Software Trial"],"Lisensi Creative Commons (CC) mengizinkan publik memakai karya secara legal dengan atribusi pencipta."],
+      [70,2,"Fungsi utama dari aplikasi Microsoft Word dalam kehidupan sehari-hari dan dunia kerja adalah untuk...","Mengolah dokumen teks, laporan, dan surat",["Mengolah data angka dan grafik keuangan","Mengedit video dan animasi 3D","Merancang basis data relasional","Membuat pemodelan arsitektur"],"Microsoft Word adalah perangkat lunak pengolah kata (word processor) untuk surat, laporan, dan makalah."],
+      [71,1,"Petugas perpustakaan mencatat antrean peminjaman memuncak setiap jam istirahat dan sehari setelah tugas guru diberikan. Berdasarkan pengenalan pola, keputusan tepatnya adalah...","Menambah petugas atau layanan di jam istirahat dan setelah tugas diberikan karena lonjakan berpola rutin",["Menutup perpustakaan saat jam istirahat","Membatasi siswa hanya boleh pinjam 1 buku per tahun","Mengganti semua buku menjadi e-book secara mendadak","Menambah petugas hanya pada saat jam pulang sekolah"],"Pengenalan pola membantu memprediksi jam sibuk rutin sehingga alokasi petugas lebih tepat sasaran."],
+      [72,2,"Shortcut keyboard yang digunakan untuk mencari kata tertentu di dalam dokumen naskah secara cepat adalah...","Ctrl + F",["Ctrl + H","Ctrl + G","Ctrl + K","Ctrl + N"],"Ctrl + F (Find) membuka panel pencarian kata di dalam dokumen."],
+      [73,1,"Manakah yang bukan merupakan prinsip utama dalam Berpikir Komputasional (Computational Thinking)?","Intuisi Bebas",["Dekomposisi","Pengenalan Pola","Abstraksi","Algoritma"],"Empat pilar utama CT adalah Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma (bukan Intuisi Bebas)."],
+      [74,2,"Fitur yang digunakan untuk membuat daftar gambar atau daftar tabel secara otomatis di Microsoft Word adalah...","Insert Caption & Table of Figures",["Mail Merge","Track Changes","Footnote","Drop Cap"],"Insert Caption memberi label pada gambar/tabel, lalu Table of Figures menyusun daftarnya otomatis."],
+      [75,2,"Kombinasi tombol keyboard yang digunakan untuk mengulang kembali tindakan yang baru dibatalkan (Redo) adalah...","Ctrl + Y",["Ctrl + Z","Ctrl + R","Ctrl + Shift + Z","Alt + Z"],"Ctrl + Y mengulang kembali perintah yang sebelumnya dibatalkan dengan Ctrl + Z."],
+      [76,1,"Alasan mengapa Binary Search tidak dapat langsung digunakan pada sekumpulan data acak adalah...","Karena logika pembagian dua (midpoint) pada Binary Search hanya valid jika elemen sudah terurut",["Karena data acak membutuhkan memori yang lebih besar","Karena Binary Search khusus untuk data huruf bukan angka","Karena data acak hanya bisa diproses oleh komputer server","Karena Binary Search menyebabkan error pada processor"],"Keputusan membuang separuh kiri atau kanan pada titik tengah hanya benar jika data sudah terurut."],
+      [77,3,"Perangkat lunak yang didistribusikan secara gratis dan kode sumbernya (source code) terbuka untuk dimodifikasi oleh siapa saja disebut...","Open Source Software",["Freeware","Shareware","Proprietary Software","Commercial Software"],"Open Source menyediakan kode sumber terbuka agar publik bebas mempelajari dan memodifikasinya."],
+      [78,2,"Indentasi baris pertama pada suatu paragraf naskah Microsoft Word dapat diatur secara presisi menggunakan...","First Line Indent pada Ruler / Paragraph settings",["Hanging Indent","Left Indent saja","Line Spacing Double","Page Break"],"First Line Indent khusus mengatur jarak menjorok masuknya baris pertama paragraf."],
+      [79,4,"Tindakan pencegahan terbaik ketika menerima pesan mendadak dari nomor tak dikenal yang menyatakan mendapatkan hadiah besar adalah...","Memeriksa kebenaran melalui saluran resmi dan tidak memberikan data sensitif / OTP",["Langsung mengeklik tautan agar tidak hangus","Meneruskan pesan ke seluruh grup teman","Membalas pesan dengan mengirim nomor kartu identitas","Mengunduh aplikasi yang disarankan dalam pesan"],"Selalu verifikasi lewat kanal resmi dan jaga kerahasiaan data pribadi maupun kode OTP."],
+      [80,2,"Fitur 'Footer' pada dokumen Microsoft Word diletakkan pada...","Bagian bawah setiap halaman",["Bagian paling atas setiap halaman","Margin sebelah kiri halaman","Tengah-tengah naskah","Halaman sampul saja"],"Footer berada di bagian margin bawah setiap halaman dokumen."],
+      [81,1,"Urutan langkah-langkah logis dan sistematis yang disusun untuk menyelesaikan suatu masalah dinamakan...","Algoritma",["Abstraksi","Dekomposisi","Variabel","Struktur Data"],"Algoritma adalah urutan langkah logis dan terstruktur untuk memecahkan masalah."],
+      [82,4,"Perangkat keras yang berfungsi menghubungkan beberapa komputer dalam satu jaringan LAN dan mengarahkan paket data ke alamat tujuan dinamakan...","Switch",["VGA Card","Power Supply","Sound Card","Plotter"],"Switch menghubungkan perangkat dalam satu LAN dan meneruskan frame/paket data ke port tujuan."],
+      [83,2,"Tombol shortcut pada keyboard untuk membuat teks bergaris bawah (Underline) adalah...","Ctrl + U",["Ctrl + I","Ctrl + B","Ctrl + Shift + U","Alt + U"],"Ctrl + U (Underline) menambahkan garis bawah pada teks terpilih."],
+      [84,1,"Konsep struktur data antrean di pencetakan dokumen (printer queue) menggunakan prinsip...","FIFO (First In First Out)",["LIFO (Last In First Out)","Random Access","Priority Stack","Tree Search"],"Dokumen yang dikirim lebih dulu ke printer akan dicetak lebih dulu (prinsip FIFO)."],
+      [85,2,"Pilihan 'Orientation' portrait pada Microsoft Word akan menghasilkan cetakan halaman yang...","Tegak lurus tinggi (Vertikal)",["Melebar ke samping (Horizontal)","Terbagi menjadi 3 kolom","Terbalik 180 derajat","Berukuran persegi ganda"],"Portrait mengatur kertas berdiri tegak secara vertikal."],
+      [86,4,"Seorang siswa menyusun tugas kelompok dengan menyalin teks kecerdasan buatan tanpa memverifikasi kebenarannya. Keterampilan yang diabaikan adalah...","Berpikir kritis",["Keterampilan motorik","Komunikasi lisan","Desain grafis","Disiplin waktu"],"Hasil keluaran AI wajib dievaluasi secara kritis untuk memastikan akurasi fakta dan tidak asal salin."],
+      [87,2,"Shortcut keyboard yang digunakan untuk membuat teks menjadi cetak miring (Italic) adalah...","Ctrl + I",["Ctrl + B","Ctrl + U","Ctrl + Shift + I","Alt + I"],"Ctrl + I (Italic) memiringkan teks yang dipilih."],
+      [88,4,"Jenis ancaman keamanan perangkat lunak jahat yang mengunci/mengenkripsi data pengguna dan meminta tebusan uang disebut...","Ransomware",["Spyware","Adware","Worm","Keylogger"],"Ransomware menyandera/mengenkripsi berkas korban dan menuntut pembayaran tebusan."],
+      [89,2,"Fitur penomoran urut otomatis berupa angka atau huruf (1, 2, 3 atau A, B, C) pada Microsoft Word disebut...","Numbering",["Bullets","Multilevel List","Line Spacing","Indentation"],"Numbering memberi penomoran berurutan secara otomatis."],
+      [90,1,"Operasi menghapus atau mengeluarkan elemen teratas pada struktur data Stack dinamakan...","Pop",["Push","Enqueue","Dequeue","Insert"],"Pop mengeluarkan/menghapus elemen paling atas dari Stack."],
+      [91,2,"Memilih dan mengganti seluruh kata 'komputer' menjadi 'laptop' dalam naskah 50 halaman secara sekaligus di Microsoft Word paling efisien menggunakan perintah...","Replace (Ctrl + H)",["Find (Ctrl + F)","Track Changes","Cut and Paste","Format Painter"],"Replace (Ctrl + H) memiliki tombol 'Replace All' untuk mengganti seluruh kata sekaligus."],
+      [92,4,"Di bawah ini yang merupakan fungsi utama dari Router dalam jaringan komputer adalah...","Menghubungkan dua atau lebih jaringan komputer dengan segmen/IP subnet yang berbeda",["Menyimpan berkas dokumen pengguna","Mencetak naskah dari jarak jauh","Menampilkan gambar visual di layar","Mengatur spasi tulisan dokumen"],"Router bertugas merutekan data antarjaringan yang memiliki segmen/subnet IP berbeda."],
+      [93,2,"Tombol pada keyboard yang digunakan untuk mengakhiri paragraf dan membuat baris baru saat mengetik naskah adalah...","Enter",["Spacebar","Tab","Shift","Backspace"],"Tombol Enter mengakhiri paragraf aktif dan membuat baris paragraf baru."],
+      [94,2,"Dalam desain infografis, langkah perbaikan jika draf awal terlalu padat dan sulit dibaca adalah...","Meringkas teks menjadi poin penting, menggunakan warna kontras yang terbatas, dan memilih ikon yang relevan",["Menambah lebih banyak warna dan gambar dekoratif","Memperkecil ukuran font menjadi 6pt agar muat banyak","Mengganti semua teks menjadi gambar tanpa penjelasan","Menghapus semua judul bagian"],"Infografis efektif mengutamakan ringkasan poin inti, palet warna kontras terbatas, dan ikon yang jelas."],
+      [95,2,"Opsi 'Wrap Text' pada gambar di Microsoft Word yang meletakkan gambar tepat di belakang lapisan teks adalah...","Behind Text",["In Front of Text","Square","Through","Top and Bottom"],"Behind Text menempatkan posisi gambar di belakang tulisan."],
+      [96,3,"Apa perbedaan utama antara memori RAM dan media penyimpanan SSD/Harddisk?","RAM bersifat sementara (volatile) dan bekerja sangat cepat untuk program aktif, sedangkan SSD bersifat permanen (non-volatile)",["RAM bersifat permanen, sedangkan SSD bersifat sementara","RAM hanya menyimpan data video, sedangkan SSD menyimpan teks","RAM dipasang di luar casing, sedangkan SSD di dalam processor","RAM tidak membutuhkan daya listrik sama sekali"],"RAM adalah memori kerja cepat sementara (volatile), sedangkan SSD menyimpan data permanen (non-volatile)."],
+      [97,2,"Shortcut keyboard yang digunakan untuk membuka file dokumen yang sudah ada di Microsoft Word adalah...","Ctrl + O",["Ctrl + N","Ctrl + S","Ctrl + P","Ctrl + W"],"Ctrl + O (Open) membuka jendela penjelajah untuk membuka dokumen tersimpan."],
+      [98,1,"Metode pencarian Sequential Search melakukan pencarian data dengan cara...","Memeriksa setiap elemen data satu per satu dari awal sampai akhir hingga data ditemukan",["Membelah data menjadi dua bagian di setiap langkah","Mengurutkan data terlebih dahulu sebelum mencari","Mengambil data elemen paling tengah saja","Menghapus data yang tidak sesuai secara acak"],"Sequential Search menelusuri elemen secara berurutan satu per satu dari awal."],
+      [99,2,"Perintah shortcut untuk membuat teks menjadi rata tengah (Center) pada Microsoft Word adalah...","Ctrl + E",["Ctrl + C","Ctrl + R","Ctrl + J","Ctrl + Shift + C"],"Ctrl + E mengatur paragraf menjadi rata tengah (Center)."],
+      [100,2,"Langkah etis dalam kolaborasi digital kelompok di Google Docs jika terdapat anggota yang mengalami kendala adalah...","Menanyakan kendala dengan sopan, membagi tugas dengan jelas, dan melaporkan kontribusi secara jujur berdasarkan riwayat revisi (history)",["Langsung mengeluarkan anggota dari grup tanpa komunikasi","Menghapus nama anggota tersebut dari dokumen secara diam-diam","Mengerjakan semua sendiri lalu menyindirnya di media sosial","Membiarkan saja dan tidak mengumpulkan tugas"],"Komunikasi empatik, pembagian kerja jelas, dan transparansi lewat Version History adalah etika kolaborasi digital."]
+    ];
+
+    const questions = D.map(([n,c,t,a,o,e]) => {
+      const all = [a, ...o];
+      const seed = (n * 7 + 3) % 5;
+      const rot = all.slice(seed).concat(all.slice(0, seed));
+      return { n, c, t, options: rot, correctIdx: rot.indexOf(a), e };
+    });
+
+    const catNames = {
+      1: "Bab 1 • CT, Algoritma & Struktur Data",
+      2: "Bab 2 • TIK & Microsoft Word",
+      3: "Bab 3 • Sistem Komputer",
+      4: "Bab 4 • Jaringan & Keamanan Digital"
+    };
+
+    let activeCat = "all";
+    let showAllKeys = false;
+    const userAnswers = {};
+    const container = document.getElementById("quiz-container");
+    const searchInput = document.getElementById("q-search");
+    const scoreBadge = document.getElementById("score-info");
+
+    function updateScore() {
+      const keys = Object.keys(userAnswers);
+      let ok = 0;
+      keys.forEach(num => {
+        const q = questions.find(x => x.n === Number(num));
+        if (q && userAnswers[num] === q.correctIdx) ok++;
+      });
+      scoreBadge.textContent = `Terjawab: ${keys.length} / 100 • Benar: ${ok}`;
+    }
+
+    function renderQuestions() {
+      const kw = searchInput.value.trim().toLowerCase();
+      const filtered = questions.filter(q => {
+        const mc = activeCat === "all" || String(q.c) === activeCat;
+        const mt = !kw || q.t.toLowerCase().includes(kw) || q.options.some(o => o.toLowerCase().includes(kw)) || String(q.n) === kw;
+        return mc && mt;
+      });
+
+      container.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "q-card";
+        empty.style.textAlign = "center";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "Tidak ada soal yang cocok dengan pencarianmu.";
+        container.append(empty);
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      filtered.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        head.innerHTML = `<span class="q-num">Soal #${String(q.n).padStart(2, "0")}</span><span class="q-cat">${catNames[q.c]}</span>`;
+        card.append(head);
+
+        const text = document.createElement("p");
+        text.className = "q-text";
+        text.textContent = q.t;
+        card.append(text);
+
+        const optGrid = document.createElement("div");
+        optGrid.className = "opt-grid";
+        const choice = userAnswers[q.n];
+        const revealed = showAllKeys || choice !== undefined;
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (revealed) {
+            if (idx === q.correctIdx) btn.classList.add("correct");
+            else if (choice === idx) btn.classList.add("wrong");
+          }
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}.</span><span></span>`;
+          btn.querySelector("span:last-child").textContent = optText;
+          btn.onclick = () => {
+            userAnswers[q.n] = idx;
+            updateScore();
+            renderQuestions();
+          };
+          optGrid.append(btn);
+        });
+        card.append(optGrid);
+
+        const exp = document.createElement("div");
+        exp.className = "explain-box" + (revealed ? " show" : "");
+        exp.innerHTML = `<strong>Kunci: ${letters[q.correctIdx]}</strong> — ${q.e}`;
+        card.append(exp);
+
+        container.append(card);
+      });
+    }
+
+    document.querySelectorAll("#filter-pills .pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filter-pills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderQuestions();
+      };
+    });
+
+    searchInput.addEventListener("input", renderQuestions);
+
+    const toggleKeysBtn = document.getElementById("toggle-all-keys");
+    toggleKeysBtn.onclick = () => {
+      showAllKeys = !showAllKeys;
+      toggleKeysBtn.classList.toggle("active", showAllKeys);
+      toggleKeysBtn.innerHTML = showAllKeys
+        ? '<i data-lucide="eye-off"></i> <span>Sembunyikan Kunci (Mode Latihan)</span>'
+        : '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      renderQuestions();
+    };
+
+    document.getElementById("reset-quiz").onclick = () => {
+      for (const k in userAnswers) delete userAnswers[k];
+      showAllKeys = false;
+      toggleKeysBtn.classList.remove("active");
+      toggleKeysBtn.innerHTML = '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      updateScore();
+      renderQuestions();
+    };
+
+    renderQuestions();
+  </script>
+</body>
+</html>
+

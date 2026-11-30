@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3: Sistem Komputer — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Informatika • Kelas 10 • Bab 03</p>
+      <h1>Sistem Komputer (Hardware, CPU, Memori &amp; OS)</h1>
+      <p class="desc">Tiga pilar sistem komputer (Hardware, Software, Brainware), siklus kerja IPOS, arsitektur dan siklus mesin CPU (Fetch–Decode–Execute), perbedaan memori Volatile vs Non-Volatile, serta Sistem Operasi dan jenis lisensi software.</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Trias Komputer &amp; Siklus IPOS</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Komponen &amp; Siklus Mesin CPU</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Memori Volatile vs Non-Volatile</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Sistem Operasi, Utilitas &amp; Lisensi</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Trias Sistem Komputer &amp; Siklus IPOS</h2>
+          <p>Sebuah sistem komputer hanya dapat beroperasi apabila ketiga komponen utamanya saling terhubung: <strong>Hardware</strong> (perangkat keras fisik), <strong>Software</strong> (perangkat lunak/program), dan <strong>Brainware</strong> (pengguna manusia yang mengoperasikan komputer).</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tahap Siklus IPOS</th>
+                  <th>Fungsi Utama</th>
+                  <th>Contoh Perangkat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Input Device</strong></td>
+                  <td>Memasukkan data/perintah dari pengguna ke sistem komputer.</td>
+                  <td>Keyboard, Mouse, Scanner, Microphone, Webcam, <strong>Barcode Scanner</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Process Device</strong></td>
+                  <td>Mengolah data mentah menjadi informasi yang berguna.</td>
+                  <td><strong>CPU / Processor</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Output Device</strong></td>
+                  <td>Menampilkan hasil pengolahan data kepada pengguna.</td>
+                  <td><strong>Monitor, Printer, Speaker</strong>, Projector.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Storage Device</strong></td>
+                  <td>Menyimpan data dan berkas secara permanen.</td>
+                  <td><strong>SSD, Harddisk (HDD)</strong>, Flashdisk.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1 (Soal No. 18 &amp; 37):</strong> Seorang siswa mengetik makalah di Microsoft Word menggunakan keyboard eksternal lalu menyimpannya. Pemetaan komponen &amp; siklus IPOS yang tepat adalah?<br>
+            <strong>Pembahasan:</strong> <strong>Siswa = Brainware, Microsoft Word = Software, Keyboard = Hardware (Input)</strong>; sedangkan siklus IPOS-nya: <strong>Input: Keyboard → Process: CPU → Output: Monitor → Storage: SSD/Harddisk</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Komponen CPU &amp; Siklus Mesin (Fetch–Decode–Execute)</h2>
+          <p><strong>CPU (<em>Central Processing Unit</em>)</strong> merupakan otak pemrosesan komputer yang memiliki dua unit utama serta menjalankan siklus kerja instruksi berurutan:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. ALU (Arithmetic Logic Unit)</strong>
+              Unit di dalam CPU yang bertugas melakukan seluruh operasi perhitungan <strong>aritmatika</strong> (penjumlahan, pengurangan, perkalian) serta operasi <strong>logika</strong> perbandingan.
+            </div>
+            <div class="principle-item">
+              <strong>2. CU (Control Unit)</strong>
+              Unit kendali yang mengatur lalu lintas data dan mengoordinasikan kerja komponen-komponen komputer agar instruksi berjalan tertib.
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Urutan Baku Siklus Mesin CPU (Soal No. 29) &amp; Siklus Informasi (Soal No. 44)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Siklus Mesin CPU:</strong><br><strong>1. Fetch</strong> (mengambil instruksi dari memori) → <strong>2. Decode</strong> (menerjemahkan kode instruksi) → <strong>3. Execute</strong> (menjalankan perintah).</div>
+              <div>• <strong>Siklus Hidup Informasi Digital:</strong><br><strong>Memperoleh</strong> (input/akuisisi) → <strong>Mengolah</strong> (pemrosesan) → <strong>Menyimpan</strong> (storage).</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2 (Soal No. 28 &amp; 29):</strong> Komponen CPU yang melakukan perhitungan aritmatika dan logika adalah <strong>Arithmetic Logic Unit (ALU)</strong>, sedangkan urutan langkah pemrosesan instruksi CPU yang benar adalah <strong>Fetch – Decode – Execute</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Perbedaan Memori Volatile (RAM) vs Non-Volatile (ROM / SSD)</h2>
+          <p>Pertanyaan mengenai apa yang terjadi pada dokumen yang belum disimpan saat listrik padam mendadak muncul beberapa kali dalam paket soal ini:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Jenis Memori</th>
+                  <th>Sifat Penyimpanan</th>
+                  <th>Dampak Saat Listrik Padam</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>RAM</strong><br>(<em>Random Access Memory</em>)</td>
+                  <td><strong>Volatile (Sementara)</strong> — bekerja sangat cepat menampung program &amp; dokumen yang sedang aktif dibuka.</td>
+                  <td>Seluruh data yang sedang aktif dan belum di-<em>Save</em> akan <strong>hilang seketika</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>ROM, SSD &amp; Harddisk</strong></td>
+                  <td><strong>Non-Volatile (Permanen)</strong> — menyimpan sistem operasi dan file yang sudah disimpan secara tetap.</td>
+                  <td>Data <strong>tetap utuh dan aman</strong> meskipun aliran listrik terputus.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulasi Kasus Listrik Padam Mendadak (Soal No. 20 &amp; 96)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-mem-select" class="sim-select">
+                <option value="unsaved">Dokumen sedang diketik &amp; BELUM disimpan (Ctrl+S)</option>
+                <option value="saved">Berkas lama yang SUDAH pernah disimpan di SSD</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimMem()"><i data-lucide="zap-off"></i> Simulasikan Listrik Mati</button>
+            </div>
+            <div id="sim-mem-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3 (Soal No. 20):</strong> Saat listrik padam tiba-tiba, dokumen yang sedang diketik dan belum disimpan hilang, sedangkan berkas lama tetap utuh. Penyebab utamanya adalah?<br>
+            <strong>Pembahasan:</strong> <strong>Data yang sedang aktif bekerja disimpan di RAM yang bersifat <em>volatile</em> (sementara)</strong>, sedangkan berkas tersimpan berada di SSD/Harddisk yang bersifat <em>non-volatile</em>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Sistem Operasi, Software Utilitas &amp; Jenis Lisensi</h2>
+          <p>Perangkat lunak terbagi ke dalam beberapa peran dan model distribusi hak cipta:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Sistem Operasi (Operating System)</strong>
+              Perangkat lunak utama yang mengelola seluruh <em>hardware</em> dan menjadi jembatan bagi aplikasi. Jika komputer menyala tanpa OS, komputer <strong>tidak dapat digunakan secara normal</strong>. Contoh OS: <strong>Linux Ubuntu</strong>, Windows, macOS.
+            </div>
+            <div class="principle-item">
+              <strong>2. Konsep Multitasking</strong>
+              Kemampuan Sistem Operasi menjalankan dan memproses <strong>beberapa program secara bersamaan</strong> (misalnya mengetik di Word sambil memutar lagu dan membuka browser).
+            </div>
+            <div class="principle-item">
+              <strong>3. Software Utilitas (Utility Software)</strong>
+              Perangkat lunak bantu untuk merawat kinerja dan membersihkan berkas sampah sistem, contohnya <strong>Disk Cleanup</strong> dan <strong>Defragmenter</strong>.
+            </div>
+            <div class="principle-item">
+              <strong>4. Open Source Software</strong>
+              Perangkat lunak yang didistribusikan secara gratis sekaligus <strong>kode sumbernya (<em>source code</em>) terbuka</strong> untuk dipelajari dan dimodifikasi siapa saja (contoh: Linux).
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4 (Soal No. 9, 38, 59, 77):</strong> Kemampuan sistem operasi menjalankan beberapa program bersamaan disebut <strong>Multitasking</strong>, software pembersih berkas sampah disebut <strong>Disk Cleanup / Defragmenter</strong>, dan software gratis dengan kode sumber terbuka disebut <strong>Open Source Software</strong>.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="infor-bab2.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: TIK &amp; Microsoft Word</a>
+          <a href="infor-bab4.html" class="btn-nav primary">Bab Selanjutnya: Jaringan &amp; Keamanan Digital <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimMem() {
+      const val = document.getElementById("sim-mem-select").value;
+      const out = document.getElementById("sim-mem-out");
+      out.classList.add("show");
+      if (val === "unsaved") {
+        out.style.borderLeftColor = "#e07474";
+        out.textContent = "> Status: HILANG! Data masih berada di RAM (volatile) yang langsung kosong saat daya listrik terputus.";
+      } else {
+        out.style.borderLeftColor = "#37a77d";
+        out.textContent = "> Status: AMAN & UTUH! Data tersimpan di SSD/Harddisk (non-volatile) yang tidak bergantung pada aliran listrik.";
+      }
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>
