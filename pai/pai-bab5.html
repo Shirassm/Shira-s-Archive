@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 5: Sejarah Peradaban Islam di Nusantara — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Bab 05 (Soal No. 41–50)</p>
+      <h1>Sejarah Peradaban Islam di Nusantara</h1>
+      <p class="desc">Teori Makkah dan kelemahan teori Persia (Soal No. 44 &amp; 47), jalur perdagangan maritim, periodisasi sejarah Belanda, dan tokoh Sultan Malik al-Shaleh (Soal No. 42, 43, 45, 46, 50), serta keteladanan ulama penyebar Islam (Soal No. 41, 48, 49).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Teori Makkah vs Kelemahan Teori Persia</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Jalur Perdagangan &amp; Sultan Malik al-Shaleh</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Keteladanan &amp; Hikmah Dakwah Ulama</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01 • Soal No. 44 &amp; 47</span>
+          <h2>Teori Masuknya Islam: Teori Makkah &amp; Kelemahan Teori Persia</h2>
+          <p>Para sejarawan merumuskan beberapa teori mengenai waktu dan asal pembawa Islam ke Indonesia. Dua poin krusial yang diujikan di soal adalah <strong>Teori Makkah</strong> dan <strong>Kelemahan Teori Persia</strong>:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Teori Masuknya Islam</th>
+                  <th>Tokoh &amp; Waktu Masuk</th>
+                  <th>Bukti Utama / Analisis Kritis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Teori Makkah (Arab)</strong><br>(<em>Soal No. 47</em>)</td>
+                  <td>Buya Hamka &amp; J.C. van Leur — masuk pada <strong>Abad ke-7 Masehi</strong> (abad pertama Hijriah).</td>
+                  <td>Adanya perkampungan pedagang Arab Muslim di Barus (pantai barat Sumatera) sejak 674 M serta kesamaan mazhab fikih <strong>Syafi'i</strong> dengan Makkah/Mesir.</td>
+                </tr>
+                <tr>
+                  <td><strong>Teori Persia</strong><br>(<em>Soal No. 44</em>)</td>
+                  <td>Hoesein Djajadiningrat — abad ke-13 M (berdasar tradisi Tabot/10 Muharram).</td>
+                  <td><strong>Kelemahan utama:</strong> Mayoritas umat Islam di Indonesia menganut paham <strong>Sunni (mazhab Syafi'i)</strong>, sedangkan masyarakat Persia menganut <strong>Syiah</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Teori Gujarat (India)</strong></td>
+                  <td>Snouck Hurgronje — abad ke-13 M.</td>
+                  <td>Batu nisan Sultan Malik al-Shaleh bercorak Gujarat serta peranan saudagar Gujarat di bandar dagang.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 44 &amp; 47:</strong><br>
+            • <strong>No. 44 (Kelemahan Teori Persia):</strong> Perbedaan mazhab mayoritas — muslim Nusantara bermazhab <strong>Syafi'i (Sunni)</strong>, sedangkan Persia berhaluan <strong>Syiah</strong>.<br>
+            • <strong>No. 47 (Waktu menurut Teori Makkah):</strong> Islam masuk ke Nusantara sejak <strong>abad ke-7 Masehi (abad ke-1 Hijriah)</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02 • Soal No. 42, 43, 45, 46, 50</span>
+          <h2>Jalur Perdagangan Maritim, Kesultanan &amp; Sultan Malik al-Shaleh</h2>
+          <p>Penyebaran Islam di kepulauan Nusantara berlangsung secara damai dan bertahap melalui berbagai saluran sosial-ekonomi:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Jalur Penyebaran Paling Dominan (Soal No. 42 &amp; 50)</strong>
+              Jalur <strong>perdagangan (maritim)</strong> merupakan saluran paling dominan dan awal, karena para saudagar Muslim singgah di bandar-bandar pelabuhan Nusantara sambil berinteraksi dan berdakwah kepada masyarakat lokal (selain jalur perkawinan, pendidikan pesantren, tasawuf, dan kesenian).
+            </div>
+            <div class="principle-item">
+              <strong>2. Periodisasi Sejarah Menurut Sejarawan Belanda (Soal No. 43)</strong>
+              Menurut periodisasi sejarawan Belanda (seperti N.J. Krom), kemunduran dan runtuhnya kerajaan Hindu-Buddha terbesar yaitu <strong>Kerajaan Majapahit</strong> menandai dimulainya zaman Islamisme di Indonesia.
+            </div>
+            <div class="principle-item">
+              <strong>3. Alasan Raja Hindu Memeluk Islam (Soal No. 45)</strong>
+              Para adipati pesisir dan raja lokal memeluk Islam serta mendirikan kesultanan karena <strong>mempermudah jaringan kerja sama perdagangan maritim internasional</strong> dengan saudagar Muslim sekaligus memperkuat legitimasi politik dan dukungan rakyat.
+            </div>
+            <div class="principle-item">
+              <strong>4. Tokoh Sultan Malik al-Shaleh (Soal No. 46)</strong>
+              <strong>Sultan Malik al-Shaleh</strong> (nama asli: <em>Marah Silu</em>) adalah <strong>pendiri sekaligus sultan pertama Kesultanan Samudera Pasai</strong> di Aceh pada abad ke-13 Masehi, yang tercatat sebagai kerajaan Islam pertama di Indonesia (dibuktikan oleh batu nisan bertahun 1297 M dan catatan Marco Polo).
+            </div>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Ringkasan Fakta Sejarah Islam Nusantara (Soal 42–50)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-spi-select" class="sim-select">
+                <option value="makkah">Waktu masuk Islam menurut Teori Makkah (No. 47)</option>
+                <option value="persia">Kelemahan utama Teori Persia (No. 44)</option>
+                <option value="majapahit">Kerajaan yang kemundurannya menandai zaman Islamisme (No. 43)</option>
+                <option value="malik">Pendiri &amp; raja pertama Kesultanan Samudera Pasai (No. 46)</option>
+                <option value="jalur">Jalur penyebaran Islam paling dominan di Indonesia (No. 50)</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimSpi()"><i data-lucide="compass"></i> Cek Fakta Sejarah</button>
+            </div>
+            <div id="sim-spi-out" class="sim-output"></div>
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03 • Soal No. 41, 48, 49</span>
+          <h2>Keteladanan &amp; Hikmah Perjuangan Ulama Penyebar Islam</h2>
+          <p>Para ulama dan Walisongo menyebarkan Islam di Nusantara dengan pendekatan yang ramah, persuasif, dan membumi sehingga diterima luas tanpa peperangan:</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Poin Keteladanan &amp; Hikmah Dakwah Ulama (Soal No. 41, 48, 49)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Cara Menyelesaikan Masalah (Soal No. 48):</strong><br>Mengedepankan <strong>musyawarah, dialog yang santun (<em>mau'izhah hasanah</em>), kebijaksanaan (<em>bil hikmah</em>)</strong>, serta menghormati kearifan budaya lokal tanpa kekerasan maupun paksaan.</div>
+              <div>• <strong>Hikmah Ujian &amp; Semangat Dakwah (Soal No. 41 &amp; 49):</strong><br>Melatih kesabaran dan keikhlasan, menumbuhkan sikap toleransi antarumat beragama, serta membuktikan bahwa dakwah yang damai mampu menyatukan masyarakat majemuk. <em>(Yang bukan hikmah No. 41: sikap memaksakan kehendak atau memusuhi adat setempat).</em></div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 41, 48, 49:</strong><br>
+            • <strong>No. 41:</strong> Pilih opsi yang bernada negatif/bertentangan dengan dakwah damai (seperti memaksakan keyakinan atau memecah belah) karena soal menanyakan yang <em>bukan</em> hikmah.<br>
+            • <strong>No. 48 &amp; 49:</strong> Keteladanan ulama = <strong>menyelesaikan persoalan secara damai, bijaksana, santun, dan menghargai budaya masyarakat</strong>.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="pai-bab4.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Fikih Muamalah Syariah</a>
+          <a href="ASASPAI.html" class="btn-nav primary">Latihan 50 Soal ASAS PAI <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimSpi() {
+      const val = document.getElementById("sim-spi-select").value;
+      const out = document.getElementById("sim-spi-out");
+      out.classList.add("show");
+      const map = {
+        makkah: "> Waktu Masuk (Teori Makkah): ABAD KE-7 MASEHI (abad ke-1 Hijriah), langsung dibawa pedagang Arab.",
+        persia: "> Kelemahan Teori Persia: Mayoritas Muslim Indonesia bermazhab SYAFI'I (Sunni), sedangkan Persia berhaluan SYIAH.",
+        majapahit: "> Periodisasi Sejarawan Belanda: Kemunduran KERAJAAN MAJAPAHIT menandai awal zaman Islamisme di Nusantara.",
+        malik: "> Tokoh Kesultanan: SULTAN MALIK AL-SHALEH (Marah Silu), pendiri & raja pertama Kesultanan Samudera Pasai.",
+        jalur: "> Jalur Paling Dominan: JALUR PERDAGANGAN (maritim) oleh para saudagar Muslim di pelabuhan Nusantara."
+      };
+      out.textContent = map[val];
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>

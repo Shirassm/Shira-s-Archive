@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 4: Fikih Muamalah (Asuransi, Perbankan &amp; Koperasi Syariah) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Bab 04 (Soal No. 31–40)</p>
+      <h1>Fikih Muamalah: Asuransi, Perbankan &amp; Koperasi Syariah</h1>
+      <p class="desc">Larangan riba, maisir, dan gharar (Soal No. 31 &amp; 35), unsur dan rukun asuransi syariah (Soal No. 32 &amp; 34), akad-akad perbankan &amp; koperasi syariah — wadi'ah, murabahah, ijarah, qardh (Soal No. 33, 36, 37, 38, 39), serta sejarah Bank Muamalat Indonesia (Soal No. 40).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Larangan Riba, Maisir &amp; Gharar</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Asuransi Syariah (Unsur &amp; Rukun)</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Akad Perbankan &amp; Koperasi Syariah</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01 • Soal No. 31 &amp; 35</span>
+          <h2>Tiga Larangan Utama Muamalah: Riba, Maisir &amp; Gharar</h2>
+          <p>Seluruh transaksi keuangan syariah (asuransi, bank, dan koperasi syariah) wajib terbebas dari tiga unsur yang diharamkan dalam Islam:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Riba (Soal No. 35)</strong>
+              Secara bahasa berarti <em>ziyadah</em> (tambahan). Secara istilah, <strong>riba</strong> adalah <strong>pengambilan tambahan atau bunga yang disyaratkan</strong> dalam transaksi utang-piutang maupun pertukaran barang sejenis secara batil dan merugikan salah satu pihak.
+            </div>
+            <div class="principle-item">
+              <strong>2. Maisir (Soal No. 31)</strong>
+              Unsur <strong>perjudian atau spekulasi untung-untungan</strong> dalam transaksi keuangan/asuransi, di mana satu pihak memperoleh keuntungan besar secara kebetulan dari kerugian pihak lain (misalnya premi hangus jika tidak terjadi klaim).
+            </div>
+            <div class="principle-item">
+              <strong>3. Gharar</strong>
+              Unsur <strong>ketidakjelasan atau kesamaran</strong> mengenai objek, takaran, waktu penyerahan, maupun hasil transaksi sehingga berpotensi menimbulkan perselisihan.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 31 &amp; 35:</strong><br>
+            • <strong>No. 31:</strong> Maisir = <strong>unsur perjudian / spekulasi untung-untungan</strong> yang dilarang dalam praktik asuransi syariah.<br>
+            • <strong>No. 35:</strong> Riba = <strong>tambahan/bunga yang disyaratkan dalam transaksi pinjam-meminjam (utang-piutang) atau tukar-menukar</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02 • Soal No. 32 &amp; 34</span>
+          <h2>Asuransi Syariah (Takaful): Unsur &amp; Rukun</h2>
+          <p><strong>Asuransi syariah (<em>takaful</em>)</strong> adalah usaha saling melindungi dan tolong-menolong (<em>ta'awun</em>) di antara sejumlah peserta melalui investasi dalam bentuk aset dan/atau dana kebajikan (<em>tabarru'</em>) untuk menghadapi risiko tertentu.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Rukun &amp; Unsur Asuransi Syariah (Soal No. 32 &amp; 34)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Rukun Asuransi Syariah (Soal No. 34):</strong><br>(1) Pihak penanggung/pengelola (<em>syarikah</em>); (2) Peserta asuransi (<em>mu'amman</em>); (3) Objek/peristiwa yang diasuransikan; (4) Akad/ijab qabul (<em>takaful / tabarru'</em>); (5) Premi/kontribusi dana kebajikan.</div>
+              <div>• <strong>Unsur Asuransi &amp; Yang BUKAN Unsur (Soal No. 32):</strong><br>Unsur asuransi meliputi peserta, pengelola, premi, polis, dan klaim risiko. <strong>Yang BUKAN unsur asuransi</strong> adalah unsur perjudian (<em>maisir</em>), bunga (<em>riba</em>), atau ketidakjelasan (<em>gharar</em>).</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 32 &amp; 34:</strong><br>
+            • <strong>No. 32:</strong> Pilih opsi yang bertentangan dengan prinsip syariah (seperti riba, maisir, gharar, atau spekulasi) karena soal menanyakan yang <em>bukan</em> unsur asuransi.<br>
+            • <strong>No. 34:</strong> Pilih istilah yang merupakan rukun asuransi syariah (seperti akad <em>tabarru'</em>, peserta, pengelola, objek asuransi, atau premi).
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03 • Soal No. 33, 36, 37, 38, 39, 40</span>
+          <h2>Akad Perbankan &amp; Koperasi Syariah serta Sejarahnya</h2>
+          <p><strong>Koperasi Syariah (Soal No. 37)</strong> adalah badan usaha koperasi yang menjalankan kegiatan usaha pembiayaan, investasi, dan simpanan berdasarkan prinsip-prinsip syariah Islam (bebas riba, maisir, dan gharar). Sedangkan bank syariah pertama di Indonesia adalah <strong>Bank Muamalat Indonesia (Soal No. 40)</strong> yang didirikan tahun 1991 dan resmi mulai beroperasi pada <strong>1 Mei 1992</strong>.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Akad</th>
+                  <th>Jenis Transaksi</th>
+                  <th>Penerapan Kasus di Soal ASAS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wadi'ah</strong><br>(<em>Soal No. 36</em>)</td>
+                  <td><strong>Titipan Murni</strong></td>
+                  <td>Nasabah <strong>menabung/menitipkan uang</strong> di bank syariah yang dijaga keamanannya dan dapat diambil sewaktu-waktu.</td>
+                </tr>
+                <tr>
+                  <td><strong>Murabahah</strong><br>(<em>Soal No. 38</em>)</td>
+                  <td><strong>Jual Beli + Margin Keuntungan</strong></td>
+                  <td><strong>Pembiayaan pembelian rumah (KPR syariah) atau kendaraan</strong> melalui bank syariah, di mana bank menyebutkan harga beli asli ditambah margin keuntungan yang disepakati.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ijarah</strong><br>(<em>Soal No. 33</em>)</td>
+                  <td><strong>Sewa-Menyewa Manfaat/Jasa</strong></td>
+                  <td>Produk layanan koperasi/bank syariah berupa <strong>penyewaan manfaat suatu barang atau jasa</strong> dengan imbalan upah/sewa (<em>ujrah</em>) tanpa pemindahan kepemilikan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Qardh / Qardhul Hasan</strong><br>(<em>Soal No. 39</em>)</td>
+                  <td><strong>Pinjaman Kebajikan Tanpa Bunga</strong></td>
+                  <td><strong>Pinjaman modal usaha dari bank syariah tanpa suku bunga</strong>; nasabah hanya wajib mengembalikan pokok pinjamannya saja.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Penentu Akad Bank &amp; Koperasi Syariah</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-fikih-select" class="sim-select">
+                <option value="wadiah">Nasabah menabung/menitipkan uang di bank syariah (No. 36)</option>
+                <option value="murabahah">Nasabah mengajukan pembiayaan pembelian rumah lewat bank syariah (No. 38)</option>
+                <option value="ijarah">Layanan sewa-menyewa alat/jasa di koperasi syariah (No. 33)</option>
+                <option value="qardh">Pinjaman modal usaha tanpa suku bunga, hanya kembali pokok (No. 39)</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimFikih()"><i data-lucide="landmark"></i> Tentukan Akad Syariah</button>
+            </div>
+            <div id="sim-fikih-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 33, 36, 37, 38, 39, 40:</strong><br>
+            • <strong>No. 33:</strong> Sewa-menyewa manfaat barang/jasa = <strong>Ijarah</strong>.<br>
+            • <strong>No. 36:</strong> Nasabah menabung/menitipkan dana = <strong>Wadi'ah</strong>.<br>
+            • <strong>No. 38:</strong> Pembiayaan jual beli rumah = <strong>Murabahah</strong>.<br>
+            • <strong>No. 39:</strong> Pinjaman usaha tanpa suku bunga = <strong>Qardh (Qardhul Hasan)</strong>.<br>
+            • <strong>No. 40:</strong> Bank Muamalat Indonesia mulai beroperasi pada <strong>1 Mei 1992</strong>.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="pai-bab3.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Akhlak &amp; Penyakit Hati</a>
+          <a href="pai-bab5.html" class="btn-nav primary">Bab Selanjutnya: Sejarah Islam di Nusantara <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimFikih() {
+      const val = document.getElementById("sim-fikih-select").value;
+      const out = document.getElementById("sim-fikih-out");
+      out.classList.add("show");
+      const map = {
+        wadiah: "> Akad: WADI'AH — Akad titipan murni di mana nasabah menitipkan uang dan dapat menariknya kapan saja.",
+        murabahah: "> Akad: MURABAHAH — Akad jual beli barang (seperti rumah) dengan harga pokok + margin keuntungan yang disepakati.",
+        ijarah: "> Akad: IJARAH — Akad pemindahan hak guna/manfaat barang atau jasa melalui pembayaran sewa/upah.",
+        qardh: "> Akad: QARDH / QARDHUL HASAN — Pinjaman kebajikan tanpa bunga; peminjam hanya mengembalikan pokok pinjaman."
+      };
+      out.textContent = map[val];
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 1: Al-Qur'an &amp; Hadis (Fastabiqul Khairat &amp; Etos Kerja) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Bab 01 (Soal No. 1–10)</p>
+      <h1>Al-Qur'an &amp; Hadis: Fastabiqul Khairat &amp; Etos Kerja</h1>
+      <p class="desc">Kaidah tajwid pada QS Al-Maidah/5:48, QS At-Taubah/9:105, dan QS Al-Baqarah/2:148 (Soal No. 1, 4, 7, 9), kandungan kompetisi dalam kebaikan (Soal No. 2, 3, 5, 6), serta manfaat dan tujuan mulia etos kerja Muslim (Soal No. 8, 10).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Kaidah Tajwid (Soal No. 1, 4, 7, 9)</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Fastabiqul Khairat &amp; QS Al-Maidah/5:48</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Etos Kerja Muslim (QS At-Taubah/9:105)</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01 • Soal No. 1, 4, 7, 9</span>
+          <h2>Kaidah Ilmu Tajwid pada Ayat-Ayat Kompetisi &amp; Etos Kerja</h2>
+          <p>Empat nomor di elemen Al-Qur'an dan Hadis secara langsung menguji kemampuan menentukan hukum bacaan pada potongan kata bergaris bawah dalam <strong>QS Al-Maidah/5:48</strong>, <strong>QS At-Taubah/9:105</strong>, dan <strong>QS Al-Baqarah/2:148</strong>:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kelompok Hukum</th>
+                  <th>Nama Bacaan</th>
+                  <th>Ciri Huruf &amp; Cara Membaca</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>Nun Sukun (نْ) / Tanwin</strong><br>(<em>Soal No. 1</em>)</td>
+                  <td><strong>Idzhar Halqi</strong></td>
+                  <td>Bertemu salah satu huruf tenggorokan (<strong>ء هـ ع ح غ خ</strong>). Dibaca <strong>jelas dan terang</strong> tanpa dengung.</td>
+                </tr>
+                <tr>
+                  <td><strong>Idgham Bilaghunnah</strong></td>
+                  <td>Bertemu huruf <strong>ل</strong> (Lam) atau <strong>ر</strong> (Ra). Dilebur langsung ke huruf berikutnya <strong>tanpa dengung</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ikhfa' Haqiqi</strong></td>
+                  <td>Bertemu salah satu dari 15 huruf sisa (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك). Dibaca <strong>samar-samar disertai dengung</strong>.</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Mim Sukun (مْ)</strong><br>(<em>Soal No. 4 &amp; 7</em>)</td>
+                  <td><strong>Ikhfa' Syafawi</strong></td>
+                  <td>Mim sukun (مْ) bertemu huruf <strong>ب</strong> (Ba). Dibaca samar di bibir disertai dengung.</td>
+                </tr>
+                <tr>
+                  <td><strong>Idzhar Syafawi</strong></td>
+                  <td>Mim sukun (مْ) bertemu huruf hijaiyah <strong>selain م dan ب</strong>. Dibaca jelas di bibir tanpa dengung.</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Lam Jalalah (اللّٰه)</strong><br>(<em>Soal No. 4</em>)</td>
+                  <td><strong>Tafkhim (Tebal)</strong></td>
+                  <td>Lafadz Allah didahului harakat <strong>Fathah</strong> atau <strong>Dhammah</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tarqiq (Tipis)</strong></td>
+                  <td>Lafadz Allah didahului harakat <strong>Kasrah</strong> (contoh: بِسْمِ اللّٰهِ / إِلَى اللّٰهِ).</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Alif Lam (ال)</strong><br>(<em>Soal No. 7 &amp; 9</em>)</td>
+                  <td><strong>Al Qamariyah</strong></td>
+                  <td>Alif lam bertemu 14 huruf qamariyah (ا ب غ ح ج ك و خ ف ع ق ي م هـ). Huruf <strong>Lam sukun dibaca jelas</strong> (contoh: الْكِتَابَ, الْخَيْرَاتِ).</td>
+                </tr>
+                <tr>
+                  <td><strong>Al Syamsiyah</strong></td>
+                  <td>Alif lam bertemu 14 huruf syamsiyah bertasydid. Huruf <strong>Lam lebur</strong> ke huruf berikutnya (contoh: الرَّسُوْلُ, الشَّهَادَةِ).</td>
+                </tr>
+                <tr>
+                  <td><strong>Huruf Pantul</strong><br>(<em>Soal No. 9</em>)</td>
+                  <td><strong>Qalqalah</strong></td>
+                  <td>Huruf <strong>ق ط ب ج د</strong> (<em>qathbu jadin</em>) yang bersukun. <strong>Sugra</strong> jika sukun asli di tengah kata; <strong>Kubra</strong> jika sukun karena waqaf di akhir ayat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Uji Cepat Hukum Tajwid (Sesuai Kisi-Kisi)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-tajwid-select" class="sim-select">
+                <option value="nun">Nun sukun/tanwin bertemu huruf ل atau ر</option>
+                <option value="mim-ba">Mim sukun (مْ) bertemu huruf ب</option>
+                <option value="lam-kasrah">Lafadz Allah (اللّٰه) didahului harakat kasrah</option>
+                <option value="alif-lam">Alif lam bertemu huruf bertasydid (الـ + تّ/رّ/شّ)</option>
+                <option value="qalqalah">Huruf ق ط ب ج د bersukun di tengah kata</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimTajwid()"><i data-lucide="book-check"></i> Cek Hukum Bacaan</button>
+            </div>
+            <div id="sim-tajwid-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 1, 4, 7, 9:</strong><br>
+            • <strong>No. 1:</strong> Perhatikan urutan kata bergaris bawah di QS Al-Maidah/5:48 antara <em>ikhfa' haqiqi</em> (nun sukun/tanwin + 15 huruf ikhfa), <em>idgham bilaghunnah</em> (+ ل/ر), dan <em>idzhar halqi</em> (+ ء هـ ع ح غ خ).<br>
+            • <strong>No. 4:</strong> Lam Jalalah didahului kasrah = <strong>Tarqiq</strong>; didahului fathah/dhammah = <strong>Tafkhim</strong>; mim sukun bertemu selain م/ب = <strong>Idzhar Syafawi</strong>.<br>
+            • <strong>No. 7 &amp; 9:</strong> Alif lam bertasydid = <strong>Al Syamsiyah</strong>; alif lam dibaca jelas sukun = <strong>Al Qamariyah</strong>; mim sukun + ب = <strong>Ikhfa' Syafawi</strong>; huruf ق ط ب ج د sukun = <strong>Qalqalah</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02 • Soal No. 2, 3, 5, 6</span>
+          <h2>Kompetisi dalam Kebaikan (Fastabiqul Khairat) &amp; QS Al-Maidah/5:48</h2>
+          <p><strong>Fastabiqul khairat</strong> berarti berlomba-lomba melakukan amal kebaikan dan ketaatan secara cepat, ikhlas, dan sportif tanpa saling menjatuhkan.</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Kandungan Kebenaran (Haq) Al-Qur'an (Soal No. 3)</strong>
+              Berdasarkan QS Al-Maidah/5:48, Al-Qur'an diturunkan dengan membawa <strong>kebenaran (<em>haq</em>)</strong>, membenarkan kitab-kitab suci sebelumnya (Taurat &amp; Injil), serta menjadi <strong>batu ujian/penjaga (<em>muhaiminan</em>)</strong> terhadap kitab-kitab tersebut.
+            </div>
+            <div class="principle-item">
+              <strong>2. Hikmah Umat Manusia Tidak Satu Umat Saja (Soal No. 5)</strong>
+              Allah SWT menghendaki umat manusia berbeda-beda syariat/keadaan <strong>untuk menguji manusia terhadap karunia yang telah diberikan-Nya</strong> dan melihat siapa yang paling sungguh-sungguh berlomba dalam kebaikan.
+            </div>
+            <div class="principle-item">
+              <strong>3. Hambatan vs Bukan Hambatan Fastabiqul Khairat (Soal No. 2)</strong>
+              <strong>Hambatan:</strong> sifat malas, menunda-nunda pekerjaan, iri/dengki (hasad), dan cepat berpuas diri.<br>
+              <strong>Yang BUKAN hambatan:</strong> semangat berkolaborasi, disiplin waktu, evaluasi diri, dan sikap sportif.
+            </div>
+            <div class="principle-item">
+              <strong>4. Penerapan Kompetisi Kebaikan (Soal No. 6)</strong>
+              Meliputi: belajar dengan tekun, membantu teman yang kesulitan, berinfak, dan menjaga kejujuran. Yang <strong>bukan</strong> penerapan: menyontek demi nilai tinggi atau menjatuhkan pesaing.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 2, 3, 5, 6:</strong><br>
+            • <strong>No. 2:</strong> Pilih opsi yang merupakan sikap positif/pendukung (seperti kolaborasi, disiplin, atau optimis) karena soal menanyakan yang <em>bukan</em> hambatan.<br>
+            • <strong>No. 5:</strong> Hikmah keberagaman umat dalam QS Al-Maidah/5:48 adalah <strong>sebagai ujian dari Allah SWT untuk berlomba-lomba dalam kebaikan</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03 • Soal No. 8 &amp; 10</span>
+          <h2>Etos Kerja Muslim (QS At-Taubah/9:105)</h2>
+          <p>Dalam QS At-Taubah/9:105, Allah SWT memerintahkan umat Islam untuk bekerja dan beramal sungguh-sungguh karena setiap pekerjaan akan disaksikan oleh Allah SWT, Rasul-Nya, dan orang-orang mukmin.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Manfaat &amp; Tujuan Mulia Etos Kerja dalam Islam</strong>
+            <div class="formula-grid">
+              <div>• <strong>Manfaat Etos Kerja (Soal No. 8):</strong><br>Membentuk pribadi yang mandiri, menjaga kehormatan diri (<em>izzah</em>) agar tidak meminta-minta, meningkatkan kesejahteraan keluarga, dan melatih kedisiplinan.</div>
+              <div>• <strong>Tujuan Mulia Etos Kerja (Soal No. 10):</strong><br>Bukan sekadar menumpuk kekayaan duniawi, melainkan <strong>mencari ridha Allah SWT (menjadikan kerja sebagai ibadah)</strong>, menafkahi keluarga secara halal, dan memberi manfaat bagi sesama.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 8 &amp; 10:</strong><br>
+            • <strong>No. 8:</strong> Manfaat etos kerja = menumbuhkan kemandirian, produktivitas, dan terhindar dari perilaku meminta-minta.<br>
+            • <strong>No. 10:</strong> Tujuan mulia etos kerja dalam Islam = <strong>meraih ridha Allah SWT serta keberkahan rezeki yang halal</strong>.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="../index.html" class="btn-nav"><i data-lucide="layout-grid"></i> Daftar Mata Pelajaran</a>
+          <a href="pai-bab2.html" class="btn-nav primary">Bab Selanjutnya: Akidah &amp; Syu'abul Iman <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimTajwid() {
+      const val = document.getElementById("sim-tajwid-select").value;
+      const out = document.getElementById("sim-tajwid-out");
+      out.classList.add("show");
+      const map = {
+        nun: "> Hukum Bacaan: IDGHAM BILAGHUNNAH (Dilebur tanpa dengung ke huruf Lam atau Ra).",
+        "mim-ba": "> Hukum Bacaan: IKHFA' SYAFAWI (Mim sukun bertemu Ba, dibaca samar di bibir dengan dengung).",
+        "lam-kasrah": "> Hukum Bacaan: LAM TARQIQ (Dibaca tipis karena Lafadz Allah didahului harakat kasrah).",
+        "alif-lam": "> Hukum Bacaan: AL SYAMSIYAH (Huruf Lam lebur ke huruf bertasydid setelahnya).",
+        qalqalah: "> Hukum Bacaan: QALQALAH SUGRA (Huruf pantul qathbu jadin bersukun di tengah kata)."
+      };
+      out.textContent = map[val];
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>
+

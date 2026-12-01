@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latihan &amp; Pembahasan 50 Soal ASAS PAI — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd; --surface: #fff; --surface2: #edf4fd;
+      --text: #25334a; --muted: #718099; --line: #e3eaf4;
+      --blue: #537fda; --blue2: #e8f0ff;
+      --green: #22966a; --green-bg: rgba(55,167,125,.13);
+      --red: #d95353; --red-bg: rgba(224,116,116,.13);
+      --shadow: 0 12px 36px rgba(48,79,129,.07);
+    }
+    body.dark {
+      --bg: #101827; --surface: #192437; --surface2: #202e45;
+      --text: #eef4ff; --muted: #a7b5cb; --line: #344159;
+      --blue: #8bb3ff; --blue2: #263d65;
+      --green: #4ade80; --green-bg: rgba(74,222,128,.14);
+      --red: #f87171; --red-bg: rgba(248,113,113,.14);
+      --shadow: 0 12px 36px rgba(0,0,0,.17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.65; transition: background .25s, color .25s; }
+    button, input { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--blue); color: #fff; }
+    .brand-mark svg { width: 21px; }
+    .icon-button { width: 41px; height: 41px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); display: grid; place-items: center; }
+    .icon-button svg { width: 19px; }
+    .reader-top { padding: 34px 0 20px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); text-decoration: none; font-weight: 700; font-size: 13px; margin-bottom: 16px; }
+    .back-link svg { width: 17px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; }
+    .reader-top h1 { font-size: clamp(26px,4vw,38px); letter-spacing: -.04em; line-height: 1.2; margin: 0 0 10px; font-weight: 800; }
+    .reader-top p.desc { color: var(--muted); font-size: 14px; margin: 0; max-width: 720px; }
+    .toolbar { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 24px; display: grid; gap: 14px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill { border: 1px solid var(--line); background: var(--surface2); color: var(--muted); padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700; transition: all .2s; }
+    .pill:hover { color: var(--text); border-color: var(--blue); }
+    .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .search-wrap { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 0 12px; min-width: 250px; flex: 1; max-width: 340px; }
+    .search-wrap svg { width: 16px; color: var(--muted); }
+    .search-wrap input { border: 0; background: transparent; outline: 0; color: var(--text); height: 38px; width: 100%; font-size: 13px; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-mode { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--blue); background: var(--blue2); color: var(--blue); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
+    .btn-mode.active { background: var(--blue); color: #fff; }
+    .btn-mode svg { width: 15px; }
+    .score-badge { font-size: 12.5px; font-weight: 800; color: var(--blue); background: var(--surface2); padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line); }
+    .quiz-list { display: grid; gap: 18px; padding-bottom: 50px; }
+    .q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-num { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--blue); background: var(--blue2); padding: 4px 11px; border-radius: 20px; }
+    .q-cat { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .q-text { font-size: 14.5px; font-weight: 600; margin: 0 0 14px; color: var(--text); white-space: pre-line; }
+    .opt-grid { display: grid; gap: 8px; }
+    .opt-btn { width: 100%; text-align: left; display: flex; align-items: start; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface2); color: var(--text); font-size: 13.5px; line-height: 1.45; transition: all .18s; }
+    .opt-btn:hover { border-color: var(--blue); }
+    .opt-letter { font-weight: 800; color: var(--blue); min-width: 20px; }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-bg); }
+    .opt-btn.correct .opt-letter { color: var(--green); }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+    .opt-btn.wrong .opt-letter { color: var(--red); }
+    .explain-box { margin-top: 14px; padding: 13px 16px; border-radius: 11px; background: var(--surface2); border-left: 4px solid var(--green); font-size: 13px; display: none; }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--green); }
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 70px; }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+    .btn-nav.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-nav svg { width: 17px; }
+    .footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 12px; }
+    .footer .wrap { display: flex; justify-content: space-between; gap: 12px; }
+    @media (max-width: 640px) { .wrap { padding: 0 18px; } .q-card { padding: 18px; } .search-wrap { max-width: 100%; width: 100%; } .bottom-nav { flex-direction: column; align-items: stretch; } .btn-nav { justify-content: center; } .footer .wrap { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand"><span class="brand-mark"><i data-lucide="book-open"></i></span><span>Shira's Archive</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" title="Tukar tema"><i data-lucide="moon"></i></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="pai-bab5.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Bab 5: Sejarah Islam di Nusantara</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Simulasi 50 Soal Kisi-Kisi</p>
+      <h1>Latihan &amp; Pembahasan 50 Soal ASAS PAI</h1>
+      <p class="desc">50 soal pilihan ganda (A–E) yang disusun urut persis nomor 1–50 sesuai kisi-kisi ASAS PAI Kelas X. Klik salah satu pilihan untuk menguji jawabanmu, atau aktifkan mode baca kunci untuk review cepat.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill active" type="button" data-cat="all">Semua (50)</button>
+          <button class="pill" type="button" data-cat="1">Bab 1: Qur'an &amp; Hadis (1–10)</button>
+          <button class="pill" type="button" data-cat="2">Bab 2: Akidah (11–20)</button>
+          <button class="pill" type="button" data-cat="3">Bab 3: Akhlak (21–30)</button>
+          <button class="pill" type="button" data-cat="4">Bab 4: Fikih (31–40)</button>
+          <button class="pill" type="button" data-cat="5">Bab 5: Sejarah Islam (41–50)</button>
+        </div>
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input id="q-search" type="search" placeholder="Cari kata kunci (misal: Tajwid, Riya, Murabahah, Pasai)...">
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="action-group">
+          <button id="toggle-all-keys" class="btn-mode" type="button"><i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span></button>
+          <button id="reset-quiz" class="pill" type="button">Reset Jawaban</button>
+        </div>
+        <div id="score-info" class="score-badge">Terjawab: 0 / 50 • Benar: 0</div>
+      </div>
+    </div>
+
+    <div id="quiz-container" class="quiz-list"></div>
+
+    <div class="bottom-nav">
+      <a href="pai-bab5.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab 5: Sejarah Islam di Nusantara</a>
+      <a href="../index.html" class="btn-nav primary"><i data-lucide="layout-grid"></i> Selesai • Kembali ke Daftar Mata Pelajaran</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><span>© Shira's Archive</span><span>Belajar sedikit demi sedikit, setiap hari.</span></div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const D = [
+      [1,1,"Perhatikan potongan QS Al-Maidah/5:48 berikut:\nمُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ الْكِتَابِ ... لِكُلٍّ جَعَلْنَا مِنْكُمْ شِرْعَةً وَمِنْهَاجًا\nHukum bacaan nun sukun/tanwin pada lafadz (مُصَدِّقًا لِّمَا), (لِكُلٍّ جَعَلْنَا), dan (مِنْهَاجًا) secara berurutan adalah...","Idgham bilaghunnah, ikhfa' haqiqi, dan idzhar halqi",["Ikhfa' haqiqi, idgham bilaghunnah, dan idzhar halqi","Idzhar halqi, ikhfa' haqiqi, dan idgham bighunnah","Idgham bighunnah, iqlab, dan ikhfa' haqiqi","Ikhfa' haqiqi, idzhar halqi, dan idgham bilaghunnah"],"Tanwin bertemu ل = Idgham bilaghunnah; tanwin bertemu ج = Ikhfa' haqiqi; nun sukun bertemu هـ = Idzhar halqi."],
+      [2,1,"Dalam upaya menerapkan perilaku fastabiqul khairat (berlomba-lomba dalam kebaikan) di lingkungan sekolah, manakah di antara sikap berikut yang BUKAN merupakan hambatan?","Semangat berkolaborasi dan mengevaluasi kekurangan diri secara rutin",["Sifat malas dan sering menunda-nunda pekerjaan","Perasaan iri dan dengki melihat keberhasilan teman","Cepat merasa puas dengan capaian kebaikan yang sedikit","Pesimis dan takut gagal sebelum mencoba"],"Kolaborasi dan evaluasi diri justru pendorong fastabiqul khairat, bukan hambatan."],
+      [3,1,"Berdasarkan kandungan QS Al-Maidah/5:48, Al-Qur'an diturunkan membawa kebenaran (haq) dengan beberapa kedudukan utama. Hal berikut yang TIDAK termasuk kedudukan Al-Qur'an dalam ayat tersebut adalah...","Menghapus seluruh ajaran tauhid yang pernah dibawa para nabi terdahulu",["Membenarkan kitab-kitab suci yang diturunkan sebelumnya","Menjadi batu ujian dan penjaga (muhaiminan) terhadap kitab-kitab terdahulu","Menjadi pedoman hukum yang adil bagi umat manusia","Menyeru manusia agar tidak mengikuti hawa nafsu dengan meninggalkan kebenaran"],"Al-Qur'an justru membenarkan ajaran tauhid para nabi terdahulu, bukan menghapusnya."],
+      [4,1,"Perhatikan potongan ayat QS Al-Maidah/5:48:\nفَاحْكُمْ بَيْنَهُمْ بِمَا أَنْزَلَ اللّٰهُ ... وَإِلَى اللّٰهِ مَرْجِعُكُمْ جَمِيعًا\nHukum bacaan Lam Jalalah pada (أَنْزَلَ اللّٰهُ) serta hukum mim sukun pada (مَرْجِعُكُمْ جَمِيعًا) secara berturut-turut adalah...","Lam tafkhim dan idzhar syafawi",["Lam tarqiq dan ikhfa' syafawi","Lam tafkhim dan idgham mimi","Lam tarqiq dan idzhar syafawi","Lam tafkhim dan ikhfa' haqiqi"],"Lafadz Allah didahului fathah dibaca tebal (Lam tafkhim), sedangkan mim sukun bertemu ج dibaca jelas (Idzhar syafawi)."],
+      [5,1,"Dalam QS Al-Maidah/5:48 ditegaskan bahwa seandainya Allah menghendaki, niscaya manusia dijadikan-Nya satu umat saja. Hikmah utama dari kehendak Allah yang tidak menjadikan manusia satu umat saja adalah...","Untuk menguji manusia atas karunia-Nya dan melihat siapa yang berlomba dalam kebaikan",["Agar setiap golongan saling membanggakan kelompoknya masing-masing","Supaya manusia bebas memilih agama tanpa ada pertanggungjawaban di akhirat","Untuk menimbulkan persaingan kekuasaan antarbangsa di dunia","Agar umat Islam tidak perlu berinteraksi dengan golongan yang berbeda"],"Allah menghendaki keberagaman untuk menguji manusia dalam berlomba-lomba berbuat kebaikan."],
+      [6,1,"Berikut ini yang TIDAK termasuk wujud penerapan kompetisi dalam kebaikan (fastabiqul khairat) untuk meraih kesuksesan belajar seorang pelajar adalah...","Menyontek atau bekerja sama saat ujian demi memperoleh peringkat pertama",["Berdiskusi kelompok untuk memecahkan soal-soal pelajaran yang sulit","Mengatur jadwal belajar mandiri secara disiplin dan konsisten","Membantu teman yang tertinggal memahami materi pelajaran","Berdoa dan bertawakal kepada Allah setelah berusaha maksimal"],"Menyontek melanggar kejujuran sehingga bukan termasuk kompetisi dalam kebaikan."],
+      [7,1,"Perhatikan potongan QS At-Taubah/9:105:\nفَسَيَرَى اللّٰهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ۖ وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُونَ\nHukum bacaan pada lafadz (وَالشَّهَادَةِ) dan (فَيُنَبِّئُكُمْ بِمَا) secara berurutan adalah...","Al syamsiyah dan ikhfa' syafawi",["Al qamariyah dan idzhar syafawi","Al syamsiyah dan idzhar syafawi","Al qamariyah dan ikhfa' syafawi","Al syamsiyah dan idgham mimi"],"Alif lam bertemu ش bertasydid = Al syamsiyah; mim sukun bertemu ب = Ikhfa' syafawi."],
+      [8,1,"Islam sangat menganjurkan umatnya memiliki etos kerja yang tinggi sebagaimana diperintahkan dalam QS At-Taubah/9:105. Manfaat langsung etos kerja bagi seorang muslim dalam kehidupan bermasyarakat adalah...","Menumbuhkan kemandirian, menjaga kehormatan diri, dan terhindar dari meminta-minta",["Menjadikan seseorang lalai dari kewajiban ibadah mahdhah","Menumbuhkan sifat kikir karena merasa harta murni hasil jerih payah sendiri","Membuat seseorang meremehkan pekerjaan orang lain yang berpenghasilan kecil","Mengurangi waktu silaturahmi dengan keluarga dan tetangga"],"Etos kerja membentuk muslim yang mandiri, bermartabat, dan terhormat tanpa meminta-minta."],
+      [9,1,"Perhatikan potongan QS Al-Baqarah/2:148:\nفَاسْتَبِقُوا الْخَيْرَاتِ ۚ أَيْنَ مَا تَكُونُوا يَأْتِ بِكُمُ اللّٰهُ جَمِيعًا ۚ إِنَّ اللّٰهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ\nJika pada kata (الْخَيْرَاتِ) terdapat hukum Al Qamariyah, maka huruf qalqalah yang terdapat dalam rangkaian ayat tersebut adalah huruf...","ق dan د pada lafadz قَدِيرٌ (jika diwaqafkan menjadi qalqalah kubra)",["ت dan ك pada lafadz تَكُونُوا","خ dan ر pada lafadz الْخَيْرَاتِ","ش dan ي pada lafadz شَيْءٍ","ع dan ل pada lafadz عَلَىٰ"],"Huruf qalqalah adalah ق ط ب ج د. Pada lafadz قَدِيرٌ terdapat huruf ق dan د (menjadi qalqalah kubra saat waqaf)."],
+      [10,1,"Tujuan paling mulia dari penerapan etos kerja yang tinggi dalam pandangan ajaran Islam adalah...","Mencari ridha Allah SWT sehingga aktivitas bekerja bernilai ibadah dan memberi manfaat",["Mengumpulkan kekayaan sebanyak-banyaknya untuk dipamerkan kepada masyarakat","Mengalahkan rekan kerja dengan segala cara demi mendapatkan jabatan tinggi","Menunjukkan status sosial dan kemewahan hidup kepada keluarga besar","Menghindari teguran atasan semata tanpa niat beribadah"],"Dalam Islam, bekerja diniatkan mencari ridha Allah SWT agar bernilai ibadah serta membawa keberkahan."],
+      [11,2,"Berdasarkan hadis riwayat Abu Hurairah tentang cabang-cabang iman (syu'abul iman), cabang iman yang paling utama dan tertinggi adalah...","Mengucapkan kalimat tauhid Laa ilaaha illallah",["Menyingkirkan duri atau gangguan dari jalan","Memiliki sifat malu dalam berbuat keburukan","Menunaikan ibadah haji bagi yang mampu","Bersedekah secara sembunyi-sembunyi"],"HR. Abu Hurairah menyebutkan cabang iman paling utama adalah ucapan Laa ilaaha illallah, dan yang terendah menyingkirkan duri dari jalan."],
+      [12,2,"Allah SWT menjelaskan tanda-tanda orang beriman sejati dalam QS Al-Anfal/8:2–4. Perilaku berikut yang BUKAN merupakan tanda-tanda orang beriman adalah...","Merasa gelisah dan berat hati ketika diajak menginfakkan sebagian rezeki",["Bergetar hatinya apabila disebut nama Allah SWT","Bertambah kuat keimanannya saat dibacakan ayat-ayat Al-Qur'an","Senantiasa bertawakal hanya kepada Allah SWT","Mendirikan salat wajib dengan khusyuk dan tepat waktu"],"Orang beriman justru ringan menafkahkan sebagian rezekinya di jalan Allah, bukan berat hati."],
+      [13,2,"Perhatikan beberapa contoh amalan berikut:\n(1) Membaca kalimat thayyibah\n(2) Bertawakal sepenuhnya kepada Allah\n(3) Membaca Al-Qur'an dengan tartil\n(4) Menyingkirkan batu dari tengah jalan\n(5) Berdoa dan berdzikir setelah salat\nCabang iman yang termasuk ranah iqrarun bil lisan ditunjukkan oleh nomor...","(1), (3), dan (5)",["(1), (2), dan (3)","(2), (3), dan (4)","(2), (4), dan (5)","(3), (4), dan (5)"],"Iqrarun bil lisan adalah pengamalan lewat ucapan lisan: kalimat thayyibah (1), membaca Al-Qur'an (3), dan berdoa/dzikir (5)."],
+      [14,2,"Iman seorang mukmin bersifat fluktuatif (yazidu wa yanqush), artinya dapat bertambah dan berkurang. Akibat langsung apabila seseorang dengan sengaja meninggalkan salah satu cabang iman adalah...","Tingkat kesempurnaan imannya berkurang sesuai cabang yang ditinggalkan",["Keislamannya langsung batal sepenuhnya meskipun tetap bersyahadat","Seluruh pahala amal kebaikannya di masa lalu terhapus total","Ia tidak lagi diwajibkan melaksanakan cabang-cabang iman yang lain","Imannya tetap sempurna selama ia tidak melakukan syirik besar"],"Meninggalkan salah satu cabang iman akan mengurangi tingkat kesempurnaan iman seseorang."],
+      [15,2,"Contoh penerapan cabang iman dalam ranah ma'rifatun bil qalbi (keyakinan dan amalan hati) dalam kehidupan sehari-hari adalah...","Menjaga keikhlasan niat dalam beramal dan bertawakal atas hasil usaha",["Mengucapkan salam saat bertemu sesama muslim di jalan","Menyantuni anak yatim dan fakir miskin di lingkungan sekitar","Membaca istighfar setiap kali melakukan kekhilafan","Menjaga kebersihan lingkungan sekolah dan masjid"],"Ikhlas dan tawakal merupakan amalan hati (ma'rifatun bil qalbi)."],
+      [16,2,"Farhan adalah pelajar yang rajin beribadah. Namun sejak bergaul dengan teman-teman baru yang gemar bermain gim hingga larut malam dan meninggalkan salat Subuh, ibadah Farhan mulai kendor. Berdasarkan kasus tersebut, sumber ujian keimanan yang dialami Farhan berasal dari...","Faktor eksternal berupa pengaruh negatif lingkungan pergaulan",["Faktor internal berupa penyakit fisik yang berat","Ujian ekonomi berupa kekurangan biaya pendidikan","Godaan jabatan dan kekuasaan di organisasi sekolah","Musibah bencana alam yang menimpa keluarganya"],"Perubahan perilaku Farhan dipicu oleh pengaruh negatif lingkungan pergaulan (faktor eksternal)."],
+      [17,2,"Perhatikan amalan-amalan berikut:\n(1) Menunaikan zakat mal\n(2) Berbakti kepada kedua orang tua\n(3) Mengimani adanya hari akhir\n(4) Menjaga lisan dari ghibah\n(5) Membantu tetangga yang tertimpa musibah\nAmalan yang BUKAN termasuk cabang iman ranah perbuatan anggota badan (amalun bil arkan) adalah...","Mengimani adanya hari akhir (ranah hati) dan menjaga ucapan lisan (ranah lisan)",["Menunaikan zakat mal dan berbakti kepada orang tua","Membantu tetangga yang tertimpa musibah dan menunaikan zakat","Berbakti kepada orang tua dan menyingkirkan gangguan di jalan","Menunaikan zakat mal dan membantu tetangga yang kesulitan"],"Mengimani hari akhir termasuk ranah hati (ma'rifatun bil qalbi), sedangkan menjaga ucapan termasuk ranah lisan."],
+      [18,2,"Dalam kitab Syu'abul Iman, Imam Al-Baihaqi mengelompokkan 77 cabang keimanan ke dalam tiga kategori utama, yaitu...","Ma'rifatun bil qalbi, iqrarun bil lisan, dan amalun bil arkan",["Islam, iman, dan ihsan","Tauhid rububiyah, uluhiyah, dan asma wa sifat","Niat, ucapan, dan kekayaan harta","Sabar, syukur, dan tawakal"],"Tiga kategori syu'abul iman menurut Imam Al-Baihaqi adalah hati (ma'rifatun bil qalbi), lisan (iqrarun bil lisan), dan perbuatan (amalun bil arkan)."],
+      [19,2,"Pengertian iman yang tepat dan menyeluruh menurut syariat Islam adalah...","Meyakini dalam hati, mengucapkan dengan lisan, dan mengamalkan dengan perbuatan",["Cukup membenarkan dalam hati tanpa perlu diwujudkan dalam amal perbuatan","Mengucapkan dua kalimat syahadat di depan umum meskipun hati mengingkarinya","Melaksanakan ibadah ritual semata agar mendapat pengakuan masyarakat","Mempelajari ilmu agama secara teoritis tanpa mengamalkannya"],"Iman mencakup tiga kesatuan: keyakinan hati, ikrar lisan, dan pengamalan anggota badan."],
+      [20,2,"Setiap mukmin pasti diuji oleh Allah SWT untuk membuktikan kebenaran imannya. Hal berikut yang BUKAN merupakan bentuk ujian atau godaan keimanan bagi seorang mukmin adalah...","Ketenangan hati dan kemudahan dalam menjalankan ketaatan kepada Allah",["Godaan hawa nafsu untuk melakukan kemaksiatan secara sembunyi-sembunyi","Kesenangan harta benda dan jabatan yang melalaikan dari mengingat Allah","Kesempitan hidup, kehilangan harta, atau musibah sakit","Ajakan teman untuk meninggalkan kewajiban salat demi kesenangan dunia"],"Ketenangan hati dalam ketaatan adalah nikmat dan buah keimanan, bukan godaan/ujian iman."],
+      [21,3,"Pengertian sifat riya' dalam beribadah yang tepat adalah...","Melakukan atau memperlihatkan amal ibadah agar dilihat dan dipuji oleh orang lain",["Menceritakan amal kebaikan yang telah dilakukan agar didengar orang lain","Merasa bangga terhadap diri sendiri dan merendahkan orang lain","Tidak senang melihat orang lain memperoleh kenikmatan dari Allah","Menggunakan harta secara berlebih-lebihan melampaui batas kebutuhan"],"Riya' berasal dari kata ra'a (melihat), yakni memperlihatkan ibadah agar dilihat dan dipuji orang lain."],
+      [22,3,"Saat berbuka puasa bersama, Dito memesan lima jenis makanan dan tiga minuman sekaligus karena tergoda selera, padahal ia hanya mampu menghabiskan satu porsi sehingga sisanya terbuang sia-sia. Perilaku Dito tersebut mencerminkan sifat tercela yaitu...","Israf (berlebih-lebihan melampaui batas kebutuhan)",["Hasad (iri dengki kepada orang lain)","Sum'ah (memperdengarkan amal ibadah)","Takabur (sombong dan merendahkan sesama)","Riya' (memamerkan ibadah agar dilihat orang)"],"Membeli dan mengonsumsi makanan melampaui batas kebutuhan hingga mubazir adalah perilaku israf."],
+      [23,3,"Cara paling efektif untuk menghindari perilaku sum'ah setelah melakukan amal kebaikan atau sedekah adalah...","Meluruskan niat ikhlas hanya karena Allah dan menahan diri untuk tidak menceritakannya kepada orang lain",["Mengunggah bukti transfer sedekah di media sosial sebagai motivasi","Menceritakan ibadah kepada teman dekat saja agar tidak dianggap sombong","Menghentikan seluruh amal sunnah agar tidak ada yang mengetahuinya","Meminta orang lain memuji amal kebaikan yang sudah dikerjakan"],"Sum'ah dihindari dengan menjaga keikhlasan dan tidak menceritakan amal kebaikan demi pujian."],
+      [24,3,"Perhatikan pernyataan-pernyataan berikut:\n(1) Tertutupnya hati dari menerima nasihat dan kebenaran\n(2) Dibenci oleh Allah SWT dan dijauhi dalam pergaulan masyarakat\n(3) Menambah kewibawaan dan rasa hormat dari orang lain\n(4) Terancam terhalang masuk surga menurut sabda Rasulullah SAW\nDampak negatif dari sifat takabur ditunjukkan oleh nomor...","(1), (2), dan (4)",["(1), (2), dan (3)","(1), (3), dan (4)","(2), (3), dan (4)","(1) dan (3) saja"],"Takabur menutup hati dari kebenaran (1), dibenci Allah & manusia (2), dan menghalangi masuk surga (4)."],
+      [25,3,"Sifat hasad (iri dengki) merupakan penyakit hati yang sangat berbahaya. Pengertian hasad yang tepat adalah...","Perasaan tidak senang melihat orang lain mendapat nikmat dan berharap nikmat itu hilang darinya",["Perasaan termotivasi untuk meniru keberhasilan teman dengan usaha yang halal","Sikap berlebih-lebihan dalam membelanjakan harta benda untuk kemewahan","Sikap memperlihatkan ibadah kepada orang lain supaya mendapat sanjungan","Perasaan rendah diri karena tidak memiliki kelebihan seperti orang lain"],"Hasad adalah tidak suka melihat orang lain mendapat nikmat dan berharap nikmat tersebut hilang dari orang itu."],
+      [26,3,"Upaya yang dapat dilakukan seorang pelajar untuk membentengi diri dari penyakit riya' saat beribadah adalah...","Membiasakan ibadah dan sedekah secara sembunyi-sembunyi serta mengingat bahaya hangusnya pahala",["Hanya mau beribadah jika berada di tempat umum agar menjadi teladan","Menunggu pujian guru terlebih dahulu sebelum rajin membaca Al-Qur'an","Selalu melaporkan setiap kebaikan harian kepada ketua kelas","Menghindari salat berjamaah di masjid karena takut dilihat orang"],"Membiasakan amal sembunyi-sembunyi dan mengingat bahwa riya' menghapus pahala efektif mencegah riya'."],
+      [27,3,"Nadia meraih juara olimpiade tingkat nasional dan berasal dari keluarga kaya raya, namun ia tetap rendah hati karena menyadari bahwa harta dan prestasi dunia tidak akan dibawa mati. Bekal hidup di akhirat yang menjadi penangkal utama sifat takabur adalah...","Ketakwaan dan amal saleh yang ikhlas karena Allah SWT",["Banyaknya harta kekayaan dan luasnya jaringan relasi keluarga","Tingginya jabatan organisasi dan gelar akademik yang diraih","Pujian serta pengakuan dari masyarakat sekitar","Kecerdasan intelektual tanpa disertai kepedulian sosial"],"Bekal utama menuju akhirat yang menangkal takabur adalah ketakwaan dan amal saleh."],
+      [28,3,"Tujuan utama seorang muslim berusaha keras menghindari berbagai penyakit hati seperti riya', sum'ah, takabur, hasad, dan israf adalah...","Menjaga kemurnian keikhlasan beribadah serta meraih ketenangan jiwa dan ridha Allah SWT",["Agar dipuji sebagai pribadi yang paling suci di lingkungan sekolah","Supaya terhindar dari kewajiban bergaul dengan masyarakat luas","Untuk menunjukkan keunggulan diri dibandingkan teman sebaya","Agar mendapatkan keuntungan materi dalam setiap urusan dunia"],"Menghindari penyakit hati bertujuan memurnikan ibadah agar tidak sia-sia serta meraih ketenangan jiwa dan ridha Allah."],
+      [29,3,"Dalam QS Al-Isra'/17:26–27, Allah SWT melarang keras perilaku boros (israf/tabzir) dan memberikan sebutan tegas bagi para pemboros, yaitu...","Saudara-saudara setan (ikhwanasy-syayathin)",["Golongan orang-orang yang merugi (al-khasirun)","Musuh-musuh orang beriman (a'da'ul mu'minin)","Orang-orang yang melampaui batas (al-musrifun)","Pengikut hawa nafsu dunia (ahlud-dunya)"],"QS Al-Isra'/17:27 menegaskan bahwa para pemboros itu adalah saudara-saudara setan (ikhwanasy-syayathin)."],
+      [30,3,"Perbedaan mendasar antara penyakit hati riya' dan sum'ah terletak pada...","Riya' memamerkan amal agar dilihat orang lain, sedangkan sum'ah menceritakan amal agar didengar orang lain",["Riya' berkaitan dengan harta benda, sedangkan sum'ah berkaitan dengan jabatan","Riya' dilakukan sebelum beribadah, sedangkan sum'ah hanya terjadi dalam urusan jual beli","Riya' hukumnya makruh, sedangkan sum'ah hukumnya mubah jika bersama teman","Riya' merusak pahala puasa, sedangkan sum'ah tidak memengaruhi pahala ibadah"],"Riya' berfokus pada penglihatan (agar dilihat), sedangkan sum'ah pada pendengaran (agar didengar)."],
+      [31,4,"Dalam praktik asuransi konvensional terdapat unsur maisir yang diharamkan dalam asuransi syariah. Pengertian maisir adalah...","Unsur perjudian atau spekulasi untung-untungan yang merugikan salah satu pihak",["Tambahan bunga yang disyaratkan dalam transaksi utang-piutang","Tolong-menolong antarpeserta melalui dana kebajikan (tabarru')","Kesepakatan ijab qabul antara peserta dan perusahaan pengelola","Pengelolaan dana investasi pada sektor usaha yang halal"],"Maisir adalah unsur perjudian/spekulasi untung-untungan yang dilarang dalam transaksi syariah."],
+      [32,4,"Asuransi syariah (takaful) dibangun di atas prinsip tolong-menolong dan perlindungan bersama. Hal berikut yang BUKAN merupakan unsur atau prinsip dalam asuransi syariah adalah...","Unsur spekulasi untung-untungan (maisir) dan hangusnya premi peserta",["Adanya peserta asuransi yang saling menanggung risiko","Adanya perusahaan pengelola dana yang amanah","Adanya akad tabarru' (dana kebajikan) untuk membantu peserta yang tertimpa musibah","Adanya kejelasan hak dan kewajiban dalam polis asuransi"],"Spekulasi (maisir) dan dana hangus justru dilarang keras dalam asuransi syariah."],
+      [33,4,"Koperasi Syariah 'Amanah' menyediakan layanan penyewaan tenda dan peralatan usaha bagi pelaku UMKM dengan pembayaran biaya sewa yang disepakati di awal tanpa memindahkan kepemilikan barang. Istilah akad syariah yang sesuai untuk produk layanan tersebut adalah...","Ijarah",["Murabahah","Wadi'ah","Mudharabah","Qardhul Hasan"],"Akad sewa-menyewa manfaat barang atau jasa dengan imbalan upah/sewa tanpa pemindahan kepemilikan disebut Ijarah."],
+      [34,4,"Perhatikan istilah-istilah berikut:\n(1) Pihak penanggung/pengelola dan peserta asuransi\n(2) Objek yang diasuransikan\n(3) Akad/ijab qabul (takaful/tabarru') dan premi\n(4) Bunga majemuk tahunan\nIstilah yang termasuk rukun asuransi syariah ditunjukkan oleh nomor...","(1), (2), dan (3)",["(1) dan (4) saja","(2) dan (4) saja","(3) dan (4) saja","(1), (2), (3), dan (4)"],"Rukun asuransi syariah meliputi pihak pengelola & peserta (1), objek asuransi (2), serta akad & premi (3). Bunga (4) adalah riba."],
+      [35,4,"Pengertian riba yang diharamkan dalam fikih muamalah Islam adalah...","Tambahan atau bunga yang disyaratkan dalam transaksi utang-piutang maupun pertukaran barang sejenis",["Keuntungan yang diperoleh penjual dari selisih harga beli dan harga jual yang disepakati","Upah jasa yang diterima seseorang setelah menyelesaikan pekerjaan sewa","Bagi hasil keuntungan usaha yang dibagi sesuai nisbah kesepakatan awal","Dana kebajikan yang disumbangkan peserta untuk membantu sesama"],"Riba adalah tambahan/bunga yang disyaratkan dalam utang-piutang atau pertukaran barang sejenis secara batil."],
+      [36,4,"Bu Aisyah membuka rekening tabungan di sebuah bank syariah untuk menyimpan uangnya dengan aman tanpa mengharapkan imbalan bunga, dan dana tersebut dapat ditarik sewaktu-waktu. Akad perbankan syariah yang digunakan pada tabungan tersebut adalah...","Wadi'ah",["Murabahah","Ijarah","Istishna'","Salam"],"Akad titipan murni di bank syariah yang dapat ditarik kapan saja disebut Wadi'ah."],
+      [37,4,"Pengertian koperasi syariah yang tepat adalah...","Badan usaha koperasi yang menjalankan kegiatan usaha berdasarkan prinsip-prinsip syariah Islam",["Lembaga keuangan yang menghimpun dana masyarakat dengan sistem suku bunga tetap","Perusahaan asuransi milik negara yang mengelola dana pensiun pegawai","Bank sentral yang mengatur kebijakan moneter dan pencetakan uang negara","Koperasi simpan pinjam yang menetapkan denda keterlambatan berlipat ganda"],"Koperasi syariah adalah badan usaha koperasi yang seluruh operasionalnya berlandaskan prinsip syariah Islam."],
+      [38,4,"Pak Hendra mengajukan pembiayaan pembelian rumah kepada bank syariah. Bank membeli rumah tersebut dari pengembang seharga Rp300 juta, kemudian menjualnya kepada Pak Hendra secara cicilan dengan harga Rp345 juta (margin keuntungan Rp45 juta disepakati bersama di awal). Akad yang digunakan adalah...","Murabahah",["Wadi'ah","Ijarah","Qardh","Wakalah"],"Pembiayaan jual beli dengan menyebutkan harga pokok ditambah margin keuntungan yang disepakati disebut Murabahah."],
+      [39,4,"Sebuah lembaga keuangan syariah memberikan pinjaman modal usaha kecil kepada pedagang tanpa mengenakan suku bunga maupun tambahan apa pun; peminjam hanya wajib mengembalikan pokok pinjamannya. Dalam ekonomi Islam, akad pinjaman kebajikan tersebut dinamakan...","Qardh / Qardhul Hasan",["Riba Nasi'ah","Murabahah","Ijarah Muntahiya Bittamlik","Maisir"],"Pinjaman kebajikan tanpa bunga di mana peminjam hanya mengembalikan pokok pinjaman disebut Qardh (Qardhul Hasan)."],
+      [40,4,"Bank syariah pertama yang didirikan di Indonesia sebagai tonggak lahirnya perbankan syariah nasional adalah Bank Muamalat Indonesia, yang resmi mulai beroperasi pada tanggal...","1 Mei 1992",["17 Agustus 1945","28 Oktober 1998","1 Januari 2000","10 November 1990"],"Bank Muamalat Indonesia didirikan tahun 1991 dan resmi mulai beroperasi pada 1 Mei 1992."],
+      [41,5,"Para ulama penyebar Islam di Nusantara menghadapi berbagai tantangan, namun mereka tetap berdakwah dengan sabar dan damai. Hal berikut yang BUKAN merupakan hikmah dari perjuangan ulama penyebar Islam di Indonesia adalah...","Memaksakan keyakinan baru dengan menghapus seluruh adat istiadat masyarakat lokal",["Menumbuhkan sikap sabar, ikhlas, dan pantang menyerah dalam menyampaikan kebenaran","Membuktikan bahwa pendekatan dakwah yang santun lebih mudah diterima masyarakat","Melahirkan akulturasi budaya yang harmonis antara nilai Islam dan tradisi Nusantara","Menumbuhkan sikap toleransi dan kerukunan di tengah masyarakat yang majemuk"],"Para ulama Nusantara tidak pernah memaksakan keyakinan dengan kekerasan ataupun memusuhi adat yang baik."],
+      [42,5,"Bandar-bandar pelabuhan di pesisir Sumatera dan Jawa ramai disinggahi saudagar Muslim dari Arab, Persia, dan Gujarat yang menunggu pergantian angin musim sambil berinteraksi dan menikah dengan penduduk setempat. Narasi tersebut membuktikan bahwa...","Jalur perdagangan maritim menjadi pintu utama masuk dan berkembangnya Islam di pesisir Nusantara",["Islam masuk ke Indonesia pertama kali melalui ekspedisi penaklukan militer","Penyebaran Islam hanya berlangsung di wilayah pedalaman pegunungan","Para saudagar Muslim melarang penduduk lokal terlibat dalam perdagangan laut","Kerajaan-kerajaan pesisir menolak kehadiran pedagang asing di pelabuhan"],"Ramainya pelabuhan pesisir membuktikan perdagangan maritim menjadi saluran utama awal masuknya Islam."],
+      [43,5,"Menurut periodisasi sejarah Indonesia yang disusun oleh sejarawan Belanda (seperti N.J. Krom), kemunduran dan runtuhnya kerajaan Hindu-Buddha terbesar yang menandai dimulainya zaman Islamisme di Nusantara adalah...","Kerajaan Majapahit",["Kerajaan Kutai","Kerajaan Tarumanegara","Kerajaan Singasari","Kerajaan Kalingga"],"Menurut periodisasi sejarawan Belanda, kemunduran Kerajaan Majapahit menandai dimulainya zaman Islamisme."],
+      [44,5,"Teori Persia menyatakan bahwa Islam masuk ke Indonesia dari Persia berdasarkan kesamaan tradisi peringatan 10 Muharram (Tabot/Asyura). Namun, kelemahan utama dari teori Persia adalah...","Mayoritas umat Islam di Indonesia bermazhab Syafi'i (Sunni), sedangkan masyarakat Persia berhaluan Syiah",["Tidak ditemukan sama sekali jalur pelayaran antara Timur Tengah dan Nusantara","Bahasa Arab tidak pernah digunakan dalam penulisan karya sastra Islam di Nusantara","Seluruh kerajaan Islam di Sumatera didirikan oleh pedagang dari Tiongkok","Masyarakat Indonesia tidak mengenal tradisi peringatan hari besar Islam"],"Kelemahan utama teori Persia adalah perbedaan mazhab mayoritas: Indonesia bermazhab Syafi'i (Sunni), sedangkan Persia Syiah."],
+      [45,5,"Banyak adipati pesisir dan raja-raja bercorak Hindu di Nusantara kemudian memeluk agama Islam dan mengubah kerajaannya menjadi kesultanan. Salah satu alasan strategis di balik keputusan tersebut adalah...","Mempermudah jaringan perdagangan internasional dengan saudagar Muslim serta memperkuat legitimasi politik",["Karena adanya paksaan dan ancaman perang dari kesultanan Timur Tengah","Untuk menghapus seluruh jalur perdagangan laut di Selat Malaka","Karena agama Islam mewajibkan penghapusan sistem pemerintahan kerajaan","Agar terbebas dari kewajiban membangun fasilitas pelabuhan dagang"],"Memeluk Islam mempermudah akses jaringan dagang maritim Muslim internasional dan memperkuat legitimasi kesultanan."],
+      [46,5,"Beliau merupakan tokoh penting di pesisir utara Aceh yang semula bernama Marah Silu, kemudian memeluk Islam, mendirikan Kesultanan Samudera Pasai sebagai kerajaan Islam pertama di Indonesia, dan wafat pada tahun 1297 M. Tokoh yang dimaksud adalah...","Sultan Malik al-Shaleh",["Sultan Agung Hanyokrokusumo","Raden Patah","Sultan Hasanuddin","Sultan Baabullah"],"Sultan Malik al-Shaleh (Marah Silu) adalah pendiri sekaligus sultan pertama Kesultanan Samudera Pasai."],
+      [47,5,"Berdasarkan Teori Makkah (Arab) yang didukung oleh Buya Hamka dan J.C. van Leur, agama Islam sudah mulai masuk ke wilayah pesisir Nusantara sejak...","Abad ke-7 Masehi (abad ke-1 Hijriah)",["Abad ke-13 Masehi","Abad ke-15 Masehi","Abad ke-16 Masehi","Abad ke-11 Masehi"],"Teori Makkah menyatakan Islam masuk ke Nusantara sejak abad ke-7 Masehi (abad pertama Hijriah) melalui pedagang Arab."],
+      [48,5,"Dalam rapat karang taruna terjadi perbedaan pendapat yang tajam antaranggota. Jika meneladani cara dakwah para ulama penyebar Islam di Nusantara, langkah paling tepat untuk menyelesaikan masalah tersebut adalah...","Mengutamakan musyawarah yang santun, bijaksana (bil hikmah), dan menghargai perbedaan pendapat",["Memaksakan keputusan ketua rapat tanpa mendengarkan masukan anggota","Menghentikan seluruh kegiatan organisasi agar tidak terjadi perdebatan","Menyindir anggota yang berbeda pendapat melalui grup pesan singkat","Mengeluarkan anggota yang tidak sependapat dari keanggotaan"],"Meneladani dakwah ulama dilakukan dengan musyawarah yang santun, bijaksana, dan saling menghormati."],
+      [49,5,"Para Walisongo memanfaatkan media seni budaya seperti wayang, tembang, dan gamelan untuk mengenalkan nilai-nilai tauhid dan akhlak mulia secara perlahan. Hikmah utama dari strategi dakwah tersebut adalah...","Dakwah yang bijaksana dan menghargai budaya lokal mampu merangkul masyarakat secara damai tanpa konflik",["Ajaran agama harus diubah sepenuhnya mengikuti seluruh kepercayaan lama","Seni budaya merupakan satu-satunya cara wajib dalam menyampaikan ajaran Islam","Masyarakat Nusantara hanya mau menerima Islam jika disertai pertunjukan hiburan","Nilai-nilai akidah dapat dikorbankan demi menjaga popularitas pendakwah"],"Pendekatan dakwah kultural yang bijaksana terbukti efektif menyatukan masyarakat secara damai tanpa konflik."],
+      [50,5,"Dari berbagai saluran islamisasi di Nusantara (perdagangan, perkawinan, pendidikan, tasawuf, dan kesenian), jalur yang paling dominan dan menjadi pintu masuk utama penyebaran Islam di Indonesia adalah...","Jalur perdagangan (maritim)",["Jalur penaklukan militer","Jalur diplomasi kolonial","Jalur pertukaran pelajar modern","Jalur ekspedisi pertambangan"],"Jalur perdagangan (maritim) merupakan saluran paling dominan dan awal dalam penyebaran Islam di Indonesia."]
+    ];
+
+    const questions = D.map(([n,c,t,a,o,e]) => {
+      const all = [a, ...o];
+      const seed = (n * 7 + 3) % 5;
+      const rot = all.slice(seed).concat(all.slice(0, seed));
+      return { n, c, t, options: rot, correctIdx: rot.indexOf(a), e };
+    });
+
+    const catNames = {
+      1: "Bab 1 • Al-Qur'an & Hadis (Fastabiqul Khairat & Etos Kerja)",
+      2: "Bab 2 • Akidah (Syu'abul Iman & Ujian Keimanan)",
+      3: "Bab 3 • Akhlak (Penyakit Hati)",
+      4: "Bab 4 • Fikih Muamalah Syariah",
+      5: "Bab 5 • Sejarah Peradaban Islam di Nusantara"
+    };
+
+    let activeCat = "all";
+    let showAllKeys = false;
+    const userAnswers = {};
+    const container = document.getElementById("quiz-container");
+    const searchInput = document.getElementById("q-search");
+    const scoreBadge = document.getElementById("score-info");
+
+    function updateScore() {
+      const keys = Object.keys(userAnswers);
+      let ok = 0;
+      keys.forEach(num => {
+        const q = questions.find(x => x.n === Number(num));
+        if (q && userAnswers[num] === q.correctIdx) ok++;
+      });
+      scoreBadge.textContent = `Terjawab: ${keys.length} / 50 • Benar: ${ok}`;
+    }
+
+    function renderQuestions() {
+      const kw = searchInput.value.trim().toLowerCase();
+      const filtered = questions.filter(q => {
+        const mc = activeCat === "all" || String(q.c) === activeCat;
+        const mt = !kw || q.t.toLowerCase().includes(kw) || q.options.some(o => o.toLowerCase().includes(kw)) || String(q.n) === kw;
+        return mc && mt;
+      });
+
+      container.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "q-card";
+        empty.style.textAlign = "center";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "Tidak ada soal yang cocok dengan pencarianmu.";
+        container.append(empty);
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      filtered.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        head.innerHTML = `<span class="q-num">Soal #${String(q.n).padStart(2, "0")}</span><span class="q-cat">${catNames[q.c]}</span>`;
+        card.append(head);
+
+        const text = document.createElement("p");
+        text.className = "q-text";
+        text.textContent = q.t;
+        card.append(text);
+
+        const optGrid = document.createElement("div");
+        optGrid.className = "opt-grid";
+        const choice = userAnswers[q.n];
+        const revealed = showAllKeys || choice !== undefined;
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (revealed) {
+            if (idx === q.correctIdx) btn.classList.add("correct");
+            else if (choice === idx) btn.classList.add("wrong");
+          }
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}.</span><span></span>`;
+          btn.querySelector("span:last-child").textContent = optText;
+          btn.onclick = () => {
+            userAnswers[q.n] = idx;
+            updateScore();
+            renderQuestions();
+          };
+          optGrid.append(btn);
+        });
+        card.append(optGrid);
+
+        const exp = document.createElement("div");
+        exp.className = "explain-box" + (revealed ? " show" : "");
+        exp.innerHTML = `<strong>Kunci: ${letters[q.correctIdx]}</strong> — ${q.e}`;
+        card.append(exp);
+
+        container.append(card);
+      });
+    }
+
+    document.querySelectorAll("#filter-pills .pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filter-pills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderQuestions();
+      };
+    });
+
+    searchInput.addEventListener("input", renderQuestions);
+
+    const toggleKeysBtn = document.getElementById("toggle-all-keys");
+    toggleKeysBtn.onclick = () => {
+      showAllKeys = !showAllKeys;
+      toggleKeysBtn.classList.toggle("active", showAllKeys);
+      toggleKeysBtn.innerHTML = showAllKeys
+        ? '<i data-lucide="eye-off"></i> <span>Sembunyikan Kunci (Mode Latihan)</span>'
+        : '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      renderQuestions();
+    };
+
+    document.getElementById("reset-quiz").onclick = () => {
+      for (const k in userAnswers) delete userAnswers[k];
+      showAllKeys = false;
+      toggleKeysBtn.classList.remove("active");
+      toggleKeysBtn.innerHTML = '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      updateScore();
+      renderQuestions();
+    };
+
+    renderQuestions();
+  </script>
+</body>
+</html>

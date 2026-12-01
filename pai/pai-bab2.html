@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 2: Akidah (Syu'abul Iman &amp; Ujian Keimanan) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Bab 02 (Soal No. 11–20)</p>
+      <h1>Akidah: Hakikat Iman, Syu'abul Iman &amp; Ujian Keimanan</h1>
+      <p class="desc">Definisi iman dan hadis cabang-cabang iman riwayat Abu Hurairah (Soal No. 11 &amp; 19), pengelompokan 3 ranah Syu'abul Iman menurut Imam Al-Baihaqi (Soal No. 13, 14, 15, 17, 18), serta tanda orang beriman dan sumber ujian keimanan (Soal No. 12, 16, 20).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Pengertian Iman &amp; Hadis Syu'abul Iman</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>3 Ranah Syu'abul Iman (Imam Al-Baihaqi)</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Ciri Orang Beriman &amp; Ujian Keimanan</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01 • Soal No. 11 &amp; 19</span>
+          <h2>Pengertian Iman &amp; Hadis Syu'abul Iman (HR. Abu Hurairah)</h2>
+          <p><strong>Iman</strong> secara bahasa berasal dari kata <em>amana – yu'minu – imanan</em> yang artinya percaya atau membenarkan. Secara istilah syariat (<strong>Soal No. 19</strong>), iman mencakup tiga kesatuan utuh: <strong>meyakini dalam hati (<em>tasdiqun bil qalbi</em>), mengucapkan dengan lisan (<em>iqrarun bil lisan</em>), dan mengamalkan dengan perbuatan/anggota badan (<em>amalun bil arkan</em>)</strong>.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Hadis Riwayat Abu Hurairah tentang 77 Cabang Iman (Soal No. 11)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Cabang Iman Paling Utama / Tertinggi:</strong><br>Mengucapkan kalimat tauhid <strong><em>Laa ilaaha illallah</em></strong> (Tiada Tuhan selain Allah).</div>
+              <div>• <strong>Cabang Iman Paling Rendah / Sederhana:</strong><br><strong>Menyingkirkan duri atau gangguan dari jalan</strong> (<em>imathatul adza 'anit-thariq</em>), serta rasa malu (<em>al-haya'</em>) adalah bagian dari iman.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 11 &amp; 19:</strong><br>
+            • <strong>No. 11:</strong> Cabang iman yang paling utama menurut hadis riwayat Abu Hurairah adalah <strong>ucapan <em>Laa ilaaha illallah</em></strong>.<br>
+            • <strong>No. 19:</strong> Pengertian iman yang tepat wajib memuat tiga unsur sekaligus: <strong>diyakini dalam hati, diucapkan dengan lisan, dan diamalkan dengan perbuatan</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02 • Soal No. 13, 14, 15, 17, 18</span>
+          <h2>Tiga Kategori Syu'abul Iman Menurut Imam Al-Baihaqi</h2>
+          <p>Dalam kitab <em>Syu'abul Iman</em>, Imam Al-Baihaqi mengelompokkan cabang-cabang iman ke dalam <strong>3 dimensi/kategori utama</strong> (<strong>Soal No. 18</strong>). Jika seseorang meninggalkan salah satu cabang iman, maka <strong>tingkat kesempurnaan imannya akan berkurang</strong> (<strong>Soal No. 14</strong>), karena iman dapat bertambah dengan ketaatan dan berkurang karena kemaksiatan.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kategori Syu'abul Iman</th>
+                  <th>Ranah</th>
+                  <th>Contoh Cabang Amalan (Soal No. 13, 15, 17)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Ma'rifatun bil Qalbi</strong><br>(<em>Soal No. 15</em>)</td>
+                  <td><strong>Hati / Niat / Keyakinan</strong></td>
+                  <td>Iman kepada Allah, malaikat, kitab, rasul, hari akhir, qada &amp; qadar, <strong>ikhlas</strong>, <strong>tawakal</strong>, cinta kepada Allah dan Rasul, takut akan azab Allah, serta menjauhi sifat dengki/sombong.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Iqrarun bil Lisan</strong><br>(<em>Soal No. 13</em>)</td>
+                  <td><strong>Lisan / Ucapan</strong></td>
+                  <td>Membaca kalimat thayyibah (<em>tasbih, tahmid, tahlil, takbir</em>), <strong>membaca Al-Qur'an</strong>, berdzikir, berdoa, istighfar, mengajarkan ilmu, dan berkata jujur/baik.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Amalun bil Arkan</strong><br>(<em>Soal No. 17</em>)</td>
+                  <td><strong>Perbuatan / Anggota Badan</strong></td>
+                  <td>Mendirikan salat, berpuasa, menunaikan zakat, berhaji, berbakti kepada orang tua, menyantuni anak yatim, dan <strong>menyingkirkan duri/gangguan dari jalan</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Klasifikasi 3 Ranah Syu'abul Iman</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-iman-select" class="sim-select">
+                <option value="qalbi">Ikhlas beramal &amp; bertawakal penuh kepada Allah</option>
+                <option value="lisan">Membaca Al-Qur'an, berdzikir, &amp; mengucapkan kalimat thayyibah</option>
+                <option value="arkan">Menunaikan zakat &amp; menyingkirkan duri dari jalan</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimIman()"><i data-lucide="layers"></i> Klasifikasikan Ranah</button>
+            </div>
+            <div id="sim-iman-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 13, 14, 15, 17, 18:</strong><br>
+            • <strong>No. 13 (Iqrarun bil lisan):</strong> Cari amalan yang dilakukan lewat <strong>ucapan mulut/lisan</strong> (membaca Al-Qur'an, dzikir, doa).<br>
+            • <strong>No. 15 (Ma'rifatun bil qalbi):</strong> Cari amalan yang berada di <strong>dalam hati</strong> (ikhlas, tawakal, cinta &amp; takut kepada Allah).<br>
+            • <strong>No. 17 (Bukan amalun bil arkan):</strong> Cari opsi yang merupakan amalan hati atau lisan, karena soal menanyakan yang <em>bukan</em> perbuatan anggota badan.<br>
+            • <strong>No. 18:</strong> Tiga kategori menurut Imam Al-Baihaqi = <strong>Ma'rifatun bil qalbi, Iqrarun bil lisan, dan Amalun bil arkan</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03 • Soal No. 12, 16, 20</span>
+          <h2>Ciri-Ciri Orang Beriman &amp; Sumber Ujian Keimanan</h2>
+          <p>Al-Qur'an dan hadis menjelaskan tanda-tanda mukmin sejati sekaligus berbagai bentuk ujian yang menempa kualitas keimanan seseorang:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Tanda Orang Beriman — QS Al-Anfal/8:2–4 (Soal No. 12)</strong>
+              (1) Apabila disebut nama Allah bergetar hatinya; (2) Apabila dibacakan ayat-ayat-Nya bertambah imannya; (3) Hanya bertawakal kepada Allah; (4) Mendirikan salat; (5) Menafkahkan sebagian rezekinya. <em>Yang bukan tanda beriman:</em> mudah berputus asa, riya', atau enggan bersedekah.
+            </div>
+            <div class="principle-item">
+              <strong>2. Sumber Ujian Keimanan (Soal No. 16 &amp; 20)</strong>
+              • <strong>Dari dalam diri (internal):</strong> dorongan hawa nafsu, rasa malas, dan bisikan keraguan.<br>
+              • <strong>Dari luar diri (eksternal):</strong> godaan harta benda, jabatan, lingkungan pergaulan negatif, musibah/kesempitan, serta bisikan setan.<br>
+              • <strong>Yang BUKAN ujian bagi mukmin (Soal No. 20):</strong> ketenangan hati dalam beribadah atau hidayah ketaatan yang justru menjadi nikmat dan penguat iman.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 12, 16, 20:</strong><br>
+            • <strong>No. 16:</strong> Perhatikan tokoh dalam studi kasus—apakah godaannya berasal dari <strong>hawa nafsu pribadi</strong>, <strong>pengaruh lingkungan/teman</strong>, atau <strong>godaan harta/jabatan</strong>.<br>
+            • <strong>No. 20:</strong> Pilih opsi yang merupakan anugerah/nikmat ketenangan ibadah yang <em>bukan</em> bentuk ujian atau godaan keimanan.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="pai-bab1.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Al-Qur'an &amp; Hadis</a>
+          <a href="pai-bab3.html" class="btn-nav primary">Bab Selanjutnya: Akhlak &amp; Penyakit Hati <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimIman() {
+      const val = document.getElementById("sim-iman-select").value;
+      const out = document.getElementById("sim-iman-out");
+      out.classList.add("show");
+      const map = {
+        qalbi: "> Ranah: MA'RIFATUN BIL QALBI (Keyakinan & amalan di dalam hati).",
+        lisan: "> Ranah: IQRARUN BIL LISAN (Pengakuan & amalan lewat ucapan lisan).",
+        arkan: "> Ranah: AMALUN BIL ARKAN (Pengamalan nyata dengan perbuatan anggota badan)."
+      };
+      out.textContent = map[val];
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>

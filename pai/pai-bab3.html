@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3: Akhlak (Menghindari Penyakit Hati) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --code-bg: #162033;
+      --code-text: #e2e8f0;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --code-bg: #0b111e;
+      --code-text: #eef4ff;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button, select { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover { background: var(--surface2); color: var(--text); }
+    .toc-list a.active { background: var(--blue2); color: var(--blue); font-weight: 700; }
+    .toc-num { font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+
+    .content-area { display: grid; gap: 24px; }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 { font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .sub-section p { font-size: 14px; margin: 0 0 14px; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    .code-playground {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playground-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-run svg { width: 15px; height: 15px; }
+    .sim-output {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid #37a77d;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      display: none;
+      line-height: 1.65;
+    }
+    .sim-output.show { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Pendidikan Agama Islam • Kelas 10 • Bab 03 (Soal No. 21–30)</p>
+      <h1>Akhlak: Menghindari Penyakit Hati</h1>
+      <p class="desc">Perbedaan riya' dan sum'ah serta cara menghindarinya (Soal No. 21, 23, 26, 30), perilaku israf dan QS Al-Isra'/17:26–27 (Soal No. 22 &amp; 29), serta dampak dan penangkal sifat takabur dan hasad (Soal No. 24, 25, 27, 28).</p>
+    </div>
+
+    <div class="reader-layout">
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Riya' vs Sum'ah &amp; Cara Menghindarinya</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Israf &amp; QS Al-Isra'/17:26–27</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Takabur, Hasad &amp; Penangkal Penyakit Hati</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01 • Soal No. 21, 23, 26, 30</span>
+          <h2>Perbedaan Riya' vs Sum'ah serta Cara Menghindarinya</h2>
+          <p><strong>Riya'</strong> dan <strong>Sum'ah</strong> sama-sama tergolong <em>syirik kecil (syirik khafi)</em> karena merusak keikhlasan niat ibadah dan menghanguskan pahala amal saleh, namun keduanya memiliki perbedaan media pamer (<strong>Soal No. 30</strong>):</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Penyakit Hati</th>
+                  <th>Asal Kata &amp; Fokus Indra</th>
+                  <th>Pengertian &amp; Contoh Perilaku</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Riya'</strong><br>(<em>Soal No. 21 &amp; 30</em>)</td>
+                  <td><em>Ra'a</em> = <strong>Melihat</strong> (Penglihatan)</td>
+                  <td>Melakukan atau memperlihatkan ibadah dan amal kebaikan agar <strong>dilihat</strong> serta dipuji oleh orang lain (misalnya memperbagus gerakan salat ketika dilihat orang, atau mengunggah foto sedekah demi pujian).</td>
+                </tr>
+                <tr>
+                  <td><strong>Sum'ah</strong><br>(<em>Soal No. 23 &amp; 30</em>)</td>
+                  <td><em>Sami'a</em> = <strong>Mendengar</strong> (Pendengaran)</td>
+                  <td>Menceritakan atau memperdengarkan amal ibadah yang sudah dilakukan agar <strong>didengar</strong> serta dipuji orang lain (misalnya menceritakan kepada teman bahwa tadi malam ia bangun salat tahajud atau berinfak besar).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Cara Menghindari Riya' &amp; Sum'ah (Soal No. 23 &amp; 26)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Meluruskan Niat (Ikhlas):</strong><br>Memurnikan niat beribadah semata-mata mengharap ridha Allah SWT, bukan penilaian manusia.</div>
+              <div>• <strong>Membiasakan Ibadah Sembunyi-Sembunyi:</strong><br>Memperbanyak sedekah diam-diam dan amalan sunnah yang hanya diketahui Allah SWT, serta menyadari bahaya hangusnya pahala.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 21, 23, 26, 30:</strong><br>
+            • <strong>No. 21:</strong> Riya' = memperlihatkan ibadah agar <strong>dilihat</strong> dan dipuji orang lain.<br>
+            • <strong>No. 30:</strong> Perbedaan kunci: <strong>Riya'</strong> memamerkan amal agar <strong>dilihat</strong>, sedangkan <strong>Sum'ah</strong> menceritakan amal agar <strong>didengar</strong> orang lain.<br>
+            • <strong>No. 23 &amp; 26:</strong> Cara menghindari keduanya = <strong>meluruskan niat ikhlas karena Allah SWT</strong> dan membiasakan beramal secara sembunyi-sembunyi.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02 • Soal No. 22 &amp; 29</span>
+          <h2>Israf (Berlebih-lebihan) &amp; QS Al-Isra'/17:26–27</h2>
+          <p><strong>Israf</strong> adalah sikap melampaui batas kewajaran atau berlebih-lebihan dalam menggunakan harta, makanan, minuman, ucapan, maupun waktu (<strong>Soal No. 22</strong>). Misalnya membeli makanan melebihi porsi hingga terbuang sia-sia, atau berbelanja barang mewah hanya demi gengsi.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Dalil QS Al-Isra'/17:26–27 (Soal No. 29)</strong>
+            <div class="formula-grid">
+              <div>• <strong>Larangan Berbuat Boros (Tabzir / Israf):</strong><br>Allah memerintahkan memenuhi hak kerabat, orang miskin, dan musafir, serta melarang menghambur-hamburkan harta secara boros.</div>
+              <div>• <strong>Sebutan bagi Para Pemboros (Soal No. 29):</strong><br><em>"Innal-mubadzzirina kanu ikhwanasy-syayathin"</em> — Sesungguhnya para pemboros itu adalah <strong>saudara-saudara setan</strong> (<em>ikhwanasy-syayathin</em>).</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 22 &amp; 29:</strong><br>
+            • <strong>No. 22:</strong> Identifikasi tokoh dalam narasi yang membelanjakan uang atau mengonsumsi sesuatu <strong>melampaui batas kebutuhan / berlebih-lebihan</strong>.<br>
+            • <strong>No. 29:</strong> Sebutan bagi para pemboros berdasarkan QS Al-Isra'/17:27 adalah <strong>saudara-saudara setan</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03 • Soal No. 24, 25, 27, 28</span>
+          <h2>Takabur, Hasad &amp; Tujuan Utama Menghindari Penyakit Hati</h2>
+          <p>Selain riya', sum'ah, dan israf, dua penyakit hati lainnya yang merusak hubungan dengan Allah dan sesama manusia adalah <strong>takabur</strong> dan <strong>hasad</strong>:</p>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>1. Takabur &amp; Dampak Negatifnya (Soal No. 24)</strong>
+              <strong>Takabur</strong> adalah sikap sombong, membanggakan diri, merasa lebih tinggi/mulia, dan merendahkan orang lain.<br>
+              <strong>Dampak negatif:</strong> dibenci Allah SWT dan sesama manusia, tertutup hatinya dari kebenaran/nasihat, dijauhi dalam pergaulan, serta terancam terhalang masuk surga (HR. Muslim: tidak masuk surga orang yang di hatinya ada kesombongan walau sebesar biji sawi).
+            </div>
+            <div class="principle-item">
+              <strong>2. Bekal Akhirat Penangkal Takabur (Soal No. 27)</strong>
+              Penangkal utama kesombongan terhadap harta, jabatan, dan rupa adalah menyadari bahwa manusia akan kembali kepada Allah dengan membawa <strong>ketakwaan dan amal saleh</strong> sebagai bekal hidup di akhirat, serta membiasakan sifat <strong>tawadhu</strong> (rendah hati).
+            </div>
+            <div class="principle-item">
+              <strong>3. Pengertian Hasad (Soal No. 25)</strong>
+              <strong>Hasad</strong> (iri dengki) adalah perasaan tidak senang melihat orang lain memperoleh nikmat atau keberhasilan, disertai harapan agar nikmat tersebut hilang dari orang itu (atau berpindah kepada dirinya).
+            </div>
+            <div class="principle-item">
+              <strong>4. Tujuan Utama Menghindari Penyakit Hati (Soal No. 28)</strong>
+              Menjaga <strong>kemurnian ikhlas dalam beribadah</strong> agar amal saleh tidak sia-sia, memperoleh ketenangan jiwa, serta meraih keselamatan dan ridha Allah SWT di dunia maupun akhirat.
+            </div>
+          </div>
+
+          <div class="code-playground">
+            <div class="playground-head">
+              <span class="playground-title">Simulator Identifikasi 5 Penyakit Hati (Bab 3)</span>
+            </div>
+            <div class="sim-controls">
+              <select id="sim-akhlak-select" class="sim-select">
+                <option value="riya">Memperbagus bacaan salat hanya saat dilihat orang lain</option>
+                <option value="sumah">Menceritakan sedekah diam-diam kemarin agar dipuji teman</option>
+                <option value="israf">Membeli 5 porsi makanan padahal hanya sanggup makan 1 porsi</option>
+                <option value="takabur">Merasa paling pintar dan meremehkan pendapat teman sekelas</option>
+                <option value="hasad">Tidak senang teman juara lomba dan berharap pialanya hilang</option>
+              </select>
+              <button class="btn-run" type="button" onclick="runSimAkhlak()"><i data-lucide="heart-pulse"></i> Deteksi Penyakit Hati</button>
+            </div>
+            <div id="sim-akhlak-out" class="sim-output"></div>
+          </div>
+
+          <div class="example-box">
+            <strong>Kunci Indikator No. 24, 25, 27, 28:</strong><br>
+            • <strong>No. 25:</strong> Hasad = <strong>tidak senang melihat orang lain mendapat nikmat dan berharap nikmat itu hilang darinya</strong>.<br>
+            • <strong>No. 27:</strong> Bekal hidup di akhirat penangkal sifat takabur = <strong>ketakwaan dan amal saleh</strong>.<br>
+            • <strong>No. 28:</strong> Tujuan utama menghindari penyakit hati = <strong>menjaga kemurnian ibadah/amal saleh dan meraih ketenangan hati serta ridha Allah SWT</strong>.
+          </div>
+        </article>
+
+        <div class="bottom-nav">
+          <a href="pai-bab2.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Akidah &amp; Syu'abul Iman</a>
+          <a href="pai-bab4.html" class="btn-nav primary">Bab Selanjutnya: Fikih Muamalah Syariah <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    function runSimAkhlak() {
+      const val = document.getElementById("sim-akhlak-select").value;
+      const out = document.getElementById("sim-akhlak-out");
+      out.classList.add("show");
+      const map = {
+        riya: "> Terdeteksi: RIYA' — Memamerkan ibadah agar DILIHAT dan dipuji orang lain.",
+        sumah: "> Terdeteksi: SUM'AH — Menceritakan amal kebaikan agar DIDENGAR dan dipuji orang lain.",
+        israf: "> Terdeteksi: ISRAF — Berlebih-lebihan melampaui batas kebutuhan (pemboros adalah saudara setan).",
+        takabur: "> Terdeteksi: TAKABUR — Sombong, membanggakan diri, dan merendahkan orang lain.",
+        hasad: "> Terdeteksi: HASAD — Iri dengki terhadap nikmat orang lain dan berharap nikmat itu hilang."
+      };
+      out.textContent = map[val];
+    }
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    });
+  </script>
+</body>
+</html>
