@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Soal ASAS Seni Rupa (50 Soal) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --green: #4ade80;
+      --green-bg: rgba(22, 163, 74, .2);
+      --red: #f87171;
+      --red-bg: rgba(220, 38, 38, .2);
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.65;
+      transition: background .25s, color .25s;
+    }
+    button, input { font-family: "Plus Jakarta Sans", sans-serif; }
+    button { cursor: pointer; }
+    .wrap { max-width: 1060px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Top Hero */
+    .quiz-hero { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .quiz-hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      font-weight: 800;
+    }
+    .quiz-hero p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Control Bar & Scoreboard */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .control-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .score-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-pill strong { color: var(--blue); font-size: 14px; }
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      transition: all .2s;
+    }
+    .btn:hover { background: var(--surface2); }
+    .btn.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn svg { width: 15px; height: 15px; }
+
+    .control-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--blue2);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      color: var(--muted);
+    }
+
+    /* Kartu Soal */
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 60px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue2);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .q-bab {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .q-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .options-grid {
+      display: grid;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .opt-btn:hover { border-color: var(--blue); }
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--blue);
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Pembahasan */
+    .explain-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      font-size: 13px;
+    }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--blue); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .q-card { padding: 18px; }
+      .search-box { max-width: 100%; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="quiz-hero">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Latihan ASAS • Seni Rupa • Kelas 10</p>
+      <h1>Bank Soal ASAS Seni Rupa (50 Soal Lengkap)</h1>
+      <p class="desc">Latihan soal interaktif mencakup Bab 1 (Konsep, Unsur &amp; Prinsip 2D/3D), Bab 2 (Media, Teknik &amp; Alur Berkarya), serta Bab 3 (Apresiasi, Kritik &amp; Pameran Seni).</p>
+    </div>
+
+    <!-- Panel Kontrol & Skor -->
+    <section class="control-panel" aria-label="Kontrol latihan soal">
+      <div class="control-top">
+        <div class="score-badges">
+          <span class="stat-pill">Terjawab: <strong id="stat-answered">0 / 50</strong></span>
+          <span class="stat-pill">Benar: <strong id="stat-correct">0</strong></span>
+          <span class="stat-pill">Skor: <strong id="stat-score">0</strong></span>
+        </div>
+        <div class="action-btns">
+          <button id="toggle-key" class="btn primary" type="button">
+            <i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>
+          </button>
+          <button id="reset-quiz" class="btn" type="button">
+            <i data-lucide="rotate-ccw"></i> <span>Reset Jawaban</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-bottom">
+        <div class="filter-tabs" role="tablist">
+          <button class="tab-btn active" data-bab="all" type="button">Semua Bab (50)</button>
+          <button class="tab-btn" data-bab="1" type="button">Bab 1: Konsep &amp; Unsur (17)</button>
+          <button class="tab-btn" data-bab="2" type="button">Bab 2: Teknik 2D &amp; 3D (17)</button>
+          <button class="tab-btn" data-bab="3" type="button">Bab 3: Kritik &amp; Pameran (16)</button>
+        </div>
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input id="search-input" type="search" placeholder="Cari kata kunci soal...">
+        </div>
+      </div>
+    </section>
+
+    <!-- Wadah Daftar Soal -->
+    <div id="quiz-container" class="quiz-list"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      // BAB 1: Konsep, Unsur & Prinsip Dasar Seni Rupa (1-17)
+      {
+        id: 1, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Perbedaan mendasar antara karya seni rupa dua dimensi (dwi matra) dengan karya seni rupa tiga dimensi (tri matra) terletak pada...",
+        opts: [
+          "Jenis cat dan kuas yang digunakan seniman saat proses berkarya",
+          "Ukuran volume/ketebalan ruang nyata serta arah pandang pengamatnya",
+          "Harga jual karya saat dipamerkan di galeri seni",
+          "Jumlah warna primer yang dipakai dalam komposisi karya",
+          "Ada tidaknya bingkai kayu di sekeliling karya"
+        ],
+        ans: 1,
+        exp: "Karya 2D hanya memiliki ukuran panjang dan lebar sehingga dilihat dari depan, sedangkan karya 3D memiliki panjang, lebar, dan tinggi/volume sehingga menempati ruang nyata dan dapat dilihat dari segala arah."
+      },
+      {
+        id: 2, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Manakah kelompok karya berikut yang seluruhnya termasuk ke dalam karya seni rupa tiga dimensi?",
+        opts: [
+          "Lukisan kanvas, poster layanan masyarakat, dan seni grafis cukil kayu",
+          "Kain batik tulis, ilustrasi buku cerita, dan fotografi lanskap",
+          "Patung monumen, guci keramik, maket arsitektur, dan seni instalasi",
+          "Kaligrafi dinding, sketsa wajah, dan desain kemasan datar",
+          "Mural dinding sekolah, komik strip, dan karikatur"
+        ],
+        ans: 2,
+        exp: "Patung, guci keramik, maket arsitektur, dan instalasi seluruhnya memiliki volume dan menempati ruang 3 dimensi."
+      },
+      {
+        id: 3, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Karya seni rupa yang diciptakan semata-mata untuk memenuhi kebutuhan ekspresi batin dan kepuasan estetika senimannya tanpa mengutamakan fungsi pakai disebut...",
+        opts: [
+          "Seni rupa terapan (applied art)",
+          "Seni kriya fungsional",
+          "Desain komunikasi visual",
+          "Seni rupa murni (fine art)",
+          "Seni dekorasi interior"
+        ],
+        ans: 3,
+        exp: "Seni rupa murni (fine art) mengutamakan nilai keindahan dan ekspresi jiwa pembuatnya dibandingkan fungsi praktis sehari-hari."
+      },
+      {
+        id: 4, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Sebuah kursi ukir kayu yang indah ternyata memiliki sandaran terlalu tegak dan sudut kayu tajam yang melukai punggung saat diduduki. Aspek karya seni rupa terapan yang belum terpenuhi adalah...",
+        opts: [
+          "Nilai ekonomis dan kemewahan bahan",
+          "Kenyamanan (comfortable) dan keamanan (security)",
+          "Keaslian ide dan simbolisme budaya",
+          "Keseimbangan simetris dan irama motif",
+          "Intensitas cahaya dan kontras warna"
+        ],
+        ans: 1,
+        exp: "Karya seni rupa terapan wajib memenuhi 3 syarat utama: keamanan (security), kenyamanan/ergonomi (comfortable), dan keluwesan (flexibility)."
+      },
+      {
+        id: 5, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Dalam unsur seni rupa, garis lengkung dan bergelombang umumnya memberikan kesan psikologis berupa...",
+        opts: [
+          "Kaku, kokoh, formal, dan statis",
+          "Tajam, berbahaya, dan penuh ketegangan",
+          "Luwes, lembut, dinamis, dan mengalir",
+          "Berat, gelap, dan menekan ruang",
+          "Kosong, hampa, dan terputus"
+        ],
+        ans: 2,
+        exp: "Garis lurus memberi kesan tegas/kaku, garis zig-zag memberi kesan tajam/gerak cepat, sedangkan garis lengkung memberi kesan luwes dan dinamis."
+      },
+      {
+        id: 6, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Perbedaan antara unsur 'bidang' dan unsur 'bentuk (form)' dalam seni rupa adalah...",
+        opts: [
+          "Bidang hanya berwarna hitam putih, sedangkan bentuk selalu berwarna cerah",
+          "Bidang bersifat pipih/datar (2D), sedangkan bentuk memiliki isi dan volume (3D)",
+          "Bidang dibuat dari bahan alam, sedangkan bentuk dibuat dari bahan sintetis",
+          "Bidang tidak memiliki garis batas, sedangkan bentuk selalu bersudut siku",
+          "Bidang digunakan pada patung, sedangkan bentuk digunakan pada lukisan"
+        ],
+        ans: 1,
+        exp: "Bidang merupakan area datar yang dibatasi garis (2 dimensi), sedangkan bentuk (form) memiliki dimensi ketebalan/volume nyata maupun semu (3 dimensi)."
+      },
+      {
+        id: 7, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Seorang pelukis menggambar rel kereta api yang tampak menyempit dan bertemu di satu titik pada garis cakrawala. Unsur seni rupa yang sedang diolah untuk menciptakan kedalaman pada bidang datar tersebut adalah...",
+        opts: [
+          "Tekstur nyata",
+          "Ruang semu (perspektif)",
+          "Warna komplementer",
+          "Keseimbangan radial",
+          "Simetri lipat"
+        ],
+        ans: 1,
+        exp: "Garis perspektif menuju titik hilang menciptakan ilusi kedalaman atau ruang semu pada bidang gambar 2 dimensi."
+      },
+      {
+        id: 8, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Unsur seni rupa yang paling berperan agar gambar buah apel pada kertas terlihat bulat bervolume dan memiliki bayangan jatuh di atas meja adalah...",
+        opts: [
+          "Titik",
+          "Gelap-terang (value)",
+          "Garis kontur tipis",
+          "Tekstur kasar",
+          "Pola geometris"
+        ],
+        ans: 1,
+        exp: "Perbedaan gelap-terang (value) antara area terkena cahaya langsung, transisi, dan bayangan inti menciptakan ilusi volume 3D pada gambar 2D."
+      },
+      {
+        id: 9, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Manakah kelompok warna yang termasuk ke dalam warna primer dalam teori warna pigmen seni rupa?",
+        opts: [
+          "Hijau, oranye, dan ungu",
+          "Merah, kuning, dan biru",
+          "Hitam, putih, dan abu-abu",
+          "Cokelat, krem, dan emas",
+          "Merah muda, biru langit, dan hijau toska"
+        ],
+        ans: 1,
+        exp: "Warna primer adalah warna dasar yang tidak dihasilkan dari campuran warna lain, yaitu merah, kuning, dan biru."
+      },
+      {
+        id: 10, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Warna jingga (oranye), hijau, dan ungu disebut sebagai warna sekunder karena...",
+        opts: [
+          "Hanya boleh dipakai pada latar belakang lukisan",
+          "Dihasilkan dari pencampuran dua warna primer dengan perbandingan seimbang",
+          "Termasuk golongan warna netral yang tidak memiliki suhu warna",
+          "Merupakan warna asli yang langsung diambil dari pigmen mineral",
+          "Selalu memberikan kesan dingin dan sedih"
+        ],
+        ans: 1,
+        exp: "Warna sekunder terbentuk dari campuran dua warna primer: merah + kuning = jingga, kuning + biru = hijau, biru + merah = ungu."
+      },
+      {
+        id: 11, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Pada sebuah lukisan, permukaan batang pohon tampak sangat kasar dan berkerut, tetapi saat diraba permukaan kanvasnya tetap licin dan rata. Sifat permukaan tersebut dinamakan...",
+        opts: [
+          "Tekstur nyata",
+          "Tekstur semu",
+          "Ruang terbuka",
+          "Proporsi anatomis",
+          "Gradasi monokromatik"
+        ],
+        ans: 1,
+        exp: "Tekstur semu adalah kesan permukaan yang terlihat kasar/halus oleh mata pada bidang datar, namun tidak sesuai dengan sensasi rabaan tangan."
+      },
+      {
+        id: 12, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Prinsip komposisi yang mengatur penataan bobot visual antara bagian kiri dan kanan karya sehingga tidak terasa berat sebelah disebut...",
+        opts: [
+          "Irama (rhythm)",
+          "Penekanan (emphasis)",
+          "Keseimbangan (balance)",
+          "Proporsi (proportion)",
+          "Kontras (contrast)"
+        ],
+        ans: 2,
+        exp: "Keseimbangan (balance) menjaga kestabilan bobot visual karya, baik melalui susunan simetris maupun asimetris."
+      },
+      {
+        id: 13, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Pada desain poster konser musik, desainer membuat judul utama berukuran paling besar dengan warna kuning terang di atas latar biru tua. Prinsip seni rupa yang diterapkan pada judul tersebut adalah...",
+        opts: [
+          "Kesatuan dan repetisi monoton",
+          "Penekanan / dominasi (emphasis) dan kontras",
+          "Keseimbangan simetris sempurna",
+          "Tekstur nyata dan perspektif",
+          "Deformasi dan stilisasi"
+        ],
+        ans: 1,
+        exp: "Ukuran terbesar serta kontras warna kuning-biru tua menjadikan judul sebagai pusat perhatian utama (focal point / emphasis)."
+      },
+      {
+        id: 14, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Pengulangan motif bunga dan sulur daun secara teratur dari tepi ke tengah pada kain batik menciptakan prinsip seni rupa yang disebut...",
+        opts: [
+          "Irama (rhythm)",
+          "Distorsi",
+          "Perspektif satu titik hilang",
+          "Gelap-terang ekstrim",
+          "Asimetri bebas"
+        ],
+        ans: 0,
+        exp: "Irama (rhythm) terbentuk dari pengulangan unsur-unsur visual (garis, bentuk, motif, warna) secara teratur maupun progresif."
+      },
+      {
+        id: 15, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Saat menggambar tubuh manusia berdiri, perbandingan ukuran tinggi kepala terhadap tinggi keseluruhan tubuh agar tampak wajar dan tidak janggal merupakan penerapan prinsip...",
+        opts: [
+          "Tekstur",
+          "Proporsi (proportion)",
+          "Kontras warna",
+          "Teknik blok",
+          "Keseimbangan radial"
+        ],
+        ans: 1,
+        exp: "Proporsi adalah kesebandingan ukuran antarbagian dalam satu objek maupun antarobjek dalam ruang gambar."
+      },
+      {
+        id: 16, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Prinsip kesatuan (unity) dalam sebuah karya seni rupa dikatakan berhasil apabila...",
+        opts: [
+          "Seluruh bagian karya hanya menggunakan satu jenis garis dan satu warna saja",
+          "Semua unsur visual saling terpadu, harmonis, dan mendukung tema utama sehingga tampak utuh",
+          "Setiap objek dalam gambar dibuat terpisah jauh tanpa tumpang tindih",
+          "Ukuran seluruh objek dibuat sama besar dari depan sampai belakang",
+          "Karya dibuat dengan biaya bahan yang paling mahal"
+        ],
+        ans: 1,
+        exp: "Kesatuan (unity) tercapai ketika seluruh unsur rupa saling mengikat dan mendukung satu sama lain menjadi satu kesatuan utuh."
+      },
+      {
+        id: 17, bab: 1, babLabel: "Bab 1 • Konsep & Unsur",
+        q: "Warna merah, kuning, dan jingga dalam karya seni rupa tergolong kelompok warna hangat yang cenderung memberikan kesan psikologis...",
+        opts: [
+          "Tenang, sejuk, dan sunyi",
+          "Semangat, ceria, energik, dan menarik perhatian",
+          "Sedih, muram, dan misterius",
+          "Dingin, kaku, dan berjarak",
+          "Netral dan tidak mencolok"
+        ],
+        ans: 1,
+        exp: "Warna hangat (merah, jingga, kuning) memancarkan energi, kehangatan, dan kegembiraan."
+      },
+
+      // BAB 2: Media, Teknik & Alur Berkarya 2D dan 3D (18-34)
+      {
+        id: 18, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Manakah pasangan bahan dan alat berikut yang termasuk media kering dalam berkarya seni rupa 2 dimensi?",
+        opts: [
+          "Cat air, tinta bak, dan cat akrilik",
+          "Pensil grafit, arang (charcoal), krayon, dan konte",
+          "Cat minyak, minyak linseed, dan pisau palet",
+          "Pewarna napthol, canting, dan malam batik",
+          "Cat poster, air pengencer, dan kuas bulat"
+        ],
+        ans: 1,
+        exp: "Pensil, arang, krayon, pastel minyak, dan konte digunakan langsung tanpa bahan pengencer cair sehingga disebut media kering."
+      },
+      {
+        id: 19, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Perbedaan sifat antara cat air (watercolor) dengan cat poster/akrilik saat diaplikasikan di atas kertas adalah...",
+        opts: [
+          "Cat air bersifat pekat menutup, sedangkan cat poster bersifat transparan",
+          "Cat air bersifat transparan (tembus pandang), sedangkan cat poster bersifat opak/plakat",
+          "Cat air diencerkan dengan minyak tanah, sedangkan cat poster diencerkan dengan alkohol",
+          "Cat air hanya untuk kanvas tebal, sedangkan cat poster hanya untuk kaca",
+          "Cat air tidak bisa dicampur warna lain, sedangkan cat poster bisa dicampur"
+        ],
+        ans: 1,
+        exp: "Cat air bersifat transparan sehingga warna kertas di bawahnya masih terlihat, sedangkan cat poster dan akrilik bersifat opak (plakat)."
+      },
+      {
+        id: 20, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Teknik melukis dengan sapuan warna yang tebal, pekat, dan menutup seluruh permukaan bidang sehingga sketsa pensil di bawahnya tertutup rapat disebut...",
+        opts: [
+          "Teknik aquarel",
+          "Teknik plakat",
+          "Teknik pointilis",
+          "Teknik arsir silang",
+          "Teknik dussel"
+        ],
+        ans: 1,
+        exp: "Teknik plakat menggunakan cat dengan konsistensi kental dan daya tutup tinggi (seperti cat poster, akrilik, atau cat minyak)."
+      },
+      {
+        id: 21, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Dalam melukis pemandangan awan dan danau dengan teknik aquarel, hal utama yang harus diperhatikan pelukis adalah...",
+        opts: [
+          "Menggunakan sapuan cat sangat kental tanpa tambahan air sama sekali",
+          "Menggunakan sapuan warna tipis dengan banyak air agar tercipta efek transparan lembut",
+          "Menutup seluruh kertas dengan cat hitam terlebih dahulu",
+          "Menggosok permukaan cat kering dengan amplas besi",
+          "Menempelkan potongan kain flanel pada bagian awan"
+        ],
+        ans: 1,
+        exp: "Teknik aquarel mengandalkan sapuan cat air encer yang transparan di atas kertas khusus cat air."
+      },
+      {
+        id: 22, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Teknik menggambar yang membentuk gelap-terang objek menggunakan goresan garis-garis sejajar maupun saling menyilang secara berulang disebut...",
+        opts: [
+          "Teknik arsir (hatching)",
+          "Teknik blok (siluet)",
+          "Teknik kolase",
+          "Teknik mozaik",
+          "Teknik cetak saring"
+        ],
+        ans: 0,
+        exp: "Teknik arsir membangun nilai gelap-terang melalui kerapatan dan arah goresan garis sejajar atau menyilang."
+      },
+      {
+        id: 23, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Sebuah gambar potret wajah tidak memiliki garis tepi yang tegas dan transisi bayangannya tampak sangat lembut seperti kabut hasil usapan kapas pada goresan pensil 6B. Teknik yang digunakan adalah...",
+        opts: [
+          "Teknik pointilis",
+          "Teknik dussel (gosok)",
+          "Teknik plakat",
+          "Teknik blok positif",
+          "Teknik sungging"
+        ],
+        ans: 1,
+        exp: "Teknik dussel menghasilkan gradasi halus tanpa garis kasar dengan cara menggosok serbuk pensil lunak atau konte menggunakan kapas/jari/paper stump."
+      },
+      {
+        id: 24, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Pada teknik pointilis, cara seniman menciptakan kesan bagian objek yang terkena bayangan gelap adalah dengan...",
+        opts: [
+          "Menarik garis lurus panjang melintasi objek",
+          "Menyusun titik-titik secara sangat rapat dan padat pada area bayangan",
+          "Menyapu area bayangan dengan cat air encer",
+          "Mengosongkan area bayangan tanpa titik sama sekali",
+          "Menempelkan kertas karbon di atas area gelap"
+        ],
+        ans: 1,
+        exp: "Dalam teknik pointilis, kerapatan titik menentukan gelap-terang: titik yang rapat tampak gelap, sedangkan titik yang renggang tampak terang."
+      },
+      {
+        id: 25, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Teknik menggambar yang menutup seluruh wujud objek dengan satu warna pekat (biasanya hitam) sehingga hanya tampak bentuk siluet luarnya saja disebut...",
+        opts: [
+          "Teknik aquarel",
+          "Teknik blok (siluet)",
+          "Teknik linier",
+          "Teknik perspektif",
+          "Teknik sketsa cepat"
+        ],
+        ans: 1,
+        exp: "Teknik blok menutup keseluruhan bentuk objek dengan satu blok warna tanpa detail bagian dalam."
+      },
+      {
+        id: 26, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Karya seni rupa 2 dimensi yang dibuat dengan cara menempelkan berbagai potongan bahan berbeda seperti kertas majalah, kain perca, daun kering, dan benang pada bidang gambar disebut...",
+        opts: [
+          "Kolase",
+          "Aquarel",
+          "Grafis intaglio",
+          "Dussel",
+          "Butsir"
+        ],
+        ans: 0,
+        exp: "Kolase memadukan aneka material tempel yang berbeda jenisnya menjadi satu komposisi visual pada bidang datar."
+      },
+      {
+        id: 27, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Manakah kelompok bahan berikut yang tergolong bahan lunak dalam pembuatan karya seni rupa 3 dimensi (patung/keramik)?",
+        opts: [
+          "Batu marmer, kayu jati, dan perunggu",
+          "Tanah liat (clay), plastisin, sabun batang, dan bubur kertas",
+          "Besi cor, batu granit, dan resin keras",
+          "Kayu ulin, kaca tebal, dan baja",
+          "Batu pualam, aluminium, dan tembaga"
+        ],
+        ans: 1,
+        exp: "Tanah liat, plastisin, sabun batang, dan bubur kertas mudah dibentuk dengan tekanan tangan maupun alat sudip sehingga termasuk bahan lunak."
+      },
+      {
+        id: 28, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Teknik pembuatan patung berbahan dasar balok kayu atau batu alam dengan cara mengurangi serta membuang bagian bahan yang tidak diperlukan menggunakan pahat dan palu disebut...",
+        opts: [
+          "Teknik butsir",
+          "Teknik pahat / ukir (subtraktif)",
+          "Teknik cor / cetak tuang",
+          "Teknik anyam",
+          "Teknik pilin (coiling)"
+        ],
+        ans: 1,
+        exp: "Teknik pahat bersifat subtraktif (mengurangi massa bahan keras) menggunakan alat pahat dan palu."
+      },
+      {
+        id: 29, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Perupa membentuk patung dari tanah liat dengan cara memijat, menambah gumpalan tanah pada bagian tertentu, dan merapikannya menggunakan sudip kayu kecil. Teknik yang digunakan adalah...",
+        opts: [
+          "Teknik pahat",
+          "Teknik butsir",
+          "Teknik las",
+          "Teknik cetak tekan",
+          "Teknik bubut"
+        ],
+        ans: 1,
+        exp: "Teknik butsir menggabungkan proses menambah dan mengurangi bahan lunak menggunakan tangan dan alat butsir (sudip kayu/kawat)."
+      },
+      {
+        id: 30, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Pembuatan patung perunggu atau hiasan resin yang dilakukan dengan mencairkan bahan terlebih dahulu lalu menuangkannya ke dalam cetakan negatif hingga mengeras disebut...",
+        opts: [
+          "Teknik konstruksi",
+          "Teknik cor / cetak tuang",
+          "Teknik ukir tekan",
+          "Teknik anyam silang",
+          "Teknik arsir"
+        ],
+        ans: 1,
+        exp: "Teknik cor (cetak tuang) menggunakan bahan cair yang dituang ke dalam cetakan dan dibiarkan memadat sesuai bentuk cetakan."
+      },
+      {
+        id: 31, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Sebuah patung modern di taman kota dibuat dengan cara menyambung potongan-potongan pelat besi dan pipa logam menggunakan las listrik. Teknik 3D yang diterapkan adalah...",
+        opts: [
+          "Teknik butsir",
+          "Teknik konstruksi (merakit)",
+          "Teknik aquarel",
+          "Teknik pilin",
+          "Teknik cukil"
+        ],
+        ans: 1,
+        exp: "Teknik konstruksi (merakit) membentuk karya 3D dengan menggabungkan berbagai komponen bahan melalui las, lem, paku, atau ikatan."
+      },
+      {
+        id: 32, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Urutan tahapan kerja kreatif yang paling logis dalam menciptakan karya seni rupa 2D maupun 3D adalah...",
+        opts: [
+          "Finishing -> Pewarnaan -> Sketsa -> Mencari ide",
+          "Eksplorasi ide -> Pembuatan sketsa -> Penyiapan media -> Pembentukan struktur -> Detail & pewarnaan -> Finishing",
+          "Penyiapan media -> Finishing -> Sketsa -> Eksplorasi ide",
+          "Pewarnaan -> Bingkai -> Sketsa kasar -> Revisi ide",
+          "Pameran -> Evaluasi -> Pembuatan sketsa -> Pembentukan"
+        ],
+        ans: 1,
+        exp: "Proses berkarya diawali dari pencarian ide/tema, membuat sketsa alternatif, menyiapkan alat-bahan, membentuk struktur dasar, pendetailan/pewarnaan, lalu finishing."
+      },
+      {
+        id: 33, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Apa tujuan utama seorang perupa membuat beberapa sketsa alternatif (thumbnail sketch) sebelum mengerjakan karya pada media utama?",
+        opts: [
+          "Menghabiskan sisa kertas gambar agar tidak terbuang",
+          "Menguji komposisi dan proporsi terbaik serta memudahkan koreksi sebelum pengerjaan permanen",
+          "Menggantikan karya akhir saat pameran berlangsung",
+          "Menentukan harga jual karya kepada kolektor",
+          "Mengeringkan cat minyak lebih cepat"
+        ],
+        ans: 1,
+        exp: "Sketsa alternatif membantu perupa mengeksplorasi tata letak dan memperbaiki proporsi sejak awal sebelum masuk ke tahap pewarnaan/pembentukan akhir."
+      },
+      {
+        id: 34, bab: 2, babLabel: "Bab 2 • Teknik 2D & 3D",
+        q: "Pemberian lapisan pelindung bening (varnish atau fixative) pada tahap finishing lukisan maupun patung berfungsi untuk...",
+        opts: [
+          "Mengubah seluruh warna karya menjadi hitam putih",
+          "Melindungi permukaan karya dari debu, jamur, serta menjaga ketahanan warna",
+          "Melunakkan kembali tanah liat agar bisa dibentuk ulang",
+          "Menghapus garis sketsa di bagian dalam cat minyak",
+          "Mengurangi berat fisik patung batu"
+        ],
+        ans: 1,
+        exp: "Tahap finishing dengan pelapis pelindung menjaga keawetan warna, melindungi dari kelembapan/debu, dan menyempurnakan tampilan akhir karya."
+      },
+
+      // BAB 3: Apresiasi, Kritik Seni & Pameran (35-50)
+      {
+        id: 35, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Kegiatan mengamati, menghayati, memahami, dan menghargai nilai keindahan serta pesan moral dalam suatu karya seni rupa disebut...",
+        opts: [
+          "Eksploitasi seni",
+          "Apresiasi seni rupa",
+          "Reproduksi massal",
+          "Distorsi bentuk",
+          "Komersialisasi galeri"
+        ],
+        ans: 1,
+        exp: "Apresiasi seni adalah proses sadar untuk memahami, menghayati, dan memberi penghargaan terhadap karya seni."
+      },
+      {
+        id: 36, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Tingkatan apresiasi seni yang paling mendalam, di mana pengamat melakukan analisis unsur rupa, teknik, konteks budaya, hingga penafsiran makna secara objektif disebut...",
+        opts: [
+          "Apresiasi empatik",
+          "Apresiasi kritis",
+          "Apresiasi pasif",
+          "Apresiasi spontan",
+          "Apresiasi konsumtif"
+        ],
+        ans: 1,
+        exp: "Tiga tingkatan apresiasi: empatik (tangkapan indrawi spontan), estetis (menilai susunan unsur/teknik), dan kritis (analisis ilmiah, interpretasi, dan evaluasi mendalam)."
+      },
+      {
+        id: 37, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Menurut Edmund Burke Feldman, empat tahapan kritik karya seni rupa yang disusun secara berurutan adalah...",
+        opts: [
+          "Evaluasi -> Interpretasi -> Deskripsi -> Analisis formal",
+          "Deskripsi -> Analisis formal -> Interpretasi -> Evaluasi (penilaian)",
+          "Interpretasi -> Deskripsi -> Evaluasi -> Analisis formal",
+          "Analisis formal -> Evaluasi -> Deskripsi -> Interpretasi",
+          "Deskripsi -> Evaluasi -> Interpretasi -> Analisis formal"
+        ],
+        ans: 1,
+        exp: "Urutan standar kritik seni Feldman adalah: (1) Deskripsi, (2) Analisis formal, (3) Interpretasi, dan (4) Evaluasi/penilaian."
+      },
+      {
+        id: 38, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Dalam tulisan kritik seni, kalimat: 'Lukisan cat akrilik di atas kanvas berukuran 90 × 120 cm ini menampilkan tiga perahu nelayan bersandar di tepi pantai dengan latar langit senja' termasuk tahapan...",
+        opts: [
+          "Deskripsi",
+          "Analisis formal",
+          "Interpretasi",
+          "Evaluasi",
+          "Kurasi ruang"
+        ],
+        ans: 0,
+        exp: "Tahap deskripsi hanya mencatat fakta fisik dan objek visual yang tampak nyata tanpa menafsirkan makna atau memberi penilaian."
+      },
+      {
+        id: 39, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Jika seorang kritikus membahas keseimbangan komposisi asimetris, kontras warna hangat-dingin, serta kehalusan sapuan kuas dalam sebuah lukisan, maka ia sedang berada pada tahapan kritik...",
+        opts: [
+          "Deskripsi",
+          "Analisis formal",
+          "Interpretasi",
+          "Evaluasi",
+          "Inventarisasi"
+        ],
+        ans: 1,
+        exp: "Analisis formal menelaah kualitas pengolahan unsur-unsur rupa, prinsip desain/komposisi, dan penguasaan teknik seniman."
+      },
+      {
+        id: 40, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Tahapan kritik seni yang berupaya menafsirkan gagasan, suasana emosional, serta simbol-simbol tersembunyi di balik wujud visual karya adalah...",
+        opts: [
+          "Deskripsi",
+          "Analisis formal",
+          "Interpretasi",
+          "Registrasi karya",
+          "Dekorasi pameran"
+        ],
+        ans: 2,
+        exp: "Interpretasi adalah proses memaknai pesan, simbol, dan suasana yang ingin disampaikan seniman melalui karyanya."
+      },
+      {
+        id: 41, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Jenis kritik seni yang diterapkan guru di lingkungan sekolah untuk membimbing perkembangan keterampilan berkarya siswa disebut...",
+        opts: [
+          "Kritik jurnalistik",
+          "Kritik pedagogik",
+          "Kritik populer",
+          "Kritik komersial",
+          "Kritik kuratorial museum"
+        ],
+        ans: 1,
+        exp: "Kritik pedagogik bersifat mendidik dan membangun, digunakan oleh pendidik untuk meningkatkan kualitas karya peserta didik."
+      },
+      {
+        id: 42, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Media pemajangan karya seni rupa 2 dimensi (lukisan, poster, fotografi) di ruang pameran agar tidak menempel langsung pada tembok permanen disebut...",
+        opts: [
+          "Pedestal / box tatakan",
+          "Sketsel (papan penyekat pameran)",
+          "Meja putar keramik",
+          "Etalase kaca rendah",
+          "Kaki tiga"
+        ],
+        ans: 1,
+        exp: "Sketsel adalah papan penyekat portabel yang digunakan untuk menggantung karya 2 dimensi sekaligus mengatur alur ruang pameran."
+      },
+      {
+        id: 43, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Bagaimana cara penataan ruang (display) yang paling tepat untuk karya seni rupa 3 dimensi seperti patung dan keramik saat pameran?",
+        opts: [
+          "Digantung rapat pada dinding setinggi dua meter",
+          "Diletakkan di atas meja pedestal di ruang terbuka agar pengunjung bisa mengitarinya dari segala arah",
+          "Ditumpuk di sudut ruangan di belakang tirai gelap",
+          "Disimpan di dalam laci tertutup agar tidak tersentuh debu",
+          "Ditempelkan menghadap ke dinding"
+        ],
+        ans: 1,
+        exp: "Karya 3D ditempatkan di atas pedestal/tatakan dengan jarak keliling cukup agar pengunjung dapat mengamatinya dari berbagai sudut pandang (360°)."
+      },
+      {
+        id: 44, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Tinggi pemasangan karya lukisan 2 dimensi pada dinding atau sketsel pameran sebaiknya diatur agar pusat karya berada pada posisi...",
+        opts: [
+          "Tepat menyentuh lantai ruang pameran",
+          "Sejajar dengan garis pandangan mata pengunjung (eye-level)",
+          "Menempel dekat langit-langit ruangan",
+          "Di bawah meja registrasi pengunjung",
+          "Miring 45 derajat ke arah pintu keluar"
+        ],
+        ans: 1,
+        exp: "Posisi sejajar pandangan mata (eye-level) membuat pengunjung nyaman mengamati detail karya tanpa harus mendongak atau membungkuk."
+      },
+      {
+        id: 45, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Fungsi utama pemasangan lampu sorot (spotlight) yang diarahkan langsung ke karya lukisan atau patung di ruang pameran adalah...",
+        opts: [
+          "Mengeringkan cat pada karya yang baru selesai dibuat",
+          "Memperjelas detail warna, tekstur, dan volume karya sekaligus membangun fokus visual",
+          "Menggantikan papan petunjuk arah keluar ruangan",
+          "Menghangatkan suhu ruangan bagi panitia",
+          "Menyilaukan mata pengunjung agar cepat berpindah"
+        ],
+        ans: 1,
+        exp: "Pencahayaan khusus (spotlight) menonjolkan detail visual, tekstur, dan dimensi karya seni yang dipamerkan."
+      },
+      {
+        id: 46, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Informasi standar yang wajib dicantumkan pada label identitas karya di sebelah karya pameran meliputi...",
+        opts: [
+          "Nomor telepon pribadi, alamat rumah, dan nilai rapor seniman",
+          "Judul karya, nama pencipta/perupa, media/teknik, ukuran, dan tahun pembuatan",
+          "Daftar harga tiket masuk dan susunan panitia konsumsi",
+          "Biografi lengkap kepala sekolah dan jadwal pelajaran",
+          "Resep campuran cat dan merek kuas"
+        ],
+        ans: 1,
+        exp: "Label karya membantu apresiator mengenal identitas dasar karya: judul, nama perupa, media/teknik, ukuran, dan tahun pembuatan."
+      },
+      {
+        id: 47, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Pameran seni rupa yang menampilkan beragam jenis karya 2D dan 3D sekaligus—seperti lukisan, poster, patung, dan kerajinan anyaman—dalam satu acara disebut...",
+        opts: [
+          "Pameran homogen",
+          "Pameran heterogen",
+          "Pameran tunggal",
+          "Pameran retrospeksi tunggal",
+          "Pameran permanen museum"
+        ],
+        ans: 1,
+        exp: "Pameran heterogen memamerkan bermacam-macam jenis karya seni rupa sekaligus, sedangkan pameran homogen hanya satu jenis karya saja."
+      },
+      {
+        id: 48, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Pameran akhir semester yang diikuti seluruh siswa kelas X secara bersama-sama di aula sekolah, jika ditinjau dari jumlah pesertanya termasuk jenis...",
+        opts: [
+          "Pameran tunggal",
+          "Pameran kelompok",
+          "Pameran keliling luar negeri",
+          "Pameran insidental pribadi",
+          "Pameran mandiri satu seniman"
+        ],
+        ans: 1,
+        exp: "Pameran kelompok menampilkan karya dari beberapa seniman/siswa secara bersama-sama."
+      },
+      {
+        id: 49, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Dalam kepanitiaan pameran seni rupa sekolah, seksi yang bertugas menyeleksi kelayakan karya, mengelompokkan karya 2D dan 3D, serta menyusun narasi tema pameran adalah...",
+        opts: [
+          "Bendahara",
+          "Seksi kurasi / pengumpulan karya",
+          "Seksi keamanan dan parkir",
+          "Seksi konsumsi",
+          "Seksi perlengkapan sound system"
+        ],
+        ans: 1,
+        exp: "Seksi kurasi/pengumpulan karya bertanggung jawab mengkurasi, menyeleksi, dan mengelompokkan karya sesuai tema pameran."
+      },
+      {
+        id: 50, bab: 3, babLabel: "Bab 3 • Kritik & Pameran",
+        q: "Salah satu manfaat utama penyelenggaraan pameran karya seni rupa bagi siswa di sekolah adalah...",
+        opts: [
+          "Menghilangkan kewajiban belajar mata pelajaran lain",
+          "Menumbuhkan rasa percaya diri, melatih kerja sama tim, dan menjadi sarana evaluasi karya",
+          "Mewajibkan seluruh pengunjung membeli semua karya siswa",
+          "Menggantikan kegiatan ujian tulis akhir semester",
+          "Membatasi kreativitas siswa pada satu gaya lukisan saja"
+        ],
+        ans: 1,
+        exp: "Pameran sekolah melatih manajemen kerja sama tim, meningkatkan kepercayaan diri siswa mempresentasikan karyanya, serta memberi umpan balik apresiatif."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D", "E"];
+    let userAnswers = {};
+    let showAllKeys = false;
+    let activeBab = "all";
+    let searchQuery = "";
+
+    const container = document.getElementById("quiz-container");
+    const statAnswered = document.getElementById("stat-answered");
+    const statCorrect = document.getElementById("stat-correct");
+    const statScore = document.getElementById("stat-score");
+    const toggleKeyBtn = document.getElementById("toggle-key");
+    const resetBtn = document.getElementById("reset-quiz");
+    const searchInput = document.getElementById("search-input");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function updateStats() {
+      const answeredCount = Object.keys(userAnswers).length;
+      let correctCount = 0;
+      QUESTIONS.forEach(item => {
+        if (userAnswers[item.id] === item.ans) correctCount++;
+      });
+      statAnswered.textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      statCorrect.textContent = correctCount;
+      statScore.textContent = Math.round((correctCount / QUESTIONS.length) * 100);
+    }
+
+    function renderQuestions() {
+      const filtered = QUESTIONS.filter(item => {
+        const matchBab = activeBab === "all" || String(item.bab) === activeBab;
+        const qLower = searchQuery.toLowerCase().trim();
+        const matchSearch = !qLower ||
+          item.q.toLowerCase().includes(qLower) ||
+          item.exp.toLowerCase().includes(qLower) ||
+          item.opts.some(o => o.toLowerCase().includes(qLower));
+        return matchBab && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Tidak ada soal yang cocok dengan pencarian "<strong>${searchQuery}</strong>".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const picked = userAnswers[item.id];
+        const isAnswered = picked !== undefined;
+        const reveal = isAnswered || showAllKeys;
+
+        const optsHtml = item.opts.map((opt, idx) => {
+          let cls = "opt-btn";
+          if (reveal) {
+            if (idx === item.ans) cls += " correct";
+            else if (isAnswered && idx === picked) cls += " wrong";
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectOption(${item.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="q-card" id="soal-${item.id}">
+            <div class="q-meta">
+              <span class="q-num">Soal No. ${item.id}</span>
+              <span class="q-bab">${item.babLabel}</span>
+            </div>
+            <p class="q-text">${item.q}</p>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="explain-box ${reveal ? "show" : ""}">
+              <strong>Kunci Jawaban: ${letters[item.ans]}</strong> — ${item.exp}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.selectOption = (qId, optIdx) => {
+      userAnswers[qId] = optIdx;
+      updateStats();
+      renderQuestions();
+    };
+
+    toggleKeyBtn.onclick = () => {
+      showAllKeys = !showAllKeys;
+      toggleKeyBtn.innerHTML = showAllKeys
+        ? '<i data-lucide="eye-off"></i> <span>Sembunyikan Kunci &amp; Pembahasan</span>'
+        : '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      renderQuestions();
+    };
+
+    resetBtn.onclick = () => {
+      userAnswers = {};
+      showAllKeys = false;
+      toggleKeyBtn.innerHTML = '<i data-lucide="eye"></i> <span>Tampilkan Semua Kunci &amp; Pembahasan</span>';
+      lucide.createIcons();
+      updateStats();
+      renderQuestions();
+    };
+
+    tabBtns.forEach(btn => {
+      btn.onclick = () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBab = btn.dataset.bab;
+        renderQuestions();
+      };
+    });
+
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value;
+      renderQuestions();
+    };
+
+    // Dark mode sync
+    lucide.createIcons();
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>

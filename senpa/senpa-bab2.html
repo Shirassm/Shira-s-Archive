@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 2: Media, Teknik &amp; Alur Berkarya Seni Rupa 2D &amp; 3D — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button { font-family: "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 22px 0 10px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 13.5px;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .art-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .art-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .art-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Visual Ilustrasi SVG */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .visual-thumb {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .visual-thumb svg {
+      width: 62px;
+      height: 62px;
+    }
+    .visual-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .visual-info p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .visual-info .art-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Diagram Alur Berkarya */
+    .flow-diagram {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .flow-diagram svg {
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .visual-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Seni Rupa • Kelas 10 • Bab 02</p>
+      <h1>Media, Teknik &amp; Alur Berkarya Seni Rupa (2D &amp; 3D)</h1>
+      <p class="desc">Rangkuman pilihan media dan bahan, ilustrasi visual teknik berkarya 2 dimensi (menggambar, melukis, grafis) dan 3 dimensi (patung, kriya, konstruksi), serta tahapan kerja kreatif.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab (Sticky Sidebar) -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Media, Alat &amp; Bahan 2D vs 3D</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Teknik Berkarya Seni Rupa 2D</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Teknik Berkarya Seni Rupa 3D</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Prosedur &amp; Alur Kerja Kreatif</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Media, Alat &amp; Bahan Berkarya 2D vs 3D</h2>
+          <p>Dalam berkarya seni rupa, <strong>media</strong> mencakup segala sarana perantara untuk mewujudkan gagasan menjadi bentuk visual. Pemilihan bahan utama sangat memengaruhi teknik yang bisa diterapkan.</p>
+
+          <div class="table-wrap">
+            <table class="art-table">
+              <thead>
+                <tr>
+                  <th>Kategori Karya</th>
+                  <th>Bidang / Bahan Utama</th>
+                  <th>Pewarna &amp; Alat Pendukung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Karya 2 Dimensi (2D)</strong><br><span style="font-size:12px; color:var(--muted);">Menggambar, melukis, cetak grafis</span></td>
+                  <td>Kertas gambar (HVS, Padalarang, <em>watercolor paper</em>), kain kanvas, papan kayu/tripleks, kaca, kain mori (batik).</td>
+                  <td>
+                    • <strong>Media Kering:</strong> Pensil grafit (H–B), pensil warna, krayon/<em>oil pastel</em>, konte, arang (<em>charcoal</em>), spidol.<br>
+                    • <strong>Media Basah:</strong> Cat air, cat poster, cat akrilik, cat minyak, tinta bak, pewarna batik (napthol/indigosol).
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Karya 3 Dimensi (3D)</strong><br><span style="font-size:12px; color:var(--muted);">Patung, keramik, maket, kriya</span></td>
+                  <td>
+                    • <strong>Bahan Lunak:</strong> Tanah liat (<em>clay</em>), plastisin, sabun batang, bubur kertas, lilin.<br>
+                    • <strong>Bahan Sedang:</strong> Kayu waru, kayu sengon, gips.<br>
+                    • <strong>Bahan Keras:</strong> Batu pualam/marmer, kayu jati, logam perunggu, resin, besi.
+                  </td>
+                  <td>Butsir (sudip kayu/kawat), meja putar keramik (<em>kickwheel</em>), pahat ukir &amp; palu kayu, cetakan negatif (silikon/gips), lem tembak, tang &amp; kawat rangka.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Perbedaan Karakteristik Cat dalam Karya 2D</strong>
+            <div class="formula-grid">
+              <div>• <strong>Cat Air (<em>Watercolor</em>):</strong> Bersifat <strong>transparan</strong> (tembus pandang), encer, menggunakan pengencer air, tidak bisa menutup warna di bawahnya secara pekat.</div>
+              <div>• <strong>Cat Poster &amp; Cat Akrilik:</strong> Bersifat <strong>opak / plakat</strong> (menutup rapat permukaan), pekat, cepat kering, dan cocok untuk sapuan blok warna tegas.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Seorang siswa ingin melukis poster bertema lingkungan di atas kertas karton tebal agar warnanya pekat, rata, dan mampu menutup garis pensil sketsa di bawahnya. Jenis cat apa yang paling tepat dipilih?<br>
+            <strong>Pembahasan:</strong> <strong>Cat poster</strong> atau <strong>cat akrilik</strong>, karena keduanya memiliki daya tutup tinggi (<em>opaque</em> / plakat) dibandingkan cat air yang bersifat transparan.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Visualisasi Teknik Berkarya Seni Rupa 2D</h2>
+          <p>Berikut adalah teknik-teknik utama dalam menggambar dan melukis di atas bidang datar (2 dimensi):</p>
+
+          <div class="visual-grid">
+            <!-- 1. Teknik Plakat -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <rect x="10" y="12" width="44" height="40" rx="4" fill="#3b82f6"/>
+                  <circle cx="38" cy="26" r="10" fill="#facc15"/>
+                  <path d="M10 42 L26 28 L42 42 L54 32 L54 52 L10 52 Z" fill="#1e3a8a"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Teknik Plakat</h3>
+                <p>Melukis dengan sapuan warna tebal, pekat, dan menutup penuh bidang gambar sehingga latar di bawahnya tidak terlihat.</p>
+                <span class="art-tag">Media: Cat poster, cat akrilik, cat minyak</span>
+              </div>
+            </div>
+
+            <!-- 2. Teknik Aquarel -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <rect x="10" y="12" width="44" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+                  <circle cx="28" cy="30" r="13" fill="#38bdf8" fill-opacity="0.38"/>
+                  <circle cx="38" cy="34" r="12" fill="#f472b6" fill-opacity="0.35"/>
+                  <circle cx="31" cy="24" r="10" fill="#fde047" fill-opacity="0.45"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Teknik Aquarel (Transparan)</h3>
+                <p>Sapuan warna tipis dengan banyak campuran air sehingga menghasilkan efek tembus pandang dan gradasi lembut.</p>
+                <span class="art-tag">Media: Cat air di atas kertas khusus cat air</span>
+              </div>
+            </div>
+
+            <!-- 3. Teknik Arsir -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="32" cy="32" r="20"/>
+                  <line x1="26" y1="14" x2="14" y2="26"/>
+                  <line x1="34" y1="13" x2="13" y2="34"/>
+                  <line x1="41" y1="15" x2="15" y2="41"/>
+                  <line x1="46" y1="19" x2="19" y2="46"/>
+                  <line x1="49" y1="25" x2="25" y2="49"/>
+                  <line x1="20" y1="18" x2="46" y2="44"/>
+                  <line x1="15" y1="25" x2="39" y2="49"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Teknik Arsir (Hatching)</h3>
+                <p>Menggoreskan garis-garis sejajar atau menyilang berulang-ulang untuk membentuk gelap-terang dan kesan volume.</p>
+                <span class="art-tag">Media: Pensil, pena gambar (drawing pen), arang</span>
+              </div>
+            </div>
+
+            <!-- 4. Teknik Dussel -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="dusselGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f1f5f9"/>
+                      <stop offset="50%" stop-color="#64748b"/>
+                      <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="20" fill="url(#dusselGrad)"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Teknik Dussel (Gosok)</h3>
+                <p>Menggosok goresan pensil/konte menggunakan jari, kapas, atau <em>paper stump</em> sehingga menghasilkan bayangan halus tanpa garis tegas.</p>
+                <span class="art-tag">Media: Pensil lunak (2B–8B), konte, pastel kapur</span>
+              </div>
+            </div>
+
+            <!-- 5. Teknik Pointilis -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="#537fda">
+                  <circle cx="32" cy="32" r="20" fill="none" stroke="#537fda" stroke-width="1.5"/>
+                  <circle cx="24" cy="22" r="1.4"/><circle cx="30" cy="20" r="1.4"/>
+                  <circle cx="22" cy="29" r="1.6"/><circle cx="27" cy="27" r="1.6"/><circle cx="33" cy="26" r="1.4"/>
+                  <circle cx="20" cy="36" r="1.8"/><circle cx="25" cy="34" r="1.8"/><circle cx="30" cy="33" r="1.6"/><circle cx="36" cy="32" r="1.4"/>
+                  <circle cx="23" cy="42" r="1.9"/><circle cx="28" cy="40" r="1.9"/><circle cx="33" cy="39" r="1.8"/><circle cx="39" cy="38" r="1.6"/><circle cx="43" cy="36" r="1.4"/>
+                  <circle cx="29" cy="46" r="1.9"/><circle cx="35" cy="45" r="1.9"/><circle cx="40" cy="43" r="1.7"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>5. Teknik Pointilis</h3>
+                <p>Menyusun ribuan titik-titik kecil; kerapatan titik menentukan bagian gelap dan kerenggangan titik menentukan bagian terang.</p>
+                <span class="art-tag">Media: Pena tinta, spidol, cat minyak</span>
+              </div>
+            </div>
+
+            <!-- 6. Teknik Blok & Kolase -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <rect x="10" y="12" width="44" height="40" rx="4" fill="#fed7aa"/>
+                  <path d="M10 44 Q 24 38, 34 43 T 54 41 L54 52 L10 52 Z" fill="#1e293b"/>
+                  <rect x="33" y="24" width="4" height="20" fill="#1e293b"/>
+                  <circle cx="35" cy="22" r="8" fill="#1e293b"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>6. Teknik Blok (Siluet) &amp; Kolase</h3>
+                <p><strong>Blok:</strong> Menutup objek dengan satu warna pekat tanpa detail dalam. <strong>Kolase:</strong> Menempel potongan kertas, kain, atau bahan alam pada bidang.</p>
+                <span class="art-tag">Sering dipakai pada ilustrasi &amp; kriya 2D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Perhatikan ciri gambar berikut: objek tidak memiliki garis kontur tajam, transisi bayangan dari terang ke gelap tampak sangat lembut seperti kabut hasil usapan kapas pada goresan pensil 6B. Teknik menggambar apakah yang digunakan?<br>
+            <strong>Pembahasan:</strong> <strong>Teknik Dussel (teknik gosok)</strong>, karena gradasi gelap-terang dihasilkan dengan menggosok serbuk grafit/konte pada kertas menggunakan kapas atau alat gosok khusus.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Visualisasi Teknik Berkarya Seni Rupa 3D</h2>
+          <p>Dalam berkarya 3 dimensi (patung, keramik, maupun konstruksi ruang), teknik dibedakan menurut cara membentuk volume bahannya:</p>
+
+          <div class="visual-grid">
+            <!-- 1. Teknik Pahat / Ukir -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="14" y="26" width="36" height="24" rx="3" fill="#537fda" fill-opacity="0.18"/>
+                  <path d="M22 26 L28 34 L36 30 L42 26" fill="#ffffff"/>
+                  <line x1="44" y1="10" x2="31" y2="28" stroke="#d97706" stroke-width="3"/>
+                  <path d="M24 21 L21 17 M38 19 L42 16" stroke="#d97706" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Teknik Pahat / Ukir (Subtraktif)</h3>
+                <p>Mengurangi atau membuang bagian bahan keras sedikit demi sedikit hingga membentuk wujud yang diinginkan.</p>
+                <span class="art-tag">Bahan: Kayu, batu alam, marmer, gips keras</span>
+              </div>
+            </div>
+
+            <!-- 2. Teknik Butsir -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M18 46 C18 30, 24 18, 32 18 C40 18, 46 30, 46 46 Z" fill="#537fda" fill-opacity="0.22"/>
+                  <path d="M12 22 L26 30" stroke="#d97706" stroke-width="3"/>
+                  <ellipse cx="27" cy="30.5" rx="3" ry="1.8" transform="rotate(30 27 30.5)" fill="#d97706" stroke="none"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Teknik Butsir (Aditif &amp; Subtraktif)</h3>
+                <p>Memijat, menambah, dan mengurangi bahan lunak menggunakan tangan maupun sudip kayu/kawat (butsir).</p>
+                <span class="art-tag">Bahan: Tanah liat (clay), plastisin, bubur kertas</span>
+              </div>
+            </div>
+
+            <!-- 3. Teknik Cor / Cetak Tuang -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 28 H48 V50 H16 Z" fill="#537fda" fill-opacity="0.16"/>
+                  <path d="M26 28 V42 H38 V28" fill="#f59e0b" fill-opacity="0.45"/>
+                  <path d="M38 12 L46 18 L34 22 Z" fill="#f59e0b" stroke="#d97706"/>
+                  <line x1="33" y1="21" x2="32" y2="34" stroke="#d97706" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Teknik Cor / Cetak Tuang</h3>
+                <p>Mencairkan bahan terlebih dahulu lalu menuangkannya ke dalam cetakan negatif dan ditunggu hingga mengeras.</p>
+                <span class="art-tag">Bahan: Logam perunggu, gips cair, resin, lilin</span>
+              </div>
+            </div>
+
+            <!-- 4. Teknik Merakit & Anyam -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <rect x="14" y="34" width="16" height="16" fill="#537fda" fill-opacity="0.25"/>
+                  <rect x="34" y="34" width="16" height="16" fill="#537fda" fill-opacity="0.25"/>
+                  <polygon points="32,14 20,34 44,34" fill="#d97706" fill-opacity="0.28" stroke="#d97706"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Teknik Konstruksi (Merakit) &amp; Anyam</h3>
+                <p><strong>Merakit:</strong> Menyambung beberapa komponen (las, lem, sekrup). <strong>Anyam:</strong> Menyilangkan bilah bambu/rotan secara tumpang tindih.</p>
+                <span class="art-tag">Contoh: Maket arsitektur, patung logam, bakul rotan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Dalam membuat patung berbahan dasar tanah liat, perupa sering menempelkan gumpalan tanah baru untuk membentuk bagian hidung lalu merapikan lekukannya dengan sudip kayu kecil. Teknik apakah yang digunakan perupa tersebut?<br>
+            <strong>Pembahasan:</strong> <strong>Teknik Butsir</strong>, karena dilakukan pada bahan lunak (tanah liat) dengan cara menambah dan mengurangi massa bahan menggunakan tangan dan alat butsir.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Prosedur &amp; Alur Kerja Kreatif Berkarya Seni Rupa</h2>
+          <p>Penciptaan karya seni rupa 2D maupun 3D tidak dilakukan secara acak, melainkan mengikuti tahapan kerja kreatif agar hasil akhir sesuai dengan konsep dan fungsi yang direncanakan.</p>
+
+          <!-- Diagram Alur 6 Tahap -->
+          <div class="flow-diagram">
+            <svg viewBox="0 0 660 125" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram alur tahapan berkarya seni rupa dari eksplorasi ide hingga finishing">
+              <defs>
+                <marker id="arrStep" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#537fda"/>
+                </marker>
+              </defs>
+
+              <!-- Kotak 1 -->
+              <rect x="8" y="24" width="92" height="72" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="54" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">1. IDE</text>
+              <text x="54" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Eksplorasi</text>
+              <text x="54" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">&amp; Tema</text>
+
+              <line x1="102" y1="60" x2="116" y2="60" stroke="#537fda" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- Kotak 2 -->
+              <rect x="118" y="24" width="92" height="72" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="164" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">2. SKETSA</text>
+              <text x="164" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Rancangan</text>
+              <text x="164" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Alternatif</text>
+
+              <line x1="212" y1="60" x2="226" y2="60" stroke="#537fda" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- Kotak 3 -->
+              <rect x="228" y="24" width="92" height="72" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="274" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">3. MEDIA</text>
+              <text x="274" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Siapkan Alat</text>
+              <text x="274" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">&amp; Bahan</text>
+
+              <line x1="322" y1="60" x2="336" y2="60" stroke="#537fda" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- Kotak 4 -->
+              <rect x="338" y="24" width="92" height="72" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="384" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">4. WUJUD</text>
+              <text x="384" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Bentuk Dasar</text>
+              <text x="384" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">&amp; Komposisi</text>
+
+              <line x1="432" y1="60" x2="446" y2="60" stroke="#537fda" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- Kotak 5 -->
+              <rect x="448" y="24" width="92" height="72" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="494" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">5. DETAIL</text>
+              <text x="494" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Pewarnaan &amp;</text>
+              <text x="494" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Gelap-Terang</text>
+
+              <line x1="542" y1="60" x2="556" y2="60" stroke="#537fda" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- Kotak 6 -->
+              <rect x="558" y="24" width="94" height="72" rx="12" fill="#e8f0ff" stroke="#537fda" stroke-width="2"/>
+              <text x="605" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">6. FINISHING</text>
+              <text x="605" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Evaluasi &amp;</text>
+              <text x="605" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Penyajian</text>
+            </svg>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">Rincian Tiap Tahap Kerja</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>1. Eksplorasi Ide &amp; Konsep:</strong> Mengamati objek sekitar, menentukan tema, serta menetapkan fungsi karya (murni atau terapan).<br><br>
+                <strong>2. Pembuatan Sketsa Alternatif:</strong> Membuat beberapa rancangan kasar (<em>thumbnail sketch</em>) dengan garis tipis untuk memilih komposisi dan proporsi terbaik.<br><br>
+                <strong>3. Penyiapan Media &amp; Teknik:</strong> Memilih bahan dan alat yang sesuai dengan karakter desain (misal menyiapkan rangka kawat sebelum menempel bubur kertas pada patung).
+              </div>
+              <div>
+                <strong>4. Pembentukan Struktur Dasar:</strong> Memindahkan sketsa terpilih ke bidang gambar atau membentuk massa global pada karya 3D.<br><br>
+                <strong>5. Pendetailan &amp; Pewarnaan:</strong> Menerapkan teknik arsir, gradasi gelap-terang, warna, serta tekstur.<br><br>
+                <strong>6. Penyelesaian Akhir (<em>Finishing</em>):</strong> Evaluasi proporsi/kerapian, pelapisan pelindung (<em>varnish/fixative</em>), serta pemasangan bingkai (2D) atau tatakan/pedestal (3D).
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4:</strong> Sebelum langsung melukis di atas kanvas berukuran besar, seorang pelukis menggambar tiga sketsa kecil dengan garis tipis untuk membandingkan tata letak objek utama. Apa manfaat utama tahap pembuatan sketsa alternatif tersebut?<br>
+            <strong>Pembahasan:</strong> Untuk <strong>memudahkan koreksi komposisi dan proporsi</strong> sebelum masuk ke tahap pewarnaan permanen, sekaligus memilih rancangan visual yang paling efektif menyampaikan pesan karya.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="senpa-bab1.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Konsep, Unsur &amp; Prinsip Dasar</a>
+          <a href="senpa-bab3.html" class="btn-nav primary">Bab Selanjutnya: Apresiasi, Kritik &amp; Pameran Seni <i data-lucide="arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

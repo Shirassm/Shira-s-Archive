@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 1: Konsep, Unsur &amp; Prinsip Dasar Seni Rupa — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button { font-family: "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 22px 0 10px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 13.5px;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .art-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .art-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .art-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Visual Ilustrasi SVG */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .visual-thumb {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .visual-thumb svg {
+      width: 62px;
+      height: 62px;
+    }
+    .visual-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .visual-info p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .visual-info .art-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Diagram Perbandingan Besar 2D vs 3D */
+    .compare-diagram {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .compare-diagram svg {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Daftar Prinsip */
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .principle-item {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .visual-grid, .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Seni Rupa • Kelas 10 • Bab 01</p>
+      <h1>Konsep, Unsur &amp; Prinsip Dasar Seni Rupa (2D &amp; 3D)</h1>
+      <p class="desc">Rangkuman lengkap penggolongan karya seni rupa berdasarkan dimensi (2D vs 3D) dan fungsi (murni vs terapan), ilustrasi visual setiap unsur rupa, serta prinsip penyusunan komposisi desain.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab (Sticky Sidebar) -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Penggolongan Dimensi: 2D vs 3D</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Seni Rupa Murni vs Terapan</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Visualisasi Unsur Seni Rupa</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Prinsip Komposisi &amp; Desain</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Penggolongan Karya Berdasarkan Dimensi (2D vs 3D)</h2>
+          <p>Berdasarkan wujud fisiknya, karya seni rupa dibagi menjadi dua kelompok besar yang dibedakan dari ukuran dimensi ruang dan arah pandang penikmatnya.</p>
+
+          <!-- Diagram Ilustrasi 2D vs 3D -->
+          <div class="compare-diagram">
+            <svg viewBox="0 0 640 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Perbandingan visual karya seni rupa 2 dimensi dan 3 dimensi">
+              <!-- Panel Kiri: 2D -->
+              <rect x="16" y="14" width="286" height="182" rx="14" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="159" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#537fda" text-anchor="middle">SENI RUPA 2 DIMENSI (DWI MATRA)</text>
+              <!-- Bidang Datar / Kanvas -->
+              <rect x="95" y="54" width="128" height="86" rx="4" fill="#e8f0ff" stroke="#537fda" stroke-width="2.2"/>
+              <circle cx="132" cy="82" r="10" fill="#f59e0b"/>
+              <path d="M102 132 L144 92 L176 122 L195 104 L217 132 Z" fill="#537fda" fill-opacity="0.45"/>
+              <!-- Panah Panjang & Lebar -->
+              <line x1="95" y1="152" x2="223" y2="152" stroke="#d97706" stroke-width="2"/>
+              <text x="159" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">Panjang (p)</text>
+              <line x1="81" y1="54" x2="81" y2="140" stroke="#d97706" stroke-width="2"/>
+              <text x="58" y="100" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">Lebar (l)</text>
+              <text x="159" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Hanya dilihat dari 1 arah pandang (depan)</text>
+
+              <!-- Panel Kanan: 3D -->
+              <rect x="338" y="14" width="286" height="182" rx="14" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="481" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#537fda" text-anchor="middle">SENI RUPA 3 DIMENSI (TRI MATRA)</text>
+              <!-- Kubus / Volume Ruang -->
+              <polygon points="445,76 505,76 527,58 467,58" fill="#bae6fd" stroke="#537fda" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="445" y="76" width="60" height="62" fill="#e8f0ff" stroke="#537fda" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="505,76 527,58 527,120 505,138" fill="#537fda" fill-opacity="0.32" stroke="#537fda" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Label p, l, t -->
+              <text x="475" y="153" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">Panjang (p)</text>
+              <text x="424" y="110" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">Tinggi (t)</text>
+              <text x="554" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">Lebar (l)</text>
+              <text x="481" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Memiliki volume &amp; dilihat dari segala arah</text>
+            </svg>
+          </div>
+
+          <div class="visual-grid">
+            <!-- Contoh Karya 2D -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="12" y="10" width="40" height="44" rx="3" fill="#537fda" fill-opacity="0.1"/>
+                  <line x1="18" y1="20" x2="46" y2="20" stroke-width="3"/>
+                  <rect x="18" y="26" width="28" height="16" rx="2" fill="#537fda" fill-opacity="0.25"/>
+                  <line x1="18" y1="48" x2="38" y2="48"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Karya Dua Dimensi (2D / Dwi Matra)</h3>
+                <p>Menempati bidang datar (panjang × lebar), tidak memiliki ketebalan nyata, dan hanya dinikmati dari depan.</p>
+                <span class="art-tag">Contoh: Lukisan, poster, batik, ilustrasi, fotografi</span>
+              </div>
+            </div>
+
+            <!-- Contoh Karya 3D -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="32" cy="14" rx="9" ry="3"/>
+                  <path d="M23 14c0 5-7 9-7 20 0 10 5 18 16 18s16-8 16-18c0-11-7-15-7-20" fill="#537fda" fill-opacity="0.16"/>
+                  <path d="M18 32c6 3 22 3 28 0" stroke-dasharray="3 2"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Karya Tiga Dimensi (3D / Tri Matra)</h3>
+                <p>Memiliki panjang, lebar, dan tinggi/volume sehingga menempati ruang nyata dan dapat dikitari dari berbagai sisi.</p>
+                <span class="art-tag">Contoh: Patung, guci keramik, maket, arsitektur, instalasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Seorang siswa membuat maket rumah adat dari stik es krim dan karton tebal untuk tugas pameran sekolah. Termasuk jenis karya apakah maket tersebut berdasarkan dimensinya? Jelaskan alasannya!<br>
+            <strong>Pembahasan:</strong> Maket rumah adat termasuk <strong>seni rupa tiga dimensi (tri matra)</strong> karena memiliki ukuran panjang, lebar, serta tinggi/volume ruang nyata sehingga dapat diamati dari tampak depan, samping, belakang, maupun atas.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Seni Rupa Murni (Fine Art) vs Seni Rupa Terapan (Applied Art)</h2>
+          <p>Berdasarkan tujuan penciptaannya, karya seni rupa 2D maupun 3D dibagi menjadi karya yang mengutamakan ekspresi keindahan dan karya yang mengutamakan kegunaan praktis.</p>
+
+          <div class="table-wrap">
+            <table class="art-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pembeda</th>
+                  <th>Seni Rupa Murni (<em>Fine Art</em>)</th>
+                  <th>Seni Rupa Terapan (<em>Applied Art</em>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tujuan Utama</strong></td>
+                  <td>Memenuhi kepuasan batin, ekspresi pribadi seniman, dan nilai estetika semata.</td>
+                  <td>Memenuhi kebutuhan praktis/fungsional sehari-hari tanpa meninggalkan keindahan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh Karya 2D</strong></td>
+                  <td>Lukisan kanvas ekspresionis, seni grafis murni, kaligrafi hias dinding.</td>
+                  <td>Poster layanan masyarakat, desain kemasan produk, kain batik pakaian, ilustrasi buku.</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh Karya 3D</strong></td>
+                  <td>Patung monumen, patung abstrak galeri, seni instalasi.</td>
+                  <td>Lampu meja hias, kursi ukir, cangkir keramik, tas anyaman rotan, arsitektur rumah.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">3 Syarat Wajib Evaluasi Karya Seni Rupa Terapan</strong>
+            <div class="formula-grid">
+              <div>• <strong>1. Keamanan (<em>Security</em>):</strong> Karya aman digunakan dan tidak membahayakan pemakainya (contoh: sudut kursi tidak tajam melukai, kabel lampu meja terisolasi rapi).</div>
+              <div>• <strong>2. Kenyamanan (<em>Comfortable</em>) &amp; 3. Keluwesan (<em>Flexibility</em>):</strong> Ergonomis/nyaman saat dipakai serta luwes/mudah digunakan sesuai fungsinya.</div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Sebuah lampu tidur berukir kayu memiliki bentuk sangat artistik, tetapi bagian dudukan bohlamnya mudah goyah dan ujung ukirannya sangat runcing sehingga rawan melukai tangan saat menyalakan sakelar. Aspek evaluasi seni terapan apa yang belum terpenuhi?<br>
+            <strong>Pembahasan:</strong> Karya tersebut belum memenuhi aspek <strong>Keamanan (<em>Security</em>)</strong> karena ujung runcing dan konstruksi goyah berisiko melukai pengguna, serta kurang memenuhi aspek <strong>Kenyamanan (<em>Comfortable</em>)</strong>.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Visualisasi Unsur-Unsur Seni Rupa</h2>
+          <p>Unsur seni rupa adalah elemen dasar yang menyusun wujud fisik sebuah karya. Memahami fungsi setiap unsur membantu kita menciptakan ilusi ruang dan volume pada bidang datar (2D) maupun mengolah bentuk nyata (3D).</p>
+
+          <div class="visual-grid">
+            <!-- 1. Titik & Garis -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.5" stroke-linecap="round">
+                  <circle cx="14" cy="16" r="2.5" fill="#537fda"/>
+                  <line x1="24" y1="16" x2="52" y2="16"/>
+                  <path d="M12 32 Q 22 22, 32 32 T 52 32"/>
+                  <polyline points="12,48 20,40 28,48 36,40 44,48 52,40" stroke="#d97706"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Titik &amp; Garis</h3>
+                <p>Garis lurus memberi kesan kaku/tegas, garis lengkung memberi kesan luwes/dinamis, dan garis zig-zag memberi kesan tajam/gerak cepat.</p>
+                <span class="art-tag">Unsur pembentuk kontur &amp; karakter</span>
+              </div>
+            </div>
+
+            <!-- 2. Bidang & Bentuk -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <rect x="10" y="14" width="20" height="20" fill="#537fda" fill-opacity="0.18"/>
+                  <circle cx="20" cy="46" r="9" fill="#537fda" fill-opacity="0.18"/>
+                  <polygon points="44,14 56,22 56,46 44,54 34,46 34,22" fill="#537fda" fill-opacity="0.28"/>
+                  <line x1="44" y1="14" x2="44" y2="54"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Bidang &amp; Bentuk (Form)</h3>
+                <p><strong>Bidang</strong> bersifat pipih/datar (2D: geometris &amp; organis), sedangkan <strong>Bentuk</strong> memiliki isi/volume 3D.</p>
+                <span class="art-tag">Pembeda utama wujud 2D vs 3D</span>
+              </div>
+            </div>
+
+            <!-- 3. Ruang Semu & Perspektif -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2">
+                  <line x1="8" y1="24" x2="56" y2="24" stroke-dasharray="3 2"/>
+                  <circle cx="32" cy="24" r="2.2" fill="#d97706" stroke="none"/>
+                  <line x1="32" y1="24" x2="10" y2="54"/>
+                  <line x1="32" y1="24" x2="54" y2="54"/>
+                  <line x1="25" y1="33" x2="39" y2="33"/>
+                  <line x1="18" y1="43" x2="46" y2="43"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Ruang (Nyata vs Ruang Semu)</h3>
+                <p>Pada karya 2D tercipta <strong>ruang semu (kedalaman)</strong> lewat garis perspektif ke titik hilang, tumpang tindih, dan ukuran mengecil di kejauhan.</p>
+                <span class="art-tag">Menciptakan ilusi jarak pada gambar</span>
+              </div>
+            </div>
+
+            <!-- 4. Gelap-Terang (Value) -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <defs>
+                    <radialGradient id="sphereShade" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="55%" stop-color="#7aa2f7"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="36" cy="52" rx="18" ry="4" fill="#1e293b" fill-opacity="0.22"/>
+                  <circle cx="32" cy="31" r="19" fill="url(#sphereShade)" stroke="#537fda" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Gelap-Terang (Value)</h3>
+                <p>Perbedaan intensitas cahaya dan bayangan yang menciptakan <strong>kesan volume tiga dimensi</strong> pada objek gambar datar.</p>
+                <span class="art-tag">Kunci gambar terlihat bulat / bervolume</span>
+              </div>
+            </div>
+
+            <!-- 5. Warna -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="24" r="13" fill="#ef4444" fill-opacity="0.75"/>
+                  <circle cx="24" cy="38" r="13" fill="#3b82f6" fill-opacity="0.75"/>
+                  <circle cx="40" cy="38" r="13" fill="#eab308" fill-opacity="0.75"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>5. Warna</h3>
+                <p>Membangun suasana emosional (hangat vs dingin), memberi fokus visual, serta menjaga kontras keterbacaan teks pada poster.</p>
+                <span class="art-tag">Primer: Merah, Kuning, Biru</span>
+              </div>
+            </div>
+
+            <!-- 6. Tekstur -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2">
+                  <rect x="10" y="12" width="19" height="40" rx="3" fill="#537fda" fill-opacity="0.1"/>
+                  <rect x="35" y="12" width="19" height="40" rx="3" fill="#537fda" fill-opacity="0.2"/>
+                  <circle cx="41" cy="20" r="1.5" fill="#537fda"/><circle cx="48" cy="24" r="1.5" fill="#537fda"/>
+                  <circle cx="42" cy="31" r="1.5" fill="#537fda"/><circle cx="49" cy="37" r="1.5" fill="#537fda"/>
+                  <circle cx="41" cy="44" r="1.5" fill="#537fda"/><circle cx="48" cy="47" r="1.5" fill="#537fda"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>6. Tekstur (Nyata vs Semu)</h3>
+                <p>Nilai raba permukaan benda (halus vs kasar). <strong>Tekstur semu</strong> terlihat kasar di lukisan padahal kanvas tetap rata saat diraba.</p>
+                <span class="art-tag">Sifat permukaan 2D &amp; 3D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Dalam menggambar alam benda berupa kendi tanah liat di atas kertas gambar, unsur seni rupa manakah yang paling berperan agar kendi terlihat bulat berisi dan memiliki bayangan jatuh di meja?<br>
+            <strong>Pembahasan:</strong> Unsur <strong>Gelap-Terang (<em>Value</em>)</strong>. Perbedaan area yang terkena cahaya langsung (<em>highlight</em>), area transisi, dan bayangan inti menciptakan ilusi volume 3D pada bidang gambar 2D.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Prinsip-Prinsip Seni Rupa (Komposisi Desain)</h2>
+          <p>Prinsip seni rupa adalah kaidah menata seluruh unsur visual agar karya tampak selaras, komunikatif, dan memiliki daya tarik estetis.</p>
+
+          <div class="visual-grid">
+            <!-- 1. Keseimbangan -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <line x1="32" y1="10" x2="32" y2="54" stroke-dasharray="3 2"/>
+                  <rect x="13" y="22" width="12" height="20" rx="2" fill="#537fda" fill-opacity="0.25"/>
+                  <rect x="39" y="22" width="12" height="20" rx="2" fill="#537fda" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Keseimbangan (Balance)</h3>
+                <p>Penataan bobot visual agar karya stabil. Terbagi menjadi <strong>simetris</strong> (kiri-kanan identik) dan <strong>asimetris</strong> (bentuk beda tetapi bobot visual seimbang).</p>
+              </div>
+            </div>
+
+            <!-- 2. Penekanan / Dominasi -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="16" cy="20" r="5" fill="#94a3b8"/>
+                  <circle cx="48" cy="18" r="5" fill="#94a3b8"/>
+                  <circle cx="18" cy="46" r="5" fill="#94a3b8"/>
+                  <circle cx="48" cy="46" r="5" fill="#94a3b8"/>
+                  <circle cx="32" cy="32" r="12" fill="#d97706"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Penekanan / Dominasi (Emphasis)</h3>
+                <p>Menjadikan satu objek atau judul utama paling menonjol sebagai pusat perhatian (<em>focal point</em>) lewat ukuran lebih besar atau warna kontras.</p>
+              </div>
+            </div>
+
+            <!-- 3. Irama -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <rect x="10" y="34" width="8" height="16" rx="2" fill="#537fda" fill-opacity="0.2"/>
+                  <rect x="22" y="26" width="8" height="24" rx="2" fill="#537fda" fill-opacity="0.35"/>
+                  <rect x="34" y="18" width="8" height="32" rx="2" fill="#537fda" fill-opacity="0.5"/>
+                  <rect x="46" y="10" width="8" height="40" rx="2" fill="#537fda" fill-opacity="0.7"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Irama (Rhythm)</h3>
+                <p>Pengulangan unsur (garis, bentuk, motif batik, warna) secara teratur maupun progresif untuk mengarahkan alur pandangan mata.</p>
+              </div>
+            </div>
+
+            <!-- 4. Proporsi -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <circle cx="24" cy="18" r="5" fill="#537fda" fill-opacity="0.25"/>
+                  <rect x="18" y="25" width="12" height="26" rx="3" fill="#537fda" fill-opacity="0.25"/>
+                  <circle cx="44" cy="34" r="3" fill="#d97706" stroke="#d97706"/>
+                  <rect x="40" y="39" width="8" height="12" rx="2" fill="#d97706" fill-opacity="0.25" stroke="#d97706"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Proporsi (Proportion)</h3>
+                <p>Perbandingan ukuran yang wajar dan serasi antarbagian dalam satu objek (misal ukuran kepala terhadap tubuh) maupun antarobjek dalam ruang.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <strong>5. Kesatuan (Unity)</strong>
+              Keterpaduan seluruh unsur rupa sehingga karya terlihat utuh, saling mendukung, dan tidak terkesan terpisah-pisah.
+            </div>
+            <div class="principle-item">
+              <strong>6. Kontras (Contrast)</strong>
+              Perbedaan elemen yang mencolok (gelap vs terang, besar vs kecil, warna komplementer) untuk menghidupkan komposisi dan mencegah kesan monoton.
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4:</strong> Pada sebuah poster lomba seni, panitia membuat tulisan judul acara dengan ukuran huruf paling besar dan warna kuning cerah di atas latar biru dongker agar langsung terbaca dari jauh. Prinsip seni rupa apa yang diterapkan pada desain judul tersebut?<br>
+            <strong>Pembahasan:</strong> Prinsip <strong>Penekanan / Dominasi (<em>Emphasis</em>)</strong> yang didukung oleh <strong>Kontras</strong> warna antara kuning cerah dan biru gelap sehingga judul menjadi pusat perhatian utama (<em>focal point</em>).
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="../index.html" class="btn-nav"><i data-lucide="layout-grid"></i> Daftar Mata Pelajaran</a>
+          <a href="senpa-bab2.html" class="btn-nav primary">Bab Selanjutnya: Praktik Karya 2D &amp; 3D <i data-lucide="arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

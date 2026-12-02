@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3: Apresiasi, Kritik Seni &amp; Pameran Karya 2D &amp; 3D — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button { font-family: "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 22px 0 10px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 13.5px;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .art-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .art-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .art-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Visual Ilustrasi SVG */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .visual-thumb {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .visual-thumb svg {
+      width: 62px;
+      height: 62px;
+    }
+    .visual-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .visual-info p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .visual-info .art-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Diagram Ruang Pameran */
+    .gallery-diagram {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .gallery-diagram svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .visual-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Seni Rupa • Kelas 10 • Bab 03</p>
+      <h1>Apresiasi, Kritik Seni &amp; Pameran Karya (2D &amp; 3D)</h1>
+      <p class="desc">Rangkuman tingkatan apresiasi seni, 4 tahapan kritik karya seni rupa (Edmund Burke Feldman), prinsip penataan ruang pameran karya 2D dan 3D, serta kepanitiaan pameran sekolah.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab (Sticky Sidebar) -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Apresiasi &amp; Pendekatan Seni</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>4 Tahapan Kritik Karya Seni</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Tata Ruang Pameran 2D &amp; 3D</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Perencanaan &amp; Panitia Pameran</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Apresiasi Seni Rupa &amp; Tingkatannya</h2>
+          <p><strong>Apresiasi seni rupa</strong> adalah aktivitas mengamati, memahami, menghayati, dan menghargai nilai keindahan maupun pesan moral yang terkandung dalam suatu karya seni rupa (2D maupun 3D).</p>
+
+          <div class="formula-box">
+            <strong class="box-label">3 Tingkatan Apresiasi Seni</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>1. Apresiasi Empatik:</strong><br>
+                Penilaian awal yang hanya sebatas tangkapan indrawi (melihat dengan mata dan merasakan suka/tidak suka secara spontan).<br><br>
+                <strong>2. Apresiasi Estetis:</strong><br>
+                Pengamatan yang lebih mendalam dengan menilai bagaimana unsur-unsur rupa (garis, warna, komposisi, teknik) disusun dalam karya tersebut.
+              </div>
+              <div>
+                <strong>3. Apresiasi Kritis:</strong><br>
+                Tingkatan tertinggi; melibatkan analisis ilmiah, perbandingan konteks sejarah/budaya, interpretasi makna simbolis, hingga penarikan kesimpulan nilai karya secara objektif.<br><br>
+                <strong>3 Komponen Sikap Apresiator:</strong><br>
+                • <strong>Persepsi</strong> (mengamati) &rarr; <strong>Pemahaman</strong> (menganalisis) &rarr; <strong>Penghargaan</strong> (menghormati karya).
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 1:</strong> Saat mengunjungi pameran patung, Raka tidak hanya mengagumi bentuk patungnya, tetapi juga menganalisis keseimbangan proporsi anatomi, kehalusan teknik pahat kayu, serta makna filosofis di balik pose patung tersebut. Tingkatan apresiasi apakah yang dilakukan Raka?<br>
+            <strong>Pembahasan:</strong> <strong>Apresiasi Kritis</strong>, karena Raka melakukan pengamatan mendalam disertai analisis teknis dan penafsiran makna karya secara menyeluruh.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>4 Tahapan Kritik Karya Seni Rupa (Feldman)</h2>
+          <p>Dalam kritik seni rupa (baik kritik jurnalistik, pedagogik di sekolah, keilmuan, maupun populer), penilaian karya dilakukan secara berurutan melalui empat tahapan menurut <strong>Edmund Burke Feldman</strong>:</p>
+
+          <div class="visual-grid">
+            <!-- 1. Deskripsi -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="28" cy="28" r="14" fill="#537fda" fill-opacity="0.14"/>
+                  <line x1="38" y1="38" x2="52" y2="52" stroke-width="3.2"/>
+                  <line x1="22" y1="25" x2="34" y2="25"/>
+                  <line x1="22" y1="31" x2="30" y2="31"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Deskripsi (Description)</h3>
+                <p>Mencatat segala sesuatu yang tampak secara kasatmata tanpa menafsirkan makna: judul, ukuran, media, warna dominan, serta objek apa saja yang terlihat.</p>
+                <span class="art-tag">Fakta visual objektif</span>
+              </div>
+            </div>
+
+            <!-- 2. Analisis Formal -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <rect x="12" y="14" width="40" height="36" rx="4"/>
+                  <line x1="25" y1="14" x2="25" y2="50" stroke-dasharray="3 2"/>
+                  <line x1="39" y1="14" x2="39" y2="50" stroke-dasharray="3 2"/>
+                  <line x1="12" y1="26" x2="52" y2="26" stroke-dasharray="3 2"/>
+                  <line x1="12" y1="38" x2="52" y2="38" stroke-dasharray="3 2"/>
+                  <circle cx="39" cy="26" r="4" fill="#d97706" stroke="none"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Analisis Formal (Formal Analysis)</h3>
+                <p>Menelaah cara seniman mengolah unsur rupa dan prinsip komposisi: keseimbangan tata letak, kontras warna, irama garis, serta penguasaan teknik.</p>
+                <span class="art-tag">Kualitas teknis &amp; komposisi</span>
+              </div>
+            </div>
+
+            <!-- 3. Interpretasi -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M24 38 C18 34, 18 22, 26 18 C32 15, 42 18, 44 26 C46 33, 41 37, 38 38 L37 44 H27 Z" fill="#fef08a"/>
+                  <line x1="27" y1="48" x2="37" y2="48"/>
+                  <line x1="29" y1="52" x2="35" y2="52"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Interpretasi (Interpretation)</h3>
+                <p>Menafsirkan pesan, suasana emosional, gagasan, dan simbol-simbol yang ingin disampaikan perupa melalui karyanya.</p>
+                <span class="art-tag">Makna &amp; pesan di balik karya</span>
+              </div>
+            </div>
+
+            <!-- 4. Evaluasi / Penilaian -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linejoin="round">
+                  <polygon points="32,12 38,24 51,26 41,35 44,48 32,42 20,48 23,35 13,26 26,24" fill="#537fda" fill-opacity="0.22"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Evaluasi / Penilaian (Judgment)</h3>
+                <p>Menetapkan tingkat keberhasilan karya secara menyeluruh dibandingkan karya sejenis berdasarkan keaslian ide, teknik, dan kekuatan pesan.</p>
+                <span class="art-tag">Kesimpulan mutu karya</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 2:</strong> Dalam ulasan sebuah lukisan, kritikus menuliskan: <em>"Lukisan cat minyak di atas kanvas berukuran 100 × 120 cm ini menggambarkan sosok nelayan tua duduk di atas perahu kayu dengan latar langit senja berwarna jingga kemerahan."</em> Kutipan ulasan tersebut termasuk tahapan kritik seni bagian mana?<br>
+            <strong>Pembahasan:</strong> Tahap <strong>Deskripsi (<em>Description</em>)</strong>, karena hanya memaparkan data fisik dan objek visual yang tampak nyata pada lukisan tanpa penafsiran maupun penilaian.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Tata Ruang Pameran Karya Seni Rupa (2D vs 3D)</h2>
+          <p><strong>Pameran seni rupa</strong> adalah kegiatan penyajian karya seni rupa agar dapat diapresiasi oleh masyarakat luas. Penataan ruang (<em>display</em>) harus menyesuaikan dimensi karya agar nyaman diamati pengunjung.</p>
+
+          <!-- Diagram Penataan Ruang Pameran 2D & 3D -->
+          <div class="gallery-diagram">
+            <svg viewBox="0 0 640 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi penataan karya 2 dimensi pada dinding atau sketsel dan karya 3 dimensi pada meja pedestal">
+              <!-- Lantai Galeri -->
+              <line x1="20" y1="186" x2="620" y2="186" stroke="#94a3b8" stroke-width="2"/>
+
+              <!-- Bagian Kiri: Display 2D (Dinding / Sketsel) -->
+              <rect x="44" y="34" width="230" height="152" rx="4" fill="#ffffff" stroke="#537fda" stroke-width="2"/>
+              <text x="159" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#537fda" text-anchor="middle">DISPLAY KARYA 2D (DINDING / SKETSEL)</text>
+              <!-- Lampu Sorot 2D -->
+              <polygon points="159,36 120,76 198,76" fill="#fef08a" fill-opacity="0.5"/>
+              <rect x="151" y="34" width="16" height="6" rx="2" fill="#d97706"/>
+              <!-- Bingkai Lukisan Sejajar Mata -->
+              <rect x="109" y="72" width="100" height="68" rx="3" fill="#e8f0ff" stroke="#537fda" stroke-width="2.4"/>
+              <circle cx="136" cy="96" r="8" fill="#f59e0b"/>
+              <path d="M115 134 L148 104 L172 124 L188 110 L203 134 Z" fill="#537fda" fill-opacity="0.45"/>
+              <!-- Garis Eye-Level -->
+              <line x1="54" y1="106" x2="264" y2="106" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="159" y="160" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">Dipasang sejajar pandangan mata (eye-level)</text>
+              <text x="159" y="175" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Dilengkapi label karya di sisi bawah</text>
+
+              <!-- Bagian Kanan: Display 3D (Pedestal di Tengah Ruang) -->
+              <text x="465" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#537fda" text-anchor="middle">DISPLAY KARYA 3D (MEJA PEDESTAL)</text>
+              <!-- Lampu Sorot 3D -->
+              <polygon points="465,36 425,84 505,84" fill="#fef08a" fill-opacity="0.5"/>
+              <rect x="457" y="34" width="16" height="6" rx="2" fill="#d97706"/>
+              <!-- Karya Patung / Keramik -->
+              <ellipse cx="465" cy="70" rx="10" ry="3.5" fill="#bae6fd" stroke="#537fda" stroke-width="2"/>
+              <path d="M455 70 C455 76, 446 82, 446 95 C446 107, 452 116, 465 116 C478 116, 484 107, 484 95 C484 82, 475 76, 475 70 Z" fill="#537fda" fill-opacity="0.28" stroke="#537fda" stroke-width="2"/>
+              <!-- Pedestal / Box Tatakan -->
+              <rect x="430" y="116" width="70" height="70" rx="3" fill="#ffffff" stroke="#537fda" stroke-width="2"/>
+              <!-- Panah Sirkulasi Keliling -->
+              <path d="M385 152 C370 166, 560 166, 545 152" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="465" y="180" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">Diletakkan di ruang terbuka agar bisa dikitari 360°</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table class="art-table">
+              <thead>
+                <tr>
+                  <th>Aspek Penataan</th>
+                  <th>Karya 2 Dimensi (Lukisan, Poster, Grafis)</th>
+                  <th>Karya 3 Dimensi (Patung, Keramik, Maket)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Media Pemajangan</strong></td>
+                  <td>Digantung pada dinding galeri atau papan penyekat portabel (<strong>sketsel</strong>).</td>
+                  <td>Diletakkan di atas meja tatakan (<strong>pedestal / box</strong>) atau panggung rendah.</td>
+                </tr>
+                <tr>
+                  <td><strong>Posisi &amp; Sirkulasi</strong></td>
+                  <td>Tinggi pusat karya sejajar <strong>pandangan mata (<em>eye-level</em>)</strong> dengan jarak antarbingkai cukup lega.</td>
+                  <td>Ditempatkan di tengah ruang atau area dengan jarak keliling cukup agar pengunjung dapat <strong>mengitari dari segala sisi</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Perlengkapan Wajib</strong></td>
+                  <td colspan="2"><strong>Lampu sorot (<em>spotlight</em>)</strong> untuk memperjelas tekstur/volume serta <strong>label identitas karya</strong> (judul karya, nama perupa, media/teknik, ukuran, dan tahun pembuatan).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 3:</strong> Panitia pameran seni rupa sekolah akan memajang patung keramik tinggi 50 cm dan lukisan kanvas ukuran 80 × 100 cm. Bagaimana cara penataan yang tepat agar kedua karya tersebut dapat dinikmati secara optimal oleh pengunjung?<br>
+            <strong>Pembahasan:</strong> <strong>Lukisan kanvas (2D)</strong> digantung pada dinding atau <strong>sketsel</strong> sejajar tinggi pandangan mata (<em>eye-level</em>), sedangkan <strong>patung keramik (3D)</strong> diletakkan di atas meja <strong>pedestal</strong> di area terbuka sehingga pengunjung dapat mengitarinya dari berbagai sudut pandang.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Jenis Pameran, Manfaat &amp; Struktur Kepanitiaan</h2>
+          <p>Penyelenggaraan pameran di sekolah melatih kerja sama tim, manajemen acara, sekaligus menjadi sarana evaluasi hasil belajar siswa.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">Penggolongan Jenis Pameran</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>1. Berdasarkan Jumlah Peserta:</strong><br>
+                • <strong>Pameran Tunggal:</strong> Hanya menampilkan karya dari satu orang seniman.<br>
+                • <strong>Pameran Kelompok:</strong> Menampilkan karya dari beberapa seniman/siswa secara bersama-sama (contoh: pameran kelas/sekolah).
+              </div>
+              <div>
+                <strong>2. Berdasarkan Sifat &amp; Ragam Karya:</strong><br>
+                • <strong>Pameran Homogen:</strong> Hanya memamerkan satu jenis karya (misal khusus pameran lukisan saja).<br>
+                • <strong>Pameran Heterogen:</strong> Memamerkan beragam jenis karya 2D dan 3D sekaligus (lukisan, patung, kriya, desain grafis).
+              </div>
+            </div>
+          </div>
+
+          <h3>Tugas Utama Kepanitiaan Pameran Sekolah</h3>
+          <div class="table-wrap">
+            <table class="art-table">
+              <thead>
+                <tr>
+                  <th>Jabatan / Seksi Panitia</th>
+                  <th>Tugas &amp; Tanggung Jawab Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ketua Panitia</strong></td>
+                  <td>Memimpin seluruh jalannya persiapan hingga pelaksanaan pameran serta mengoordinasikan antar-seksi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sekretaris</strong></td>
+                  <td>Mengurus administrasi, surat izin peminjaman ruangan/alat, proposal kegiatan, serta pembuatan katalog dan label karya.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bendahara</strong></td>
+                  <td>Menyusun rencana anggaran biaya (RAB), mencatat pemasukan dan pengeluaran dana, serta membuat laporan keuangan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Seksi Kurasi / Pengumpulan Karya</strong></td>
+                  <td>Menyeleksi karya yang layak pamer, mengelompokkan karya berdasarkan tema/dimensi (2D &amp; 3D), serta menyusun narasi kuratorial.</td>
+                </tr>
+                <tr>
+                  <td><strong>Seksi Dekorasi &amp; Penataan Ruang</strong></td>
+                  <td>Mengatur tata letak sketsel, meja pedestal, pencahayaan (<em>lighting</em>), alur masuk-keluar pengunjung, dan estetika ruangan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Seksi Publikasi &amp; Dokumentasi</strong></td>
+                  <td>Membuat poster/undangan pameran, mempromosikan acara, serta mendokumentasikan kegiatan dalam bentuk foto dan video.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Contoh Soal 4:</strong> OSIS SMA mengadakan pameran akhir semester yang menampilkan karya seluruh siswa kelas X berupa lukisan cat air, poster digital, patung tanah liat, dan kerajinan anyaman bambu dalam satu aula. Berdasarkan jumlah peserta dan ragam karyanya, pameran tersebut termasuk jenis pameran apa?<br>
+            <strong>Pembahasan:</strong> Termasuk <strong>Pameran Kelompok</strong> (karena diikuti banyak siswa secara bersama-sama) dan <strong>Pameran Heterogen</strong> (karena memamerkan berbagai jenis karya 2D dan 3D sekaligus).
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="senpa-bab2.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sebelumnya: Media, Teknik &amp; Alur Berkarya</a>
+          <a href="ASASSENPA.html" class="btn-nav primary"><i data-lucide="layout-grid"></i> Pembahasan kisi kisi seni rupa</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Belajar sedikit demi sedikit, setiap hari.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
