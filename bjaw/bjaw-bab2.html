@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 2: Teks Pawarta — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button { font-family: "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 22px 0 10px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep, Tuladha & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 13.5px;
+    }
+    .tuladha-box {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .tuladha-box .t-head {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    .tuladha-box blockquote {
+      margin: 0;
+      color: var(--text);
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .jawa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .jawa-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .jawa-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .jawa-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Visual Ilustrasi SVG */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .visual-thumb {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .visual-thumb svg {
+      width: 62px;
+      height: 62px;
+    }
+    .visual-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .visual-info p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .visual-info .jawa-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Diagram SVG Besar */
+    .diagram-box {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .visual-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Basa Jawa • Kelas 10 (Fase E) • Bab 02</p>
+      <h1>Teks Pawarta (Berita Basa Jawa)</h1>
+      <p class="desc">Ringkesan pangerten pawarta, ciri-ciri, wujud lan sipat-sipate pawarta, unsur 5W+1H, struktur teks pawarta, etika jurnalistik, sarta teknik nulis lan maca pawarta kanthi trep.</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab (Sticky Sidebar) -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Pangerten, Ciri &amp; Wujud Pawarta</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Unsur Pawarta (5W + 1H)</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Struktur &amp; Etika Nulis Pawarta</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Teknik Nulis &amp; Maca Pawarta</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Pangerten, Ciri-ciri, Wujud &amp; Sipat Pawarta</h2>
+          <p><strong>Pawarta</strong> yaiku kabar utawa informasi ngenani sawijining prastawa kang nyata (kasunyatan) lan disebarake marang masyarakat lumantar maneka warna media. Pawarta kudu adhedhasar <strong>kasunyatan (fakta)</strong>, dudu panemu utawa rekaan.</p>
+
+          <div class="visual-grid">
+            <!-- Pawarta Tulis -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="12" y="12" width="40" height="40" rx="4" fill="#537fda" fill-opacity="0.14"/>
+                  <line x1="18" y1="20" x2="46" y2="20" stroke-width="3"/>
+                  <rect x="18" y="26" width="14" height="14" rx="2" fill="#537fda" fill-opacity="0.28"/>
+                  <line x1="36" y1="28" x2="46" y2="28"/>
+                  <line x1="36" y1="34" x2="46" y2="34"/>
+                  <line x1="36" y1="40" x2="44" y2="40"/>
+                  <line x1="18" y1="46" x2="46" y2="46"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Pawarta Tulis (Cetak &amp; Digital)</h3>
+                <p>Pawarta kang disebarake wujud tulisan lan gambar supaya bisa diwaca dening masyarakat.</p>
+                <span class="jawa-tag">Media: Koran, majalah, buletin, portal berita</span>
+              </div>
+            </div>
+
+            <!-- Pawarta Lisan -->
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="25" y="12" width="14" height="24" rx="7" fill="#537fda" fill-opacity="0.22"/>
+                  <path d="M18 28 C18 37, 46 37, 46 28"/>
+                  <line x1="32" y1="36" x2="32" y2="48"/>
+                  <line x1="22" y1="48" x2="42" y2="48"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Pawarta Lisan (Audio &amp; Audiovisual)</h3>
+                <p>Pawarta kang diwacakake utawa disiarake lumantar swara lan gambar obah.</p>
+                <span class="jawa-tag">Media: Radio, televisi, podcast</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <strong class="box-label">5 Ciri Utama &amp; Sipat-Sipate Pawarta</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>Ciri-ciri Pawarta:</strong><br>
+                • <strong>1. Aktual:</strong> Isine ngenani kedadeyan kang isih anyar.<br>
+                • <strong>2. Faktual:</strong> Kabeh informasi adhedhasar kasunyatan.<br>
+                • <strong>3. Objektif:</strong> Ora memihak salah siji pihak.<br>
+                • <strong>4. Cekak lan Cetha:</strong> Ukara ringkes nanging gampang dimangerteni.<br>
+                • <strong>5. Narik Kawigaten:</strong> Migunani lan narik minat pamaos.
+              </div>
+              <div>
+                <strong>Sipat-sipate Pawarta (Nilai Berita):</strong><br>
+                • <strong>Aktual &amp; Wigati:</strong> Prastawa anyar lan migunani tumrap masyarakat.<br>
+                • <strong>Cedhak (Proximity):</strong> Dumadi ing lingkungan cedhak.<br>
+                • <strong>Nduweni Pangaribawa &amp; Ana Akibate:</strong> Nduweni dampak tumrap wong akeh.<br>
+                • <strong>Konflik, Emosi &amp; Humor:</strong> Ana pasulayan/masalah, nuwuhake rasa trenyuh/kagum, utawa nggawa rasa seneng.
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 1:</strong> Pawarta kang apik kudu ngandhut sipat <em>aktual</em> lan <em>faktual</em>. Apa tegese rong tembung kasebut?<br>
+            <strong>Pembahasan:</strong> <strong>Aktual</strong> tegese prastawa kang dikabarake isih anyar (lagi wae kedadeyan), dene <strong>Faktual</strong> tegese kabeh katrangan adhedhasar kasunyatan (fakta) kang nyata lan bisa dibuktekake.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Unsur-Unsur Pawarta (5W + 1H)</h2>
+          <p>Supaya pawarta dadi jangkep lan bisa dimangerteni kanthi gamblang dening pamaos, isine kudu ngemot enem unsur pokok kang kasingkat <strong>5W + 1H</strong> (ing basa Jawa asring diarani <em>ASPaDiKaBa</em>: Apa, Sapa, Papan, Dhek kapan, Kenangapa, Kepiye).</p>
+
+          <!-- Diagram Peta Konsep 5W+1H -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 650 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Peta konsep unsur pawarta 5W + 1H dengan contoh Lomba Macapat">
+              <!-- Pusat -->
+              <rect x="235" y="76" width="180" height="68" rx="14" fill="#537fda"/>
+              <text x="325" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">UNSUR PAWARTA</text>
+              <text x="325" y="124" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#e8f0ff" text-anchor="middle">5W + 1H</text>
+
+              <!-- Garis Penghubung -->
+              <line x1="235" y1="90" x2="185" y2="42" stroke="#537fda" stroke-width="2"/>
+              <line x1="235" y1="110" x2="185" y2="110" stroke="#537fda" stroke-width="2"/>
+              <line x1="235" y1="130" x2="185" y2="178" stroke="#537fda" stroke-width="2"/>
+              <line x1="415" y1="90" x2="465" y2="42" stroke="#537fda" stroke-width="2"/>
+              <line x1="415" y1="110" x2="465" y2="110" stroke="#537fda" stroke-width="2"/>
+              <line x1="415" y1="130" x2="465" y2="178" stroke="#537fda" stroke-width="2"/>
+
+              <!-- Kiri Atas: WHAT -->
+              <rect x="14" y="14" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="100" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">WHAT (Apa)</text>
+              <text x="100" y="51" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Lomba Macapat</text>
+
+              <!-- Kiri Tengah: WHO -->
+              <rect x="14" y="83" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="100" y="103" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">WHO (Sapa)</text>
+              <text x="100" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Siswa SMA N 1 Sragen</text>
+
+              <!-- Kiri Bawah: WHERE -->
+              <rect x="14" y="152" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="100" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">WHERE (Ing endi)</text>
+              <text x="100" y="189" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Aula sekolah</text>
+
+              <!-- Kanan Atas: WHEN -->
+              <rect x="464" y="14" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="550" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">WHEN (Kapan)</text>
+              <text x="550" y="51" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Rebo, 15 Juli 2026</text>
+
+              <!-- Kanan Tengah: WHY -->
+              <rect x="464" y="83" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="550" y="103" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">WHY (Yagene)</text>
+              <text x="550" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Nguri-uri kabudayan Jawa</text>
+
+              <!-- Kanan Bawah: HOW -->
+              <rect x="464" y="152" width="172" height="54" rx="10" fill="#ffffff" stroke="#537fda" stroke-width="1.6"/>
+              <text x="550" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">HOW (Kepiye)</text>
+              <text x="550" y="189" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Lumaku lancar &amp; meriah</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table class="jawa-table">
+              <thead>
+                <tr>
+                  <th>Unsur</th>
+                  <th>Pitakon ing Basa Jawa</th>
+                  <th>Katrangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>What</strong></td>
+                  <td><em>Apa kang kedadeyan?</em></td>
+                  <td>Prastawa utawa acara utama kang diwartakake.</td>
+                </tr>
+                <tr>
+                  <td><strong>Who</strong></td>
+                  <td><em>Sapa kang melu utawa dadi pelaku?</em></td>
+                  <td>Paraga, korban, panitia, utawa lembaga kang kagayut.</td>
+                </tr>
+                <tr>
+                  <td><strong>Where</strong></td>
+                  <td><em>Ana ing endi kedadeyan iku?</em></td>
+                  <td>Papan utawa lokasi dumadine prastawa.</td>
+                </tr>
+                <tr>
+                  <td><strong>When</strong></td>
+                  <td><em>Kapan kedadeyan iku dumadi?</em></td>
+                  <td>Wektu kedadeyan (dina, tanggal, jam, utawa wulan).</td>
+                </tr>
+                <tr>
+                  <td><strong>Why</strong></td>
+                  <td><em>Yagene kedadeyan iku bisa dumadi?</em></td>
+                  <td>Sebab, latar belakang, utawa ancas anane prastawa.</td>
+                </tr>
+                <tr>
+                  <td><strong>How</strong></td>
+                  <td><em>Kepiye proses kedadeyan iku?</em></td>
+                  <td>Urutan lumakune prastawa utawa swasana kedadeyan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tuladha-box">
+            <span class="t-head">Tuladha Teks Pawarta Cekak</span>
+            <blockquote>
+              <strong>Festival Budaya Jawa</strong><br>
+              SMA Negeri 1 Sragen nganakake Festival Budaya Jawa ing aula sekolah. Kegiatan iki dianakake kanggo nglestarekake kabudayan Jawa kanthi lomba macapat, sesorah, geguritan, lan pameran aksara Jawa.
+            </blockquote>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 2:</strong> Adhedhasar tuladha pawarta <em>"Festival Budaya Jawa"</em> ing ndhuwur, jlentrehna unsur <strong>Who</strong>, <strong>Where</strong>, lan <strong>Why</strong>!<br>
+            <strong>Pembahasan:</strong><br>
+            • <strong>Who (Sapa):</strong> Siswa lan warga SMA Negeri 1 Sragen.<br>
+            • <strong>Where (Ing endi):</strong> Ing aula SMA Negeri 1 Sragen.<br>
+            • <strong>Why (Yagene):</strong> Kanggo nglestarekake kabudayan Jawa.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Struktur Pawarta &amp; Etika Nulis Pawarta</h2>
+          <p>Pawarta disusun kanthi urutan struktur supaya informasi kang paling wigati langsung ditampa dening pamaos wiwit awal:</p>
+
+          <!-- Diagram Alur Struktur Pawarta -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 650 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Urutan struktur pawarta dari irah-irahan hingga sumber">
+              <defs>
+                <marker id="arrNews" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#537fda"/>
+                </marker>
+              </defs>
+
+              <rect x="8" y="20" width="112" height="76" rx="12" fill="#e8f0ff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="64" y="45" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">1. IRAH-IRAHAN</text>
+              <text x="64" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Sesirah / Judhul</text>
+              <text x="64" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">narik kawigaten</text>
+
+              <line x1="122" y1="58" x2="136" y2="58" stroke="#537fda" stroke-width="2" marker-end="url(#arrNews)"/>
+
+              <rect x="138" y="20" width="112" height="76" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="194" y="45" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">2. RINGKESAN</text>
+              <text x="194" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Lead / Teras</text>
+              <text x="194" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">pokok informasi</text>
+
+              <line x1="252" y1="58" x2="266" y2="58" stroke="#537fda" stroke-width="2" marker-end="url(#arrNews)"/>
+
+              <rect x="268" y="20" width="112" height="76" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="324" y="45" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">3. ISI PAWARTA</text>
+              <text x="324" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Uraian 5W + 1H</text>
+              <text x="324" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">luwih jangkep</text>
+
+              <line x1="382" y1="58" x2="396" y2="58" stroke="#537fda" stroke-width="2" marker-end="url(#arrNews)"/>
+
+              <rect x="398" y="20" width="112" height="76" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="454" y="45" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">4. GAMBAR</text>
+              <text x="454" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Foto / Video</text>
+              <text x="454" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">bukti pendukung</text>
+
+              <line x1="512" y1="58" x2="526" y2="58" stroke="#537fda" stroke-width="2" marker-end="url(#arrNews)"/>
+
+              <rect x="528" y="20" width="114" height="76" rx="12" fill="#ffffff" stroke="#537fda" stroke-width="1.8"/>
+              <text x="585" y="45" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#537fda" text-anchor="middle">5. SUMBER</text>
+              <text x="585" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Narasumber /</text>
+              <text x="585" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Lembaga resmi</text>
+            </svg>
+          </div>
+
+          <h3>4 Etika Jurnalistik Nulis Pawarta</h3>
+          <div class="formula-box">
+            <strong class="box-label">Prinsip Etika Pawarta</strong>
+            <div class="formula-grid">
+              <div>
+                • <strong>1. Objektif:</strong> Ora nambah utawa nyuda fakta miturut karepe dhewe.<br>
+                • <strong>2. Cover Both Sides (Adil):</strong> Kabeh pihak kang kagayut diwenehi kalodhangan menehi katrangan supaya imbang.
+              </div>
+              <div>
+                • <strong>3. Adhedhasar Fakta:</strong> Kabeh informasi bisa dipertanggungjawabake.<br>
+                • <strong>4. Ora Nggawe Fitnah:</strong> Aja ngrugekake utawa nyemari jeneng becik wong liya tanpa bukti.
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 3:</strong> Nalika ana pasulayan antarane rong pihak, wartawan wajib njaluk katrangan saka pihak siji lan sijine kanthi adil sadurunge pawarta diterbitake. Prinsip etika nulis pawarta kasebut diarani apa?<br>
+            <strong>Pembahasan:</strong> <strong><em>Cover Both Sides</em></strong>, yaiku menehi kalodhangan marang kabeh pihak kang kagayut kanggo menehi katrangan supaya pawarta ora berat sebelah.
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Teknik Nulis, Basa, lan Maca Pawarta (4W)</h2>
+          <p>Nalika nulis pawarta basa Jawa, kudu migunakake <strong>basa kang baku, cetha, lugas, komunikatif, lan trep karo unggah-ungguh basa Jawa</strong>, sarta ngindhari tembung kang rancu utawa emosional.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">6 Urutan Teknik Nulis Pawarta</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>1.</strong> Nglumpukake fakta lan data ing lapangan.<br>
+                <strong>2.</strong> Nindakake wawancara marang narasumber yen dibutuhake.<br>
+                <strong>3.</strong> Nyusun unsur $5W + 1H$ kanthi runtut.
+              </div>
+              <div>
+                <strong>4.</strong> Nemtokake sesirah (judhul) kang cekak lan narik kawigaten.<br>
+                <strong>5.</strong> Milih tembung kang trep lan gampang dimangerteni.<br>
+                <strong>6.</strong> Mriksa maneh (nyunting) sadurunge diterbitake.
+              </div>
+            </div>
+          </div>
+
+          <h3>4 Babagan Wigati Nalika Maca Pawarta (4W)</h3>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="24" cy="32" r="12" fill="#537fda" fill-opacity="0.18"/>
+                  <path d="M40 24 C44 28, 44 36, 40 40" stroke="#d97706"/>
+                  <path d="M46 19 C52 26, 52 38, 46 45" stroke="#d97706"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Wicara (Lafal)</h3>
+                <p>Pocapan aksara vokal (<em>a, i, u, e, o</em>) lan konsonan (<em>t/th, d/dh</em>) kudu cetha lan bener supaya ora salah teges.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.4" stroke-linecap="round">
+                  <polyline points="10,36 20,22 30,42 40,18 50,34 56,28"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Wirama (Intonasi &amp; Jeda)</h3>
+                <p>Swara munggah-mudhun miturut tandha wacan lan isi kalimat, sarta mandheg (<em>panyigeg/jeda</em>) ing panggonan kang trep.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="32" cy="18" r="6" fill="#537fda" fill-opacity="0.22"/>
+                  <path d="M20 48 C20 35, 44 35, 44 48"/>
+                  <line x1="14" y1="32" x2="22" y2="36"/>
+                  <line x1="50" y1="32" x2="42" y2="36"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Wiraga (Solah Bawa &amp; Kontak Mripat)</h3>
+                <p>Sikap awak tegap, sopan, percaya dhiri, lan njaga kontak mripat karo pamirsa (ora mung ndeleng naskah terus).</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="32" cy="32" r="19" fill="#537fda" fill-opacity="0.14"/>
+                  <circle cx="26" cy="27" r="2" fill="#537fda"/>
+                  <circle cx="38" cy="27" r="2" fill="#537fda"/>
+                  <path d="M25 38 Q32 43, 39 38"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Wirasa (Ekspresi)</h3>
+                <p>Mimik rai lan penghayatan swara dicocogake karo swasana pawarta (serius yen berita musibah, sumringah yen berita prestasi).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 4:</strong> Nalika maca pawarta babagan bencana banjir ing televisi, panyiar kudu ngatur mimik rai lan nada swara supaya ora katon ngguyu utawa bungah. Babagan kasebut kalebu unsur maca pawarta sing diarani apa?<br>
+            <strong>Pembahasan:</strong> <strong>Wirasa</strong>, yaiku keselarasan ekspresi lan penghayatan pamaca karo isi sarta swasana pawarta kang diwacakake.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="bjaw-bab1.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sadurunge: Jinising Teks Nonsastra</a>
+          <a href="bjaw-bab3.html" class="btn-nav primary">Bab Sabanjure: Geguritan <i data-lucide="arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Sinau sethithik mbaka sethithik, saben dina.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

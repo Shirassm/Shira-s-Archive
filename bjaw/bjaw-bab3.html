@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 3: Geguritan (Puisi Basa Jawa) — Shira's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8fd;
+      --surface: #fff;
+      --surface2: #edf4fd;
+      --text: #25334a;
+      --muted: #718099;
+      --line: #e3eaf4;
+      --blue: #537fda;
+      --blue2: #e8f0ff;
+      --shadow: 0 12px 36px rgba(48, 79, 129, .07);
+    }
+    body.dark {
+      --bg: #101827;
+      --surface: #192437;
+      --surface2: #202e45;
+      --text: #eef4ff;
+      --muted: #a7b5cb;
+      --line: #344159;
+      --blue: #8bb3ff;
+      --blue2: #263d65;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+    button { font-family: "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+    .wrap { max-width: 1190px; margin: auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+    .brand-mark svg { width: 21px; }
+    .icon-button {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button svg { width: 19px; }
+
+    /* Breadcrumb & Judul Bab */
+    .reader-top { padding: 34px 0 24px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .back-link svg { width: 17px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .reader-top h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .reader-top p.desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    /* Layout Dua Kolom: Sidebar Sub-bab + Area Baca */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 80px;
+      align-items: start;
+    }
+
+    /* Sidebar Daftar Sub-bab */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 102px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background .2s, color .2s;
+    }
+    .toc-list a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .toc-list a.active {
+      background: var(--blue2);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .8;
+      margin-top: 2px;
+    }
+
+    /* Area Konten Catatan */
+    .content-area {
+      display: grid;
+      gap: 24px;
+    }
+    .sub-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 102px;
+    }
+    .sub-badge {
+      display: inline-block;
+      background: var(--blue2);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .sub-section h2 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin: 0 0 14px;
+    }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 22px 0 10px;
+    }
+    .sub-section p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    /* Kotak Konsep, Puisi & Contoh Soal */
+    .formula-box {
+      background: var(--surface2);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .formula-box strong.box-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 13.5px;
+    }
+    .poem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .poem-card {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+    }
+    .poem-card .p-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--blue);
+      background: var(--blue2);
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .poem-card pre {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .example-box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+    .example-box strong { color: var(--blue); }
+
+    /* Tabel Materi */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .jawa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .jawa-table th {
+      background: var(--surface2);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .jawa-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .jawa-table tr:last-child td { border-bottom: none; }
+
+    /* Kartu Visual Ilustrasi SVG */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .visual-thumb {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .visual-thumb svg {
+      width: 62px;
+      height: 62px;
+    }
+    .visual-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .visual-info p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .visual-info .jawa-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Diagram Piramida Unsur Batin */
+    .diagram-box {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Navigasi Bawah Antar Bab */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-nav.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-nav svg { width: 17px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc-card { position: static; }
+      .formula-grid, .visual-grid, .poem-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 18px; }
+      .sub-section { padding: 22px; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .btn-nav { justify-content: center; }
+      .footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Kembali ke Beranda Shira's Archive">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Shira's Archive</span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Aktifkan tema gelap" title="Tukar tema">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="reader-top">
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Kembali ke Daftar Mata Pelajaran</a>
+      <p class="eyebrow">Basa Jawa • Kelas 10 (Fase E) • Bab 03</p>
+      <h1>Geguritan (Puisi Basa Jawa)</h1>
+      <p class="desc">Ringkesan pangerten geguritan, tengeran geguritan gagrag lawas vs gagrag anyar, unsur fisik lan unsur batin, purwakanthi (swara, sastra, basa), trap-trapan nulis &amp; parafrase, sarta teknik maca (wirama, wirasa, wiraga).</p>
+    </div>
+
+    <div class="reader-layout">
+      <!-- Navigasi Lompat Sub-bab (Sticky Sidebar) -->
+      <aside class="toc-card" aria-label="Daftar sub-bab">
+        <p class="toc-title">Daftar Sub-bab</p>
+        <ul class="toc-list">
+          <li><a href="#sub-1" class="active"><span class="toc-num">01</span><span>Pangerten, Gagrag Lawas &amp; Anyar</span></a></li>
+          <li><a href="#sub-2"><span class="toc-num">02</span><span>Unsur Fisik &amp; Batin Geguritan</span></a></li>
+          <li><a href="#sub-3"><span class="toc-num">03</span><span>Jinising Purwakanthi</span></a></li>
+          <li><a href="#sub-4"><span class="toc-num">04</span><span>Nulis, Parafrase &amp; Maca Geguritan</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- Area Baca Utama -->
+      <div class="content-area">
+
+        <!-- Sub-bab 1 -->
+        <article id="sub-1" class="sub-section">
+          <span class="sub-badge">Sub-bab 01</span>
+          <h2>Pangerten Geguritan: Gagrag Lawas vs Gagrag Anyar</h2>
+          <p>Tembung <strong>geguritan</strong> asale saka linggane tembung <em>"gurit"</em> kang tegese tembang utawa kidung, dene <em>nggurit</em> tegese ngarang tembang/karangan iketan. Ing sastra Jawa modern, <strong>geguritan</strong> yaiku karya sastra wujud puisi kang ngandharake rasa, pamikir, pengalaman, utawa imajinasi pangripta lumantar tetembungan kang endah (basa rinengga) lan ora kaiket paugeran tembang macapat (<em>guru gatra, guru wilangan, guru lagu</em>).</p>
+
+          <div class="table-wrap">
+            <table class="jawa-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pambeda</th>
+                  <th>Geguritan Gagrag Lawas (Kuna)</th>
+                  <th>Geguritan Gagrag Anyar (Modheren)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wiwitane (Pembuka)</strong></td>
+                  <td>Tansah diwiwiti ukara <strong><em>"Sun gegurit..."</em></strong> lan ora nganggo irah-irahan (judhul).</td>
+                  <td>Kawiwitan nganggo <strong>irah-irahan (judhul)</strong> lan tanpa ukara <em>"Sun gegurit"</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cacahing Gatra (Larik)</strong></td>
+                  <td>Ora ajeg (saben pada sethithike 4 gatra).</td>
+                  <td>Ora ajeg (bebas miturut karepe pangripta).</td>
+                </tr>
+                <tr>
+                  <td><strong>Wanda &amp; Rima (Swara)</strong></td>
+                  <td>Cacahing wanda (suku kata) saben gatra padha, lan tibaning swara (rima) ing pungkasan larik <strong>runtut/ajeg</strong>.</td>
+                  <td>Cacahe wanda lan tibaning swara (sajak) <strong>bebas / ora ajeg</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Isi &amp; Basa</strong></td>
+                  <td>Ngemu piwulang moral/pitutur luhur.</td>
+                  <td>Pilihan tembung mentes (diksi), basane endah (basa rinengga), lan temane maneka warna.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="poem-grid">
+            <div class="poem-card">
+              <span class="p-tag">Tuladha Geguritan Gagrag Lawas</span>
+              <pre>Sun Gegurit
+Kahanan jaman saiki
+Sipat pemudha-pemudhi
+Srawunge saya ndadi
+Raket wewekane sepi
+Tan kadi duk jaman nguni
+Srawung sarwa ngati-ati</pre>
+            </div>
+            <div class="poem-card">
+              <span class="p-tag">Tuladha Geguritan Gagrag Anyar</span>
+              <pre><strong>Ki Hajar Dewantara</strong>
+(Bisri Nuryadi)
+
+Ing adheme hawa Walanda
+Sira panggah netepi setya
+Nyawiji ing ngilmu
+Ngugemi ing laku
+Nyerat ing saben-saben wektu</pre>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 1:</strong> Tengeran apa kang paling gampang dibedakake antarane geguritan gagrag lawas karo geguritan gagrag anyar nalika ndeleng perangan wiwitane?<br>
+            <strong>Pembahasan:</strong> Geguritan gagrag lawas diwiwiti tembung <strong><em>"Sun gegurit"</em></strong> tanpa judhul lan tibaning swara pungkasane runtut, dene geguritan gagrag anyar diwiwiti nganggo <strong>irah-irahan (judhul)</strong> lan ora kaiket aturan guru gatra, guru wilangan, utawa guru lagu.
+          </div>
+        </article>
+
+        <!-- Sub-bab 2 -->
+        <article id="sub-2" class="sub-section">
+          <span class="sub-badge">Sub-bab 02</span>
+          <h2>Unsur Fisik &amp; Unsur Batin Geguritan</h2>
+          <p>Struktur kang mbangun geguritan kaperang dadi loro, yaiku <strong>unsur fisik</strong> (kang katon ing wujud tetembungan lan tata letak) lan <strong>unsur batin</strong> (makna lan rasa kang sinandi ing njerone), dene <strong>unsur ekstrinsik</strong> nyakup nilai sosial, budaya, adat istiadat, politik, lan ekonomi.</p>
+
+          <h3>A. 5 Unsur Fisik Geguritan</h3>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M16 46 C22 20, 42 14, 50 14 C46 28, 38 42, 20 46 Z" fill="#537fda" fill-opacity="0.18"/>
+                  <line x1="14" y1="50" x2="32" y2="32"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Diksi (Pamilihing Tembung)</h3>
+                <p>Milih tembung kang trep, mentes, lan endah supaya geguritan nduweni daya tarik lan rasa kang jero.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2">
+                  <path d="M10 32 C18 20, 46 20, 54 32 C46 44, 18 44, 10 32 Z" fill="#537fda" fill-opacity="0.15"/>
+                  <circle cx="32" cy="32" r="7" fill="#537fda"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Citraan (Imaji)</h3>
+                <p>Gambaran tetembungan kang ndadekake pamaos kaya-kaya bisa ndeleng (paningal), ngrungokake (pangrungu), utawa ngrasakake dhewe.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round">
+                  <polygon points="32,12 37,25 51,25 40,34 44,48 32,39 20,48 24,34 13,25 27,25" fill="#fef08a"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Majas (Lelewaning Basa)</h3>
+                <p>Gaya basa kanggo nambah kaendahan lan makna kiasan, kayata personifikasi, metafora, hiperbola, lan perumpamaan.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="16" y1="18" x2="48" y2="18"/>
+                  <line x1="22" y1="27" x2="42" y2="27"/>
+                  <line x1="14" y1="36" x2="50" y2="36"/>
+                  <line x1="24" y1="45" x2="40" y2="45"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>4. Bunyi (Rima) &amp; 5. Tipografi</h3>
+                <p><strong>Bunyi:</strong> Pengulangan swara/purwakanthi. <strong>Tipografi:</strong> Wujud tata letak larik lan pada ing kaca kertas.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>B. 4 Unsur Batin Geguritan</h3>
+          <!-- Diagram Piramida Unsur Batin -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Piramida 4 unsur batin geguritan: Tema, Rasa, Nada, dan Amanat">
+              <!-- Tingkat 1: Tema -->
+              <polygon points="210,16 168,62 252,62" fill="#537fda"/>
+              <line x1="236" y1="44" x2="310" y2="44" stroke="#537fda" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="320" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#537fda">1. TEMA (Gagasan Pokok)</text>
+              <text x="320" y="57" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b">Ketuhanan, Katresnan, Alam, Pahlawan, Pendidikan</text>
+
+              <!-- Tingkat 2: Rasa -->
+              <polygon points="163,68 257,68 282,114 138,114" fill="#537fda" fill-opacity="0.78"/>
+              <line x1="270" y1="92" x2="310" y2="92" stroke="#537fda" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="320" y="90" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#537fda">2. RASA (Pangrasane Pangripta)</text>
+              <text x="320" y="105" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b">Bungah, Sedhih, Tresna, Prihatin, Kagum</text>
+
+              <!-- Tingkat 3: Nada -->
+              <polygon points="133,120 287,120 312,166 108,166" fill="#537fda" fill-opacity="0.56"/>
+              <line x1="300" y1="144" x2="310" y2="144" stroke="#537fda" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <text x="320" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#537fda">3. NADA (Sikap marang Pamaos)</text>
+              <text x="320" y="157" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b">Ngelingake, Ngajak, Muji, Nyindir, Nguwongake</text>
+
+              <!-- Tingkat 4: Amanat -->
+              <polygon points="103,172 317,172 342,216 78,216" fill="#537fda" fill-opacity="0.35"/>
+              <text x="352" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#537fda">4. AMANAT (Piwulang / Pesen)</text>
+              <text x="352" y="207" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b">Pesen moral kang arep disampekake marang pamaos</text>
+            </svg>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 2:</strong> Gatekna pethikan geguritan iki: <em>"Ibuku... / Sliramu lintang ing uripku / Saben dina tansah paring katresnan / Tanpa sambat lan tanpa pamrih."</em> Apa <strong>tema</strong>, <strong>rasa</strong>, lan <strong>amanat</strong> pethikan kasebut?<br>
+            <strong>Pembahasan:</strong> <strong>Tema:</strong> Katresnan marang ibu; <strong>Rasa:</strong> Tresna lan panuwun; <strong>Amanat:</strong> Anak kudu tansah ngajeni lan mbales kabecikane wong tuwa.
+          </div>
+        </article>
+
+        <!-- Sub-bab 3 -->
+        <article id="sub-3" class="sub-section">
+          <span class="sub-badge">Sub-bab 03</span>
+          <h2>Jinising Purwakanthi ing Geguritan</h2>
+          <p><strong>Purwakanthi</strong> yaiku runtutaning swara, sastra (konsonan), utawa basa (tembung) ing sajroning ukara utawa geguritan. Ancase supaya tetembungan kepenak dirungokake lan gampang ditampa dening pamaos.</p>
+
+          <div class="table-wrap">
+            <table class="jawa-table">
+              <thead>
+                <tr>
+                  <th>Jinising Purwakanthi</th>
+                  <th>Pangerten (Titikan)</th>
+                  <th>Tuladha Ukara</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Purwakanthi Guru Swara</strong></td>
+                  <td>Runtutaning <strong>swara (vokal)</strong> ing sajroning ukara.</td>
+                  <td>
+                    • <em>Aja dumeh bag<strong>us</strong>, terus kementh<strong>us</strong>.</em><br>
+                    • <em>Bung<strong>ah</strong>, sus<strong>ah</strong> iku lumr<strong>ah</strong>.</em><br>
+                    • <em>Gem<strong>i</strong>, setit<strong>i</strong> ngat<strong>i</strong>-at<strong>i</strong>.</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>2. Purwakanthi Guru Sastra</strong></td>
+                  <td>Runtutaning <strong>aksara (konsonan)</strong> ing sajroning ukara.</td>
+                  <td>
+                    • <em><strong>T</strong>a<strong>t</strong>a <strong>t</strong>i<strong>t</strong>i <strong>t</strong>a<strong>t</strong>as <strong>t</strong>i<strong>t</strong>is.</em><br>
+                    • <em>Mangan <strong>kr</strong>ambil ing <strong>kr</strong>eteg nganti <strong>kr</strong>eminen.</em><br>
+                    • <em><strong>K</strong>ala <strong>k</strong>ula <strong>k</strong>elas <strong>k</strong>alih <strong>k</strong>ula <strong>k</strong>eleleken <strong>k</strong>olang-<strong>k</strong>aling...</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>3. Purwakanthi Lumaksita (Guru Basa)</strong></td>
+                  <td><strong>Tembung pungkasan</strong> ing gatra/ukara ngarep dibaleni ing wiwitan tembung candhake.</td>
+                  <td>
+                    • <em>Kula sekolah ing <strong>SMA 1</strong>, <strong>SMA 1</strong> sing dak<strong>tresnani</strong>, <strong>tresnaku</strong> marang <strong>sliramu</strong>, <strong>sliramu</strong> nyengsemake <strong>atiku</strong>...</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 3:</strong> Ukara <em>"Tata titi tatas titis"</em> lan <em>"Sluman slumun slamet"</em> kalebu tuladhane purwakanthi jinis apa? Jlentrehna alesane!<br>
+            <strong>Pembahasan:</strong> Kalebu <strong>Purwakanthi Guru Sastra</strong>, amarga ngulang aksara konsonan kang padha ing saben tembunge (konsonan <em>t</em> lan <em>s-l-m</em>).
+          </div>
+        </article>
+
+        <!-- Sub-bab 4 -->
+        <article id="sub-4" class="sub-section">
+          <span class="sub-badge">Sub-bab 04</span>
+          <h2>Trap-trapan Nulis, Parafrase &amp; Teknik Maca Geguritan</h2>
+          <p>Nulis lan mangerteni geguritan mbutuhake urutan kerja supaya makna kang disampekake bisa trep lan endah.</p>
+
+          <div class="formula-box">
+            <strong class="box-label">5 Trap-trapan Nulis Geguritan</strong>
+            <div class="formula-grid">
+              <div>
+                <strong>1. Nemtokake Tema:</strong> Milih perkara kang arep diandharake (tuladha: Ibu, Alam, Sekolah, Pahlawan).<br><br>
+                <strong>2. Nglumpukake Gagasan:</strong> Nulis tembung kunci kang gegayutan karo tema (tuladha tema <em>Alam</em>: gunung, kali, wit, angin).<br><br>
+                <strong>3. Milih Diksi:</strong> Milih tembung kang endah lan nganggo purwakanthi.
+              </div>
+              <div>
+                <strong>4. Ngripta Geguritan:</strong> Ngrakit ukara dadi larik lan pada kanthi runtut.<br><br>
+                <strong>5. Mriksa Maneh:</strong> Nyunting ejaan, pilihan tembung, lan keselarasan makna geguritan.
+              </div>
+            </div>
+          </div>
+
+          <h3>Cara Nggawe Parafrase Geguritan</h3>
+          <p><strong>Parafrase</strong> yaiku ngowahi wujud geguritan (puisi) dadi wujud paragraf utawa gancaran (prosa) supaya isine luwih gampang dimangerteni tanpa ngowahi makna asline.</p>
+          <div class="poem-grid">
+            <div class="poem-card">
+              <span class="p-tag">Wujud Geguritan</span>
+              <pre>Srengenge sumunar
+Madhangi bumi
+Nggawa pangarep-arep anyar</pre>
+            </div>
+            <div class="poem-card">
+              <span class="p-tag">Wujud Parafrase (Gancaran)</span>
+              <pre style="font-style: normal;">Srengenge madhangi bumi lan menehi semangat anyar marang manungsa supaya urip luwih optimis.</pre>
+            </div>
+          </div>
+
+          <h3>3 Unsur Utama Teknik Maca Geguritan</h3>
+          <div class="visual-grid">
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.4" stroke-linecap="round">
+                  <polyline points="10,36 20,22 30,42 40,18 50,34 56,28"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>1. Wirama (Intonasi &amp; Lafal)</h3>
+                <p>Munggah-mudhune swara, banter-lirihe pocapan (lafal cetha), sarta mandheg/jeda kang trep lan ora kesusu.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#d97706" stroke-width="2.2">
+                  <path d="M32 50 C32 50 12 37 12 24 C12 17 18 13 24 13 C28 13 31 16 32 19 C33 16 36 13 40 13 C46 13 52 17 52 24 C52 37 32 50 32 50 Z" fill="#fef08a"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>2. Wirasa (Penghayatan)</h3>
+                <p>Penghayatan marang isi lan swasana geguritan (sedhih, bungah, semangat) supaya pesene mlebu ing atine pamirsa.</p>
+              </div>
+            </div>
+
+            <div class="visual-card">
+              <div class="visual-thumb" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#537fda" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="32" cy="18" r="6" fill="#537fda" fill-opacity="0.22"/>
+                  <path d="M20 48 C20 35, 44 35, 44 48"/>
+                  <path d="M12 26 L22 35 M52 24 L42 35"/>
+                </svg>
+              </div>
+              <div class="visual-info">
+                <h3>3. Wiraga (Ekspresi &amp; Obahe Awak)</h3>
+                <p>Ekspresi rai (mimik), sikap awak, obahe tangan, sarta kontak mripat karo pamirsa kang selaras karo isi geguritan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <strong>Tuladha Soal 4:</strong> Nalika maca geguritan kanthi tema perjuangan pahlawan, pamaca kudu nuduhake sorot mripat kang tajem, tangan ngepel semangat, lan praupan tegas. Teknik maca geguritan kang kagayut karo ekspresi rai lan obahe awak kasebut diarani apa?<br>
+            <strong>Pembahasan:</strong> <strong>Wiraga</strong>, yaiku olah gerak awak, mimik/ekspresi rai, lan sikep panggung nalika maca geguritan.
+          </div>
+        </article>
+
+        <!-- Navigasi Bawah -->
+        <div class="bottom-nav">
+          <a href="bjaw-bab2.html" class="btn-nav"><i data-lucide="arrow-left"></i> Bab Sadurunge: Teks Pawarta</a>
+          <a href="ASASBJAW.html" class="btn-nav primary">Latihan Bank Soal ASAS Basa Jawa <i data-lucide="arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Shira's Archive</span>
+      <span>Sinau sethithik mbaka sethithik, saben dina.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("shira-theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+      lucide.createIcons();
+    }
+
+    themeBtn.onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("shira-theme", dark ? "dark" : "light");
+      themeBtn.innerHTML = '<i data-lucide="' + (dark ? "sun" : "moon") + '"></i>';
+      lucide.createIcons();
+    };
+
+    const sections = document.querySelectorAll(".sub-section");
+    const navLinks = document.querySelectorAll(".toc-list a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
